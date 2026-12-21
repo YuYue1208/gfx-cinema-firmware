@@ -1,0 +1,22 @@
+{
+  "name": "gfx100-br-720m-v90",
+  "model": "GFX100",
+  "firmware": "5.12",
+  "kind": "patches",
+  "requires": [],
+  "description": "GFX100 5.12 v8.3 Zero-Error Pure-Linker-Padding Opt-In V90 High-Bitrate Boost (R8 .text 0x01FBC800; 400M ALL-I -> 720 Mbps, 200M LongGOP -> 360 Mbps; 100M/50M stock fallback).",
+  "patches": [
+    {
+      "address": 33277952,
+      "old": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "data": "863e08e3030050e10200001a950a0be30a0040e31eff2fe1893e08e3030050e1971acd1a4b0d05e3050040e31eff2fe1",
+      "note": "v8.3 Opt-In V90 Bitrate Boost R8 .text Cave @0x01FBC800..0x01FBC830"
+    },
+    {
+      "address": 37536984,
+      "old": "69dbbceb",
+      "data": "c8c0efeb",
+      "note": "Bitrate boost hook: 400M ALL-I -> 720 Mbps (V90), 200M LongGOP -> 360 Mbps (V60/V90), 100M/50M stock"
+    }
+  ]
+}

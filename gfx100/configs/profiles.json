@@ -1,0 +1,437 @@
+{
+  "stock": {
+    "description": "原厂功能与SD快速加载（零功能改写，首次上机首选验证）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [],
+    "revision": "9a2aa75a"
+  },
+  "gfx100-ra": {
+    "description": "GFX100 5.12 全量移植：REALA ACE 胶片模拟（零BSS洞穴、103处原字节核验、含肩屏与菜单原生资源）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra"
+    ],
+    "revision": "gfx100-512-v2"
+  },
+  "gfx100-ra-fc": {
+    "description": "GFX100 5.12 全量移植：REALA ACE + FORTE CHROME 胶片模拟（含缩放Q图稿与GFX100原生菜单/肩屏）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc"
+    ],
+    "revision": "gfx100-512-v2"
+  },
+  "gfx100-eye": {
+    "description": "GFX100 5.12 纯眼搜索核心优化：36窗+缺眼40窗补搜（含roll_idx越界保护）+快速重采样+12树排序器（零后台SD写盘）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-eye"
+    ],
+    "revision": "gfx100-512-v2"
+  },
+  "gfx100-ra-fc-eye": {
+    "description": "GFX100 5.12 全量版：REALA ACE + FORTE CHROME + 纯眼搜索优化核心（零后台SD写盘，对应GFX100S ra-fc-eye）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-eye"
+    ],
+    "revision": "gfx100-512-v2"
+  },
+  "gfx100-full-og-2880": {
+    "description": "GFX100 5.12 全家桶+Tier 1A安全Open Gate：RA + FC + 眼搜索优化 + 2880×2160 4:3",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-eye",
+      "gfx100-og-2880"
+    ],
+    "revision": "gfx100-512-v2"
+  },
+  "gfx100-full-og-2880-full": {
+    "description": "GFX100 5.12 全家桶+4433片门全开稳妥版：RA + FC + 眼搜索优化 + 2880×2160 4433无PDAF全高（原厂10×18.87MiB DDR零改动）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-eye",
+      "gfx100-og-2880-full"
+    ],
+    "revision": "gfx100-512-v5-safe"
+  },
+  "gfx100-og-2880": {
+    "description": "GFX100 5.12 Tier 1A：劫持4K 16:9槽位输出2880×2160 4:3（零传感器/DDR改动，风险最低）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-og-2880"
+    ],
+    "revision": "gfx100-512-v1"
+  },
+  "gfx100-og-2880-full": {
+    "description": "GFX100 5.12 4433片门全开·12-bit稳妥版（v6.2 OB row[16] + 10槽MMU安全RAW池）：2880×2160 4:3 + IMX461 12-bit T[5] 2912行无PDAF（23.98/24/25p）+ 原厂22槽ch28（2160h零溢盘）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-og-2880-full"
+    ],
+    "revision": "gfx100-512-v6.2"
+  },
+  "gfx100-og-3840": {
+    "description": "GFX100 5.12 v7.3 极限满血3.84K 4433全开门（12-bit T[5] 25p，v7.3 DDR-0去拥堵防SD降速：原厂4×50M ch16 + ch17全迁DDR-1 Bank3/2交错72M + ch28偶/奇Bank0/3交替分流 + ch19 80M）：3840×2880 4:3（11.06MP，60×45 HEVC CTU，1:1榨干传感器）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-og-3840"
+    ],
+    "revision": "gfx100-512-v7.3"
+  },
+  "gfx100-full-og-3840": {
+    "description": "GFX100 5.12 v7.3 全家桶+极限满血3.84K 12-bit 25p版（DDR-0去拥堵防SD降速：原厂ch16 + DDR-1双Bank 72M参考帧 + ch28 Bank0/3交替分流 + 80M内部池）：RA + FC + 眼搜索 + 3840×2880",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-eye",
+      "gfx100-og-3840"
+    ],
+    "revision": "gfx100-512-v7.3"
+  },
+  "gfx100-og-3840-10b30p": {
+    "description": "GFX100 5.12 v7.4.2 DCI-4K独立槽位·极限满血3.84K 4433全开门·10-bit 30p版（100% Region-7 RX 预览框根治 DCI 4K/2K 冷启动 IFSR=0x0D 黑屏 + 单窗 DDR-1 Bank 2 [0x1_2000..0x1_3B40] 消除 0x1_E000 跨界；DCI 4K 17:9 = 3840×2880 4:3 T[8] 30p + 10-bit压缩YUV + 零asp==7裁切 + OB row[16] + 关DIS；4K 16:9 100%原厂零闪屏满血PDAF！）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-og-3840-10b30p"
+    ],
+    "revision": "gfx100-512-v7.4.2"
+  },
+  "gfx100-full-og-3840-10b30p": {
+    "description": "GFX100 5.12 v7.4.2 全家桶+DCI-4K独立槽位 3.84K 10-bit 30p版（Region-7 RX 冷启动根治 + DDR-1 Bank 2 单窗去拥堵；DCI 4K 17:9 = 3840×2880 Open Gate；4K 16:9 100%原厂零闪屏PDAF）：RA + FC + 眼搜索 + 3840×2880 T[8] 30p",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-eye",
+      "gfx100-og-3840-10b30p"
+    ],
+    "revision": "gfx100-512-v7.4.2"
+  },
+  "gfx100-og-3200": {
+    "description": "GFX100 5.12 v7.0 3.2K 4433片门全开·12-bit轻超采甜点版（v6.2 OB+v7.0 ch28 16×30.875MiB重切）：3200×2400 4:3（7.68MP，1.45×面积超采）+ 12-bit T[5] 23.98/24/25p",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-og-3200"
+    ],
+    "revision": "gfx100-512-v7.0"
+  },
+  "gfx100-og-3200-10b30p": {
+    "description": "GFX100 5.12 v7.0 3.2K 4433片门全开·原厂10-bit 30p版（v6.2 OB+v7.0 ch28 16×30.875MiB重切）：3200×2400 4:3（7.68MP，1.45×面积超采）+ IMX461 T[8]（23.98..30p，-14%果冻）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-og-3200-10b30p"
+    ],
+    "revision": "gfx100-512-v7.0"
+  },
+  "gfx100-full-og-3200": {
+    "description": "GFX100 5.12 v7.0 全家桶+3.2K 4433 12-bit甜点版（ch28 16×30.875MiB重切）：RA + FC + 眼搜索 + 3200×2400 12-bit 25p",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-eye",
+      "gfx100-og-3200"
+    ],
+    "revision": "gfx100-512-v7.0"
+  },
+  "gfx100-full-og-3200-10b30p": {
+    "description": "GFX100 5.12 v7.0 全家桶+3.2K 4433 10-bit 30p版（ch28 16×30.875MiB重切）：RA + FC + 眼搜索 + 3200×2400 T[8] 30p",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-eye",
+      "gfx100-og-3200-10b30p"
+    ],
+    "revision": "gfx100-512-v7.0"
+  },
+  "gfx100-og-2880-10b30p": {
+    "description": "GFX100 5.12 v6.2 真机已验证稳妥版（4K高度·1.80×超采4433原厂10-bit 30p，v6.2 OB row[16]+关DIS）：2880×2160 4:3 + IMX461 T[8]（23.98–30p）+ 原厂22槽ch28",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-og-2880-10b30p"
+    ],
+    "revision": "gfx100-512-v6.2"
+  },
+  "gfx100-full-og-2880-10b30p": {
+    "description": "GFX100 5.12 v6.2 全家桶+2880×2160 10-bit 30p版：RA + FC + 眼搜索 + 2880×2160 T[8] 30p H.265 10-bit",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-eye",
+      "gfx100-og-2880-10b30p"
+    ],
+    "revision": "gfx100-512-v6.2"
+  },
+  "gfx100-og-3328": {
+    "description": "GFX100 5.12 v7.0 真4K像素量3.3K 4433全开门（12-bit T[5] 23.98/24/25p，v6.2 OB+v7.0 ch28 16×30.875MiB重切）：3328×2496 4:3（8.31MP > 4K UHD，52×39 HEVC CTU，1.34×面积超采）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-og-3328"
+    ],
+    "revision": "gfx100-512-v7.0"
+  },
+  "gfx100-full-og-3328": {
+    "description": "GFX100 5.12 v7.0 全家桶+3.3K 4433 12-bit 25p版（ch28 16×30.875MiB重切）：RA + FC + 眼搜索 + 3328×2496",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-eye",
+      "gfx100-og-3328"
+    ],
+    "revision": "gfx100-512-v7.0"
+  },
+  "gfx100-og-3328-10b30p": {
+    "description": "GFX100 5.12 v7.0 真4K像素量3.3K 4433原厂10-bit 30p版（v6.2 OB+v7.0 ch28 16×30.875MiB重切，首推进阶档）：3328×2496 4:3（8.31MP > 4K UHD，52×39 HEVC CTU，1.34×面积超采）+ IMX461 T[8] 30p",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-og-3328-10b30p"
+    ],
+    "revision": "gfx100-512-v7.0"
+  },
+  "gfx100-full-og-3328-10b30p": {
+    "description": "GFX100 5.12 v7.0 全家桶+3.3K 4433 10-bit 30p版（ch28 16×30.875MiB重切）：RA + FC + 眼搜索 + 3328×2496 T[8] 30p",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-eye",
+      "gfx100-og-3328-10b30p"
+    ],
+    "revision": "gfx100-512-v7.0"
+  },
+  "gfx100-og-3584-10b30p": {
+    "description": "GFX100 5.12 v7.4.2 DCI-4K独立槽位·3.6K过渡高分档·10-bit 30p版（Region-7 RX 冷启动根治 + DDR-1 Bank 2 单窗去拥堵；DCI 4K 17:9 = 3584×2688 4:3 T[8] 30p + 10-bit压缩YUV + 零裁切；4K 16:9 100%原厂零闪屏PDAF）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-og-3584-10b30p"
+    ],
+    "revision": "gfx100-512-v7.4.2"
+  },
+  "gfx100-og-3584": {
+    "description": "GFX100 5.12 v7.3 3.6K 过渡高分档·12-bit 25p版（v7.3 DDR-0去拥堵：原厂4×50M ch16 + DDR-1双Bank 72M ch17 + ch28 Bank0/3交替分流 + ch19 80M）：3584×2688 4:3（9.63MP，56×42 HEVC CTU）+ IMX461 T[5] 12-bit",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-og-3584"
+    ],
+    "revision": "gfx100-512-v7.3"
+  },
+  "gfx100-full-og-3584-10b30p": {
+    "description": "GFX100 5.12 v7.4.2 全家桶+DCI-4K独立槽位 3.6K 10-bit 30p版（Region-7 RX 冷启动根治 + DDR-1 Bank 2 单窗去拥堵；DCI 4K 17:9 = 3584×2688 Open Gate；4K 16:9 100%原厂零闪屏PDAF）：RA + FC + 眼搜索 + 3584×2688 T[8] 30p",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-eye",
+      "gfx100-og-3584-10b30p"
+    ],
+    "revision": "gfx100-512-v7.4.2"
+  },
+  "gfx100-br-600m": {
+    "description": "GFX100 5.12 v7.0 独立高码率增强（适配原厂4K）：400M ALL-I→600Mbps（V90，自动HEVC L6.2），200M LongGOP→300Mbps（V60/V90），100M保持原厂",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-br-600m"
+    ],
+    "revision": "gfx100-512-v7.0"
+  },
+  "gfx100-og-3328-10b30p-600m": {
+    "description": "GFX100 5.12 v7.0 3.3K 4433 10-bit 30p + 600M/300M高码率（ch28重切+L6.2高码率，推荐V90/V60卡）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-og-3328-10b30p",
+      "gfx100-br-600m"
+    ],
+    "revision": "gfx100-512-v7.0"
+  },
+  "gfx100-full-og-3328-10b30p-600m": {
+    "description": "GFX100 5.12 v7.0 满配全家桶：RA + FC + 眼搜索 + 3328×2496 T[8] 30p（ch28重切）+ 600M ALL-I / 300M LongGOP",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-eye",
+      "gfx100-og-3328-10b30p",
+      "gfx100-br-600m"
+    ],
+    "revision": "gfx100-512-v7.0"
+  },
+  "gfx100-og-3840-10b30p-600m": {
+    "description": "GFX100 5.12 v7.4.2 DCI-4K独立槽位·极限满血3.84K 10-bit 30p + 600M/300M高码率（Region-7 RX 冷启动根治 + DDR-1 Bank 2 单窗去拥堵 + L6.2高码率；DCI 4K 17:9 = 3840×2880；4K 16:9 100%原厂零闪屏PDAF！）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-og-3840-10b30p",
+      "gfx100-br-600m"
+    ],
+    "revision": "gfx100-512-v7.4.2"
+  },
+  "gfx100-og-3840-600m": {
+    "description": "GFX100 5.12 v7.3 终极画质3.84K 12-bit 25p + 600M/300M高码率（DDR-0去拥堵：3840×2880 11.06MP + T[5] 12-bit + 原厂4×50M ch16 + DDR-1双Bank 72M参考帧 + ch28 Bank0/3交替分流 + 80M内部池 + L6.2高码率）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-og-3840",
+      "gfx100-br-600m"
+    ],
+    "revision": "gfx100-512-v7.3"
+  },
+  "gfx100-full-og-2880-10b30p-600m": {
+    "description": "GFX100 5.12 v7.0 稳妥满配全家桶：RA + FC + 眼搜索 + 2880×2160 T[8] 30p + 600M ALL-I / 300M LongGOP",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-eye",
+      "gfx100-og-2880-10b30p",
+      "gfx100-br-600m"
+    ],
+    "revision": "gfx100-512-v7.0"
+  },
+  "gfx100-v8-cinema-v60": {
+    "description": "GFX100 5.12 v9.0 真根因128M缩略图DPB回放·外录4K 10-bit 4:2:2满幅OG·24p相位对焦·ISO自适应降噪旗舰默认版（推荐首选·V60安全400M，FFBOOT严格35,725,312 B零膨胀）：（1）彻底根治3840×2880机内回放——除完整恢复Live原厂72 MiB internal_bufs + 3×36M bs_bufs + 4×26M无重叠帧缓冲与Thumb 26M帧缓冲+12M码流缓冲+高速时钟外，定位并修复真正导致回放失效的缩略图硬解器(SMDEC1_S)参考帧DPB：将0x043BD92C..44从原厂2×8 MiB=16 MiB（连2帧3840×2880 10-bit 16.59 MiB参考帧都装不下）升格为与Live VDECODE完全一致的DDR Bank 1 2×64 MiB=128 MiB（0x1_00000000/0x1_04000000，与Live互斥、零其余R9占用）；（2）新增外录Open Gate双模式（SD_NONE_HDMI_4K纯外录 / SD_4K_HDMI_4K内外双录，经XP4硬件4K缩放器将4433满幅3840×2880无黑边满帧输出为1.333×水平挤压3840×2160 10-bit 4:2:2 UHD HDMI，兼容Atomos Ninja V / BMD Video Assist，后期1.333×反挤压还原完整4:3），并在Layer 1+Layer 2双层拦截OG下16:9专属HDMI RAW(5..10)、双Gamma(3,4)与混合4K_OUT=2，原厂4K 16:9/DCI 4K（含HDMI RAW）100%零影响；（3）完整继承原厂对齐中英备注、24p全16调用方+7处240线PDAF、ISO自适应2D降噪/锐度、零跳视角、2896→2880抗横纹、瞬时12px红框+7.5Hz波形图+黑白细框[F-Log2C]+原厂HUD图标、60.07fps待机、独立F-Log2C与NOR双级防砖清洗",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v8-cinema-osd"
+    ],
+    "revision": "gfx100-512-v9.0"
+  },
+  "gfx100-v8-cinema-noosd-v60": {
+    "description": "GFX100 5.12 v9.0 纯净排障版（不含OSD红框/波形图/微标，V60安全400M，严格35,725,312 B零膨胀）：含128M Thumb DPB真根因机内回放、外录4K 10-bit 4:2:2 1.333×满幅OG、原厂对齐中英备注、24p满幅PDAF、ISO自适应降噪、零跳视角、F-Log/HDMI RAW双层防死机守卫与独立F-Log2C",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq"
+    ],
+    "revision": "gfx100-512-v9.0"
+  },
+  "gfx100-v8-og-only-v60": {
+    "description": "GFX100 5.12 v9.0 极简双引擎OG基础版（仅Open Gate核心：128M Thumb DPB真根因机内回放 + 外录4K 10-bit 4:2:2 1.333×满幅OG + 零跳视角 + 24p满幅PDAF + 原厂对齐中英备注 + 2896→2880抗横纹 + 60.07fps待机，V60安全400M，严格35,725,312 B零膨胀）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-v8-og-dual-engine"
+    ],
+    "revision": "gfx100-512-v9.0"
+  },
+  "gfx100-v8-cinema-v90-720m": {
+    "description": "GFX100 5.12 v9.0 旗舰电影机高码率全升级版（需UHS-II V90卡，严格35,725,312 B）：gfx100-v8-cinema-v60（v9.0 128M Thumb DPB回放+外录OG全套）+ 720Mbps ALL-I / 360Mbps LongGOP",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v8-cinema-osd",
+      "gfx100-br-720m-v90"
+    ],
+    "revision": "gfx100-512-v9.0"
+  },
+  "gfx100-v8-cinema-full-ra-v60": {
+    "description": "GFX100 5.12 v9.0 含RA/FC/眼搜索实验版（V60安全400M；额外打包gfx100-ra/fc/eye胶片模拟与眼控模块，含v9.0 128M Thumb DPB回放与外录4K 10-bit 4:2:2 OG，原厂FDL中英备注已做RA无冲突兼容）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-eye",
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v8-cinema-osd"
+    ],
+    "revision": "gfx100-512-v9.0"
+  },
+  "gfx100-v8-cinema-lite-v60": {
+    "description": "GFX100 5.12 v9.0 纯视频精简版兼容别名（同gfx100-v8-cinema-v60 v9.0全升级默认版，严格35,725,312 B）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v8-cinema-osd"
+    ],
+    "revision": "gfx100-512-v9.0"
+  }
+}

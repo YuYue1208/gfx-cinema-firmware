@@ -1,0 +1,28 @@
+# Official Fujifilm firmware .DAT files (NEVER commit copyrighted binaries)
+*.DAT
+*.dat
+/gfx100/inputs/*
+!/gfx100/inputs/README.md
+/gfx100s/inputs/*
+!/gfx100s/inputs/README.md
+
+# Built SD boot binaries & local build artifacts (prebuilt packs belong in GitHub Releases only)
+**/FFINIT.BIN
+**/FFBOOT.BIN
+/gfx100/sd/
+/gfx100s/sd/
+/gfx100/dist/
+/gfx100s/dist/
+/gfx100/.build/
+/gfx100s/.build/
+*.zip
+
+# Python / toolchain temporary files
+__pycache__/
+*.py[cod]
+.venv/
+*.o
+*.elf
+*.su
+.DS_Store
+Thumbs.db

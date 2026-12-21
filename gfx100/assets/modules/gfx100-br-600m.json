@@ -1,0 +1,22 @@
+{
+  "name": "gfx100-br-600m",
+  "model": "GFX100",
+  "firmware": "5.12",
+  "kind": "patches",
+  "requires": [],
+  "description": "GFX100 5.12 High-Bitrate Boost v7.0 (composable, zero FFBOOT growth): 400M ALL-I -> 600 Mbps ALL-I (75 MB/s, UHS-II V90, auto HEVC Level 6.2 High Tier) & 200M LongGOP -> 300 Mbps LongGOP (37.5 MB/s, V60/V90); 100M/50M untouched stock instant fallback",
+  "patches": [
+    {
+      "address": 37536984,
+      "old": "69dbbceb",
+      "data": "d89409eb",
+      "note": "0x023CC4D8 (v7.0 Bitrate Boost): bl 0x01303284 -> bl 0x02631840 (400M ALL-I->600M, 200M LongGOP->300M, 100M/50M stock)"
+    },
+    {
+      "address": 40048704,
+      "old": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "data": "863e08e3030050e10200001ad2000fe3080040e31eff2fe1893e08e3030050e18746b31a690807e3040040e31eff2fe1",
+      "note": "v7.0 Bitrate Boost helper @0x02631840 (48B INSIDE region[8] .text padding! 0x8E86->585938 kbps=600M, 0x8E89->292969 kbps=300M, else bne 0x01303284)"
+    }
+  ]
+}

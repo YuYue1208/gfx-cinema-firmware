@@ -1,0 +1,104 @@
+{
+  "stock": {
+    "description": "原厂功能与SD快速加载（零功能改写，首次上机首选验证）",
+    "models": [
+      "GFX100S"
+    ],
+    "modules": [],
+    "revision": "9a2aa75a"
+  },
+  "ra": {
+    "description": "REALA ACE与原厂对焦（仅限GFX100S 2.13）",
+    "models": [
+      "GFX100S"
+    ],
+    "modules": [
+      "ra"
+    ],
+    "revision": "9a2aa75a"
+  },
+  "ra-fc": {
+    "description": "REALA ACE、FORTE CHROME与原厂对焦（仅限GFX100S 2.13）",
+    "models": [
+      "GFX100S"
+    ],
+    "modules": [
+      "ra",
+      "fc"
+    ],
+    "revision": "9a2aa75a"
+  },
+  "ra-fc-eye": {
+    "description": "RA、FC、36窗缺眼补搜、快速重采样、区域排序与原厂AF日志（仅限GFX100S 2.13）",
+    "models": [
+      "GFX100S"
+    ],
+    "modules": [
+      "ra",
+      "fc",
+      "eye"
+    ],
+    "revision": "3229488e"
+  },
+  "gfx100s-v9-cinema-v60": {
+    "description": "GFX100S 2.13 v9.0 旗舰电影机全量适配默认版（推荐首选·V60安全400M，与原厂FFBOOT严格同字节零膨胀、0字节低端内存、0字节RA/FC/EYE冲突）：完整移植v9.0全套能力至GFX100S 2.13——（1）双引擎3840×2880 4:3 Open Gate（Mode 4=10-bit 30p，Mode 5=12-bit 25p+全16调用方/7处240线PDAF+2896→2880抗横纹+零跳视角+60.07fps待机）；（2）真根因128 MiB缩略图DPB机内回放（SMDEC1_S 0x0434FA44..5C升格2×64 MiB Bank 1 + Live完整72M internal_bufs/3×36M bs/4×26M无重叠帧缓冲 + Thumb 26M帧/12M码流/高速时钟）；（3）外录4K 10-bit 4:2:2 1.333×满幅Open Gate（SD_NONE_HDMI_4K纯外录与SD_4K_HDMI_4K内外双录+Layer 1/2拦截OG下HDMI RAW/双Gamma/4K_OUT=2，原厂4K 16:9/DCI 4K 100%零影响）；（4）独立F-Log2C（完整支持GFX100S物理C1..C6转盘映射与7处FLOG8B）+ Base ISO 1600 + ISO自适应2D降噪/锐度 + 180°快门优先 + 原厂对齐FDL中英备注（0x0EB8/0x0EBA/0x0EC8，与RA零冲突）+ 瞬时12px红框/7.5Hz波形图/原厂HUD图标 + NOR双级防砖清洗",
+    "models": [
+      "GFX100S"
+    ],
+    "modules": [
+      "gfx100s-v9-og-dual-engine",
+      "gfx100s-v9-flog2c-iq",
+      "gfx100s-v9-cinema-osd"
+    ],
+    "revision": "gfx100s-213-v9.0"
+  },
+  "gfx100s-v9-cinema-noosd-v60": {
+    "description": "GFX100S 2.13 v9.0 纯净排障版（不含OSD红框/波形图/微标，V60安全400M，原厂FFBOOT零膨胀）：含双引擎3840×2880 Open Gate、128M Thumb DPB真根因机内回放、外录4K 10-bit 4:2:2 1.333×满幅OG、独立F-Log2C（C1..C6转盘）、24p满幅PDAF、ISO自适应降噪、原厂对齐中英备注与NOR双级防砖清洗",
+    "models": [
+      "GFX100S"
+    ],
+    "modules": [
+      "gfx100s-v9-og-dual-engine",
+      "gfx100s-v9-flog2c-iq"
+    ],
+    "revision": "gfx100s-213-v9.0"
+  },
+  "gfx100s-v9-og-only-v60": {
+    "description": "GFX100S 2.13 v9.0 极简双引擎OG基础版（仅Open Gate核心：3840×2880 10-bit 30p / 12-bit 25p + 128M Thumb DPB真根因回放 + 外录4K 10-bit 4:2:2 1.333×OG + 24p满幅PDAF + 零跳视角 + 原厂中英备注 + 60.07fps待机，V60安全400M，零膨胀）",
+    "models": [
+      "GFX100S"
+    ],
+    "modules": [
+      "gfx100s-v9-og-dual-engine"
+    ],
+    "revision": "gfx100s-213-v9.0"
+  },
+  "gfx100s-v9-cinema-v90-720m": {
+    "description": "GFX100S 2.13 v9.0 旗舰电影机高码率全升级版（需UHS-II V90卡，原厂FFBOOT零膨胀）：gfx100s-v9-cinema-v60 + 720Mbps ALL-I / 360Mbps LongGOP",
+    "models": [
+      "GFX100S"
+    ],
+    "modules": [
+      "gfx100s-v9-og-dual-engine",
+      "gfx100s-v9-flog2c-iq",
+      "gfx100s-v9-cinema-osd",
+      "gfx100s-br-720m-v90"
+    ],
+    "revision": "gfx100s-213-v9.0"
+  },
+  "gfx100s-v9-cinema-full-ra-v60": {
+    "description": "GFX100S 2.13 v9.0 全家桶（RA+FC+眼控+v9.0电影机全套，V60安全400M）：在原厂ra/fc/eye基础之上零冲突叠装gfx100s-v9-og-dual-engine/flog2c-iq/cinema-osd（含128M Thumb DPB回放、外录4K 10-bit 4:2:2 OG与原厂FDL零冲突中英备注）",
+    "models": [
+      "GFX100S"
+    ],
+    "modules": [
+      "ra",
+      "fc",
+      "eye",
+      "gfx100s-v9-og-dual-engine",
+      "gfx100s-v9-flog2c-iq",
+      "gfx100s-v9-cinema-osd"
+    ],
+    "revision": "gfx100s-213-v9.0"
+  }
+}

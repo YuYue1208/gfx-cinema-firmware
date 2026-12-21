@@ -1,0 +1,26 @@
+{
+  "ra-fc": {
+    "files": {
+      "FFINIT.BIN": {
+        "bytes": 41096,
+        "sha256": "1ff84ba698c82ba980e817fc98bffeafd9332b9a0fbb7e0baa17a0ef65c88760"
+      },
+      "FFBOOT.BIN": {
+        "bytes": 37662720,
+        "sha256": "48cc072cf817b40c0e0fd12c320a02c402e0757ecca15c29d1361069b126e98d"
+      }
+    }
+  },
+  "ra-fc-eye": {
+    "files": {
+      "FFINIT.BIN": {
+        "bytes": 41096,
+        "sha256": "2204a187a5cdfec48c7d8e40e480ed3ac2ef202e7b1688dc2ce4191602c419dc"
+      },
+      "FFBOOT.BIN": {
+        "bytes": 37691392,
+        "sha256": "b4b6dc4c16b14510554852179bbafd30232404a4825ef59f94b6cdcf2fe67977"
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "gfx100s-br-720m-v90",
+  "model": "GFX100S",
+  "firmware": "2.13",
+  "kind": "patches",
+  "requires": [],
+  "description": "GFX100S 2.13 v9.0 Pure-Linker-Padding Opt-In V90 High-Bitrate Boost (R8 .text 0x025B5FD0; 400M ALL-I -> 720 Mbps, 200M LongGOP -> 360 Mbps; 100M/50M stock fallback).",
+  "patches": [
+    {
+      "address": 39542736,
+      "old": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "data": "863e08e3030050e10200001a950a0be30a0040e31eff2fe1893e08e3030050e16a9db31a4b0d05e3050040e31eff2fe1",
+      "note": "v9.0 GFX100S Opt-In V90 Bitrate Boost R8 .text Cave @0x025B5FD0..0x025B6000"
+    },
+    {
+      "address": 36951636,
+      "old": "d17fbdeb",
+      "data": "5de209eb",
+      "note": "GFX100S Bitrate boost hook: 400M ALL-I -> 720 Mbps (V90), 200M LongGOP -> 360 Mbps (V60/V90), 100M/50M stock"
+    }
+  ]
+}

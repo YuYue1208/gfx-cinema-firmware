@@ -1,0 +1,64 @@
+{
+  "name": "gfx100-og-2880",
+  "model": "GFX100",
+  "firmware": "5.12",
+  "kind": "patches",
+  "requires": [],
+  "description": "GFX100 5.12 Tier 1A: 2880x2160 4:3 in 4K 16:9 slot (zero sensor/DDR changes)",
+  "patches": [
+    {
+      "address": 24958908,
+      "old": "000f0000",
+      "data": "400b0000",
+      "note": "getWidth(4K 16:9 slot) -> 2880"
+    },
+    {
+      "address": 24959676,
+      "old": "70080000",
+      "data": "70080000",
+      "note": "getHeight(4K 16:9 slot) -> 2160"
+    },
+    {
+      "address": 43378248,
+      "old": "000f000070080000",
+      "data": "400b000070080000",
+      "note": "movie table 4K 16:9 -> 2880x2160"
+    },
+    {
+      "address": 71798844,
+      "old": "000f7008060000001cc70100",
+      "data": "400b70080600000055550100",
+      "note": "aux 4K 16:9 aspect 4:3 -> 2880x2160"
+    },
+    {
+      "address": 71801394,
+      "old": "000f7008",
+      "data": "400b7008",
+      "note": "aux 4K 16:9 dim -> 2880x2160"
+    },
+    {
+      "address": 24954372,
+      "old": "000f7008",
+      "data": "400b7008",
+      "note": "aux u16 4K table @0x017CC604 -> 2880x2160"
+    },
+    {
+      "address": 24954380,
+      "old": "000f7008",
+      "data": "400b7008",
+      "note": "aux u16 4K table @0x017CC60C -> 2880x2160"
+    },
+    {
+      "address": 24954388,
+      "old": "000f7008",
+      "data": "400b7008",
+      "note": "aux u16 4K table @0x017CC614 -> 2880x2160"
+    },
+    {
+      "address": 24954396,
+      "old": "000f7008",
+      "data": "400b7008",
+      "note": "aux u16 4K table @0x017CC61C -> 2880x2160"
+    }
+  ]
+}

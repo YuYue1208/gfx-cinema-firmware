@@ -1,0 +1,124 @@
+{
+  "model": "GFX100",
+  "firmware": "5.12",
+  "filename": "GXUP0003.DAT",
+  "source_bytes": 110744016,
+  "source_sha256": "c24a410267ffe2d254caa58f9d54eb28945dad0eec69c630ca904a5479aa066a",
+  "ram_bytes": 72093696,
+  "sd_boot_combo_hint": "Topaz XP4 双键触发（常见为 后拨轮向内+Fn1 或 后拨轮向内+AF-ON；按错仅正常进入原厂系统，零风险）",
+  "regions": [
+    {
+      "address": 0,
+      "dat_offset": 131700,
+      "size": 262144,
+      "compression": "raw",
+      "decoded_size": 262144
+    },
+    {
+      "address": 262144,
+      "dat_offset": 393844,
+      "size": 112224,
+      "compression": "raw",
+      "decoded_size": 112224
+    },
+    {
+      "address": 1966080,
+      "dat_offset": 26215028,
+      "size": 3801088,
+      "compression": "method4",
+      "decoded_size": 7138104
+    },
+    {
+      "address": 9699328,
+      "dat_offset": 31588980,
+      "size": 671421,
+      "compression": "raw",
+      "decoded_size": 671421
+    },
+    {
+      "address": 15204352,
+      "dat_offset": 1311348,
+      "size": 1024,
+      "compression": "raw",
+      "decoded_size": 1024
+    },
+    {
+      "address": 15205376,
+      "dat_offset": 1442420,
+      "size": 149888,
+      "compression": "raw",
+      "decoded_size": 149888
+    },
+    {
+      "address": 16253952,
+      "dat_offset": 1966708,
+      "size": 149888,
+      "compression": "raw",
+      "decoded_size": 149888
+    },
+    {
+      "address": 17305600,
+      "dat_offset": 2490996,
+      "size": 3932160,
+      "compression": "method4",
+      "decoded_size": 8499412
+    },
+    {
+      "address": 33275904,
+      "dat_offset": 6423156,
+      "size": 5373952,
+      "compression": "method4",
+      "decoded_size": 10108928
+    },
+    {
+      "address": 63049728,
+      "dat_offset": 11797108,
+      "size": 3407872,
+      "compression": "method4",
+      "decoded_size": 9043968
+    }
+  ],
+  "base_edits": [
+    {
+      "address": 1552,
+      "old": "010053e3",
+      "data": "000053e3"
+    },
+    {
+      "address": 1624,
+      "old": "010053e3",
+      "data": "000053e3"
+    },
+    {
+      "address": 4264,
+      "old": "010053e3",
+      "data": "000053e3"
+    },
+    {
+      "address": 15204360,
+      "old": "00000000",
+      "data": "01000000"
+    }
+  ],
+  "setup": {
+    "dat_offset": 628,
+    "active_size": 29696,
+    "active_sha256": "f690bc1bb0f6f14cd948de49830daeaf8876aab9a5e7694a2ae81731093d2046",
+    "slot_size": 131072,
+    "flash_aperture": 4026531840,
+    "code_offset": 2048,
+    "code_size": 6816,
+    "code_sha256": "1a1ecd48f2d813ff530a524d7a1e019a5127afcdef341c9af06afbb2dff0c62a",
+    "continuation_offset": 29536,
+    "continuation_address": 4026561376,
+    "linked_sram_base": 4293984256
+  },
+  "file_api": {
+    "mount": 4293927888,
+    "open": 4293928064,
+    "read": 4293928420,
+    "close": 4293928920,
+    "load_address": 4293984256,
+    "workspace": 4294105088
+  }
+}

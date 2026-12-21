@@ -1,4 +1,4 @@
-# GFX Cinema Firmware (`v9.2.0`) — Fujifilm GFX100 (5.12) & GFX100S (2.13)
+# GFX Cinema Firmware (`v9.2.1`) — Fujifilm GFX100 (5.12) & GFX100S (2.13)
 
 非破坏性 SD 卡 RAM 启动（Non-destructive SD RAM Boot）中画幅电影机固件增强套件：**零刷写机内 Flash / NOR，断电或拔卡即 100% 恢复原厂固件**。
 
@@ -14,18 +14,18 @@
 
 | 机型 | 原厂基线 | 独立目录 | 预编译包（GitHub Releases） | 开机触发组合键 |
 | --- | --- | --- | --- | --- |
-| **Fujifilm GFX100** | `5.12` (`GXUP0003.DAT`) | [`gfx100/`](gfx100/README.md) | [`GFX100-5.12-v9.2.0-*`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v9.2.0) | Topaz XP4 双键触发（后拨轮向内 + `AF-ON` / `Fn1`） |
-| **Fujifilm GFX100S** | `2.13` (`GXUP0004.DAT`) | [`gfx100s/`](gfx100s/README.md) | [`GFX100S-2.13-v9.2.0-*`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v9.2.0) | 按住 **后拨轮向内 + `AF-ON`** 开机，出现画面后松开 |
+| **Fujifilm GFX100** | `5.12` (`GXUP0003.DAT`) | [`gfx100/`](gfx100/README.md) | [`GFX100-5.12-v9.2.1-*`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v9.2.1) | Topaz XP4 双键触发（后拨轮向内 + `AF-ON` / `Fn1`） |
+| **Fujifilm GFX100S** | `2.13` (`GXUP0004.DAT`) | [`gfx100s/`](gfx100s/README.md) | [`GFX100S-2.13-v9.2.1-*`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v9.2.1) | 按住 **后拨轮向内 + `AF-ON`** 开机，出现画面后松开 |
 
 ---
 
-## v9.2.0 重大修复（F-Log2C 真 -3.00 EV HLG-AE 曝光根治 + 原生基准 ISO 1250）
+## v9.2.1 重大修复（F-Log2C 真 -3.00 EV 全 4 谓词 HLG-AE + 原生基准 ISO 1250 + GFX100 真机实拍验收）
 
-在 `v9.1.0` 已打通真实 LIVE F-Log2C 曲线与动态 CDAF/240 线 PDAF 的基础上，针对真机实拍反馈（F-Log2C 套用官方 0 EV LUT 高光过曝约 `+0.8~+1.0 EV`、待机与录制间偶发曝光跳变）完成了底层 AE 执行链路根因定位与双机身同步根治：
+在 `v9.1.0` 已打通真实 LIVE F-Log2C 曲线与动态 CDAF/240 线 PDAF 的基础上，针对真机实拍反馈（F-Log2C 套用官方 0 EV LUT 高光过曝约 `+0.8~+1.0 EV`、待机与录制间偶发曝光跳变）完成了底层 AE 执行链路根因定位与双机身同步根治（`v9.2.1` 进一步修正 `IS_HLG` 调用方 `r1=[r7,#0x77]` 独立 HLG 字段判断，实现全部 4 处纯 AE 谓词零遗漏、非命中快路径零压栈）：
 
-1. **移除旧 `SV_pulldown` 钩子，改为 4 处纯 AE 谓词路由至原厂 HLG-AE（`-2.98 ~ -3.00 EV` 真低曝）**
+1. **移除旧 `SV_pulldown` 钩子，全 4 处纯 AE 谓词路由至原厂 HLG-AE（`-2.98 ~ -3.00 EV` 真低曝）**
    - 根因：旧版 `v9.1.0` 仅 Hook `SV_pulldown`（GFX100 `0x0242A86C` / GFX100S `0x0239BE34`）强行压低传感器增益，但视频连续测光环路仍停留在 F-Log1 目标（`meanAe ≈ 60`），自动拉长快门把 `+0.8~+1.0 EV` 压暗抵消，M 档测光表也反向引导过曝 `+1.0 EV`。
-   - 修复：在视频 `F-Log2C (val=11)` 下将 4 处**纯 AE 谓词**（`FLOG_raw → 0`、`HLG_raw → 1`、`IS_FLOG(1,2,1) → 0`、`IS_HLG(1,2,1) → 1`；GFX100 `0x025290D0/0x025291A0/0x024293D8/0x02429440`，GFX100S `0x0249A788/0x0249A858/0x0239A9A0/0x0239AA08`）精准路由至原厂 HLG-AE 测光曲线（与 ISP 色彩管线 `[ISP_ctx+0x142]==1` 完全解耦）。实机模拟器验证：自动 ISO 相对 F-Log1 精准压暗 **`-0.88 ~ -0.94 EV`**（相对胶片模拟 **`-2.98 ~ -3.00 EV`**，精准贴合 F-Log2 Option B `-3.00 EV` 高光天花板），**待机 ↔ 录制 ↔ 停录 0.00 EV 零跳变**，波形图高光平顺无削顶，录片保留真 `F-Log2C / F-Gamut C / BT.2020 colr=(9,2,9) / EXIF MN_0x3803=0x10 (F-Log)`。
+   - 修复：在视频 `F-Log2C (val=11)` 下将全部 4 处**纯 AE 谓词**（`FLOG_raw → 0`、`HLG_raw → 1`、`IS_FLOG(1,2,1) → 0`、`IS_HLG(1,*,1) → 1`；GFX100 `0x025290D0/0x025291A0/0x024293D8/0x02429440`，GFX100S `0x0249A788/0x0249A858/0x0239A9A0/0x0239AA08`）精准路由至原厂 HLG-AE 测光曲线（与 ISP 色彩管线 `[ISP_ctx+0x142]==1` 完全解耦）。**GFX100 真机实拍验证**：原生 `EXIF_ISO=1250`、`3840×2880` 10-bit BT.2020 HEVC、`MN_0x3803=0x10 (F-Log)`、`colr=(9,2,9)`，亮度均值 `405.8 (39.7% IRE)` 精准贴合官方 F-Log2C `18%` 中灰标准（`400 / 39.1%`），`0.0 EV` 直接还原无高光溢出。
 2. **自动与手动统一原生基准 `ISO 1250`（传感器原生 1× 增益，最低底噪）**
    - 配合 HLG-AE 原生 `ISO A 1250` 测光，将 `CONSTRAIN_ISO` 手动下限（GFX100 `0x01085FD0` / GFX100S `0x01025F94`）与中英 FDL 菜单备注同步调整为官方 F-Log2 / F-Log2C 标准基准 **`ISO 1250`**（`code 21`，对应传感器原生 unity 模拟增益 `iso_hw=100`，消除原 ISO 1600 额外 `+0.20 EV` 增益底噪）。
 3. **完整保留 `v9.1.0` 全部核心根治修复**
@@ -38,7 +38,7 @@
 
 ---
 
-## v9.2.0 核心特性总览
+## v9.2.1 核心特性总览
 
 双机型（GFX100 5.12 与 GFX100S 2.13）已实现全量特性对齐：
 
@@ -63,7 +63,7 @@
 
 ### 方式 A：直接下载预编译 SD 包（推荐）
 
-前往 [**Releases `v9.2.0`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v9.2.0)，按机身型号下载对应 ZIP（新手首选带 `-DEFAULT` 后缀的 V60 安全默认版）：
+前往 [**Releases `v9.2.1`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v9.2.1)，按机身型号下载对应 ZIP（新手首选带 `-DEFAULT` 后缀的 V60 安全默认版）：
 
 1. 准备一张在 Windows 下格式化为 **exFAT**（或 FAT32）的 UHS-II SD 卡（默认版推荐 V60+，`v90-720m` 需 V90）。
 2. 将对应机型 ZIP 解压，把根目录的 **`FFINIT.BIN`** 与 **`FFBOOT.BIN`** 一起复制到 SD 卡根目录。

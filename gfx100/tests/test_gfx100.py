@@ -1,4 +1,4 @@
-"""中文模块说明：GFX100 5.12 独立防砖安全门禁、打包边界与 v9.2.0 电影机模块全量不变量验证。"""
+"""中文模块说明：GFX100 5.12 独立防砖安全门禁、打包边界与 v9.2.1 电影机模块全量不变量验证。"""
 
 import copy
 import json
@@ -205,7 +205,7 @@ class Gfx100SafetyAndV9Tests(unittest.TestCase):
         for pn in ('gfx100-v8-cinema-v60', 'gfx100-v8-cinema-noosd-v60', 'gfx100-v8-og-only-v60',
                    'gfx100-v8-cinema-v90-720m', 'gfx100-v8-cinema-full-ra-v60'):
             self.assertIn(pn, profs)
-            self.assertEqual(profs[pn]['revision'], 'gfx100-512-v9.2')
+            self.assertEqual(profs[pn]['revision'], 'gfx100-512-v9.2.1')
 
         dat100 = ROOT / 'inputs/GXUP0003.DAT'
         if dat100.is_file():

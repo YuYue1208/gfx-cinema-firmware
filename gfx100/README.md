@@ -1,4 +1,4 @@
-# Fujifilm GFX100 (`5.12`) — Cinema Open Gate Firmware (`v9.2.0`)
+# Fujifilm GFX100 (`5.12`) — Cinema Open Gate Firmware (`v9.2.1`)
 
 > [!CAUTION]
 > 本目录**仅适用于 Fujifilm GFX100（原厂固件版本 `5.12`，源固件 `GXUP0003.DAT`）**。
@@ -10,11 +10,11 @@
 
 | Profile 名称 | Release 文件名 | 适用卡速 | 包含能力 |
 | --- | --- | --- | --- |
-| **`gfx100-v8-cinema-v60`** *(推荐默认)* | `GFX100-5.12-v9.2.0-cinema-v60-DEFAULT.zip` | UHS-II V60 (400M) | 双引擎 3840×2880 4:3 Open Gate + 128M Thumb DPB 机内回放 + 外录 4K 10-bit 4:2:2 1.333× OG + 动态 CDAF/240线 PDAF 兜底 + 真 -3.00 EV HLG-AE F-Log2C（原生基准 ISO 1250 + LIVE 曲线 + 全 19+7 `CONSTRAIN_*` 修复）+ ISO 自适应降噪/锐度 + 电影机红框/波形图 OSD |
-| `gfx100-v8-cinema-noosd-v60` | `GFX100-5.12-v9.2.0-cinema-noosd-v60.zip` | UHS-II V60 (400M) | 同默认版，**不含**红框/波形图/微标 OSD（纯净监看与排障首选） |
-| `gfx100-v8-og-only-v60` | `GFX100-5.12-v9.2.0-og-only-v60.zip` | UHS-II V60 (400M) | 极简纯 Open Gate 核心（含 128M 回放 + 外录 OG + 动态 CDAF/24p PDAF + 7 处 `#0x2B` 修复，无 F-Log2C 与 OSD） |
-| `gfx100-v8-cinema-v90-720m` | `GFX100-5.12-v9.2.0-cinema-v90-720m.zip` | **UHS-II V90** | 默认版全套 + **720Mbps ALL-I / 360Mbps LongGOP** 高码率解锁 |
-| `gfx100-v8-cinema-full-ra-v60` | `GFX100-5.12-v9.2.0-cinema-full-ra-v60.zip` | UHS-II V60 (400M) | 默认版全套 + 叠装 `REALA ACE` + `FORTE CHROME` + 36 窗眼搜索优化（实验全家桶） |
+| **`gfx100-v8-cinema-v60`** *(推荐默认)* | `GFX100-5.12-v9.2.1-cinema-v60-DEFAULT.zip` | UHS-II V60 (400M) | 双引擎 3840×2880 4:3 Open Gate + 128M Thumb DPB 机内回放 + 外录 4K 10-bit 4:2:2 1.333× OG + 动态 CDAF/240线 PDAF 兜底 + 真 -3.00 EV HLG-AE F-Log2C（原生基准 ISO 1250 + LIVE 曲线 + 全 19+7 `CONSTRAIN_*` 修复）+ ISO 自适应降噪/锐度 + 电影机红框/波形图 OSD |
+| `gfx100-v8-cinema-noosd-v60` | `GFX100-5.12-v9.2.1-cinema-noosd-v60.zip` | UHS-II V60 (400M) | 同默认版，**不含**红框/波形图/微标 OSD（纯净监看与排障首选） |
+| `gfx100-v8-og-only-v60` | `GFX100-5.12-v9.2.1-og-only-v60.zip` | UHS-II V60 (400M) | 极简纯 Open Gate 核心（含 128M 回放 + 外录 OG + 动态 CDAF/24p PDAF + 7 处 `#0x2B` 修复，无 F-Log2C 与 OSD） |
+| `gfx100-v8-cinema-v90-720m` | `GFX100-5.12-v9.2.1-cinema-v90-720m.zip` | **UHS-II V90** | 默认版全套 + **720Mbps ALL-I / 360Mbps LongGOP** 高码率解锁 |
+| `gfx100-v8-cinema-full-ra-v60` | `GFX100-5.12-v9.2.1-cinema-full-ra-v60.zip` | UHS-II V60 (400M) | 默认版全套 + 叠装 `REALA ACE` + `FORTE CHROME` + 36 窗眼搜索优化（实验全家桶） |
 
 ## 上机使用步骤
 
@@ -47,4 +47,4 @@ python -m unittest discover -s tests -v
 - `assets/modules/` — 全部 GFX100 声明式校验补丁（`gfx100-v8-*`、`gfx100-br-720m-v90`、`gfx100-ra/fc/eye` 等）
 - `src/gfx_sd/` — 提取、原字节核验、DDR 加载器重定位与紧凑打包核心
 - `scripts/build.py` / `scripts/package.py` — 独立构建与打包脚本
-- `tests/` — 防砖门禁、打包还原与 GFX100 v9.2.0 模块不变量测试
+- `tests/` — 防砖门禁、打包还原与 GFX100 v9.2.1 模块不变量测试

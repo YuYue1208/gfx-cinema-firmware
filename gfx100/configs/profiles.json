@@ -362,7 +362,7 @@
     "revision": "gfx100-512-v7.0"
   },
   "gfx100-v8-cinema-v60": {
-    "description": "GFX100 5.12 v9.0 真根因128M缩略图DPB回放·外录4K 10-bit 4:2:2满幅OG·24p相位对焦·ISO自适应降噪旗舰默认版（推荐首选·V60安全400M，FFBOOT严格35,725,312 B零膨胀）：（1）彻底根治3840×2880机内回放——除完整恢复Live原厂72 MiB internal_bufs + 3×36M bs_bufs + 4×26M无重叠帧缓冲与Thumb 26M帧缓冲+12M码流缓冲+高速时钟外，定位并修复真正导致回放失效的缩略图硬解器(SMDEC1_S)参考帧DPB：将0x043BD92C..44从原厂2×8 MiB=16 MiB（连2帧3840×2880 10-bit 16.59 MiB参考帧都装不下）升格为与Live VDECODE完全一致的DDR Bank 1 2×64 MiB=128 MiB（0x1_00000000/0x1_04000000，与Live互斥、零其余R9占用）；（2）新增外录Open Gate双模式（SD_NONE_HDMI_4K纯外录 / SD_4K_HDMI_4K内外双录，经XP4硬件4K缩放器将4433满幅3840×2880无黑边满帧输出为1.333×水平挤压3840×2160 10-bit 4:2:2 UHD HDMI，兼容Atomos Ninja V / BMD Video Assist，后期1.333×反挤压还原完整4:3），并在Layer 1+Layer 2双层拦截OG下16:9专属HDMI RAW(5..10)、双Gamma(3,4)与混合4K_OUT=2，原厂4K 16:9/DCI 4K（含HDMI RAW）100%零影响；（3）完整继承原厂对齐中英备注、24p全16调用方+7处240线PDAF、ISO自适应2D降噪/锐度、零跳视角、2896→2880抗横纹、瞬时12px红框+7.5Hz波形图+黑白细框[F-Log2C]+原厂HUD图标、60.07fps待机、独立F-Log2C与NOR双级防砖清洗",
+    "description": "GFX100 5.12 v9.1.0 真 LIVE 曲线 F-Log2C·动态 CDAF/240 线 PDAF 兜底·全 19+7 CONSTRAIN_* 修复·128M 缩略图 DPB 回放·外录 4K 10-bit 4:2:2 满幅 OG 旗舰默认版（推荐首选·V60 安全 400M，FFBOOT 严格 35,725,312 B 零膨胀）：在 v9.0 全量特性基础上根治 5 项核心缺陷——（1）F-Log2C 31-pt Gamma 与 40-pt LUT 迁至实机 LIVE 主链路（0x0222B71C/0x022248C8，严格 ctx[0x142]==1 + is_flog2c_eq 门控，原厂 FilmSim/HLG/拍照零干扰）；（2）动态 can_use_pdaf()（0x025E1CE4）+ CDAF 状态机安全网（0x02452838），Mode 4 待机/录制与 Mode 5 待机走原生 CDAF 不再冻死，Mode 5 录制即时切 240 线满幅 PDAF，原厂 4K/拍照满血 PDAF；（3）全部 19 处 R7 CONSTRAIN_* #0x8E 与全部 7 处 #0x2B 直调归一化，Base ISO 1600 直调锁定；（4）完整保留 128M Thumb DPB 机内回放、外录 4K 10-bit 4:2:2 1.333× 满幅 OG、ISO 自适应降噪/锐度、瞬时 12px 红框/7.5Hz 波形图与 NOR 双级防砖清洗",
     "models": [
       "GFX100"
     ],
@@ -371,10 +371,10 @@
       "gfx100-v8-flog2c-iq",
       "gfx100-v8-cinema-osd"
     ],
-    "revision": "gfx100-512-v9.0"
+    "revision": "gfx100-512-v9.1"
   },
   "gfx100-v8-cinema-noosd-v60": {
-    "description": "GFX100 5.12 v9.0 纯净排障版（不含OSD红框/波形图/微标，V60安全400M，严格35,725,312 B零膨胀）：含128M Thumb DPB真根因机内回放、外录4K 10-bit 4:2:2 1.333×满幅OG、原厂对齐中英备注、24p满幅PDAF、ISO自适应降噪、零跳视角、F-Log/HDMI RAW双层防死机守卫与独立F-Log2C",
+    "description": "GFX100 5.12 v9.1.0 纯净排障版（不含 OSD 红框/波形图/微标，V60 安全 400M，严格 35,725,312 B 零膨胀）：含真 LIVE 曲线 F-Log2C、动态 CDAF/240 线 PDAF 兜底、全 19+7 CONSTRAIN_* 修复、128M Thumb DPB 机内回放、外录 4K 10-bit 4:2:2 1.333× 满幅 OG、ISO 自适应降噪与 NOR 双级防砖清洗",
     "models": [
       "GFX100"
     ],
@@ -382,20 +382,20 @@
       "gfx100-v8-og-dual-engine",
       "gfx100-v8-flog2c-iq"
     ],
-    "revision": "gfx100-512-v9.0"
+    "revision": "gfx100-512-v9.1"
   },
   "gfx100-v8-og-only-v60": {
-    "description": "GFX100 5.12 v9.0 极简双引擎OG基础版（仅Open Gate核心：128M Thumb DPB真根因机内回放 + 外录4K 10-bit 4:2:2 1.333×满幅OG + 零跳视角 + 24p满幅PDAF + 原厂对齐中英备注 + 2896→2880抗横纹 + 60.07fps待机，V60安全400M，严格35,725,312 B零膨胀）",
+    "description": "GFX100 5.12 v9.1.0 极简双引擎 OG 基础版（仅 Open Gate 核心：128M Thumb DPB 机内回放 + 外录 4K 10-bit 4:2:2 1.333× 满幅 OG + 动态 CDAF/24p PDAF 兜底 + 全 7 处 #0x2B 修复 + 零跳视角 + 原厂中英备注 + 60.07fps 待机，V60 安全 400M，严格 35,725,312 B 零膨胀）",
     "models": [
       "GFX100"
     ],
     "modules": [
       "gfx100-v8-og-dual-engine"
     ],
-    "revision": "gfx100-512-v9.0"
+    "revision": "gfx100-512-v9.1"
   },
   "gfx100-v8-cinema-v90-720m": {
-    "description": "GFX100 5.12 v9.0 旗舰电影机高码率全升级版（需UHS-II V90卡，严格35,725,312 B）：gfx100-v8-cinema-v60（v9.0 128M Thumb DPB回放+外录OG全套）+ 720Mbps ALL-I / 360Mbps LongGOP",
+    "description": "GFX100 5.12 v9.1.0 旗舰电影机高码率全升级版（需 UHS-II V90 卡，严格 35,725,312 B）：gfx100-v8-cinema-v60（v9.1.0 全套）+ 720Mbps ALL-I / 360Mbps LongGOP",
     "models": [
       "GFX100"
     ],
@@ -405,10 +405,10 @@
       "gfx100-v8-cinema-osd",
       "gfx100-br-720m-v90"
     ],
-    "revision": "gfx100-512-v9.0"
+    "revision": "gfx100-512-v9.1"
   },
   "gfx100-v8-cinema-full-ra-v60": {
-    "description": "GFX100 5.12 v9.0 含RA/FC/眼搜索实验版（V60安全400M；额外打包gfx100-ra/fc/eye胶片模拟与眼控模块，含v9.0 128M Thumb DPB回放与外录4K 10-bit 4:2:2 OG，原厂FDL中英备注已做RA无冲突兼容）",
+    "description": "GFX100 5.12 v9.1.0 含 RA/FC/眼搜索实验版（V60 安全 400M；零冲突叠装 gfx100-ra/fc/eye 与 v9.1.0 全套电影机模块）",
     "models": [
       "GFX100"
     ],
@@ -420,10 +420,10 @@
       "gfx100-v8-flog2c-iq",
       "gfx100-v8-cinema-osd"
     ],
-    "revision": "gfx100-512-v9.0"
+    "revision": "gfx100-512-v9.1"
   },
   "gfx100-v8-cinema-lite-v60": {
-    "description": "GFX100 5.12 v9.0 纯视频精简版兼容别名（同gfx100-v8-cinema-v60 v9.0全升级默认版，严格35,725,312 B）",
+    "description": "GFX100 5.12 v9.1.0 纯视频精简版兼容别名（同 gfx100-v8-cinema-v60 v9.1.0 默认版，严格 35,725,312 B）",
     "models": [
       "GFX100"
     ],
@@ -432,6 +432,6 @@
       "gfx100-v8-flog2c-iq",
       "gfx100-v8-cinema-osd"
     ],
-    "revision": "gfx100-512-v9.0"
+    "revision": "gfx100-512-v9.1"
   }
 }

@@ -1,4 +1,4 @@
-# Fujifilm GFX100S (`2.13`) — Cinema Open Gate Firmware (`v9.0.0`)
+# Fujifilm GFX100S (`2.13`) — Cinema Open Gate Firmware (`v9.1.0`)
 
 > [!CAUTION]
 > 本目录**仅适用于 Fujifilm GFX100S（原厂固件版本 `2.13`，源固件 `GXUP0004.DAT`）**。
@@ -10,11 +10,11 @@
 
 | Profile 名称 | Release 文件名 | 适用卡速 | 包含能力 |
 | --- | --- | --- | --- |
-| **`gfx100s-v9-cinema-v60`** *(推荐默认)* | `GFX100S-2.13-v9.0.0-cinema-v60-DEFAULT.zip` | UHS-II V60 (400M) | 双引擎 3840×2880 4:3 Open Gate + 128M Thumb DPB 机内回放 + 外录 4K 10-bit 4:2:2 1.333× OG + 24p 240线 PDAF + 独立 F-Log2C（适配 C1..C6 转盘）+ ISO 自适应降噪/锐度 + 电影机红框/波形图 OSD |
-| `gfx100s-v9-cinema-noosd-v60` | `GFX100S-2.13-v9.0.0-cinema-noosd-v60.zip` | UHS-II V60 (400M) | 同默认版，**不含**红框/波形图/微标 OSD（纯净监看与排障首选） |
-| `gfx100s-v9-og-only-v60` | `GFX100S-2.13-v9.0.0-og-only-v60.zip` | UHS-II V60 (400M) | 极简纯 Open Gate 核心（含 128M 回放 + 外录 OG + 24p PDAF，无 F-Log2C 与 OSD） |
-| `gfx100s-v9-cinema-v90-720m` | `GFX100S-2.13-v9.0.0-cinema-v90-720m.zip` | **UHS-II V90** | 默认版全套 + **720Mbps ALL-I / 360Mbps LongGOP** 高码率解锁 |
-| `gfx100s-v9-cinema-full-ra-v60` | `GFX100S-2.13-v9.0.0-cinema-full-ra-v60.zip` | UHS-II V60 (400M) | 在上游 `ra` + `fc` + `eye` 基础上零冲突叠装全套 v9.0 电影机模块 |
+| **`gfx100s-v9-cinema-v60`** *(推荐默认)* | `GFX100S-2.13-v9.1.0-cinema-v60-DEFAULT.zip` | UHS-II V60 (400M) | 双引擎 3840×2880 4:3 Open Gate + 128M Thumb DPB 机内回放 + 外录 4K 10-bit 4:2:2 1.333× OG + 动态 CDAF/240线 PDAF 兜底 + 真 LIVE 曲线 F-Log2C（适配 C1..C6 转盘 + Base ISO 1600 + 全 19+7 `CONSTRAIN_*` 修复）+ ISO 自适应降噪/锐度 + 电影机红框/波形图 OSD |
+| `gfx100s-v9-cinema-noosd-v60` | `GFX100S-2.13-v9.1.0-cinema-noosd-v60.zip` | UHS-II V60 (400M) | 同默认版，**不含**红框/波形图/微标 OSD（纯净监看与排障首选） |
+| `gfx100s-v9-og-only-v60` | `GFX100S-2.13-v9.1.0-og-only-v60.zip` | UHS-II V60 (400M) | 极简纯 Open Gate 核心（含 128M 回放 + 外录 OG + 动态 CDAF/24p PDAF + 7 处 `#0x2B` 修复，无 F-Log2C 与 OSD） |
+| `gfx100s-v9-cinema-v90-720m` | `GFX100S-2.13-v9.1.0-cinema-v90-720m.zip` | **UHS-II V90** | 默认版全套 + **720Mbps ALL-I / 360Mbps LongGOP** 高码率解锁 |
+| `gfx100s-v9-cinema-full-ra-v60` | `GFX100S-2.13-v9.1.0-cinema-full-ra-v60.zip` | UHS-II V60 (400M) | 在上游 `ra` + `fc` + `eye` 基础上零冲突叠装全套 v9.1.0 电影机模块 |
 
 > 另保留上游基础档位：`stock`、`ra`、`ra-fc`、`ra-fc-eye`，均可按需通过 `scripts/build.py` 本地构建。
 
@@ -25,14 +25,13 @@
 3. 将 SD 卡插入卡槽，**按住 后拨轮向内 + `AF-ON` 开机**，出现画面后松开按键。
 4. 断电后直接正常电源开机即 100% 恢复原厂固件；不会修改机内 Flash，NOR 退出时自动执行双级防砖清洗。
 
-## 硬件模拟器 6/6 全链路验收结果
+## 硬件模拟器 v9.1.0 全链路实测验收结果
 
-- **G0 冷启动**：7.19s 稳定进主界面（0 Data Abort / 0 Prefetch Abort）
-- **G1 Open Gate 录制**：Mode 4 & Mode 5 均实测输出真 `3840×2880` 10-bit BT.2020 HEVC（`below2160` 区域有效中画幅画面 `mean=471.8`）
-- **G2 24p 满幅 PDAF**：Mode 5 24/24 相位对焦窗口全活
-- **G3 机内回放（128 MiB Thumb DPB）**：缩略图硬解 `dec=4, err=0`；全屏 Live 回放 25fps 推进 `+126` 帧 `err=0`，474 KB 全彩输出
-- **G4 原厂 4K 16:9 回归**：原厂 4K 16:9 录制与回放 100% 正常零退化
-- **G5 原厂 NVRAM 冷恢复**：切回原厂固件 6.64s 正常开机零崩溃
+- **G1 冷启动与零崩溃**：`6.94s` 稳定进主界面，规范关机（0 Data Abort / 0 Prefetch Abort）
+- **G2 真 F-Log2C 硬件管线与 10-bit 录片**：实机 ISP 输出 `drGain=[6511, 5787, 3205, 1036, 512]`、`toneSp=['0x76543211', '0x77']`、真 BT.2020 矩阵（原厂 FilmSim 与 F-Log1 100% 零干扰）；Mode 4 & Mode 5 录片均为真 `3840×2880` 10-bit BT.2020 HEVC（`min=374..386, max=949..955`，`below2160 mean=472.9..478.6`），红框 100% 满边 + 波形图活跃；Unicorn 验证直调 `CONSTRAIN_ISO` 锁定 `22`（Base ISO 1600，F-Log1 为 `19`/ISO 800）
+- **G3 机内回放（128 MiB Thumb DPB）**：缩略图硬解 `err=0`；全屏 Live 回放推进 `+132` 帧 `err=0`，退出回放 LiveView 恢复 `+93` 帧
+- **G4 全矩阵自动对焦（CDAF 兜底 + 240 线 PDAF）**：原厂 4K 16:9 与静态拍照满血 PDAF；Mode 4 待机与录制均走原生 CDAF（`pdaf=+0`，镜组正常对焦驱动不再冻死）；Mode 5 待机走原生 CDAF（`pdaf=+0`），录制立即激活 240 线满幅 PDAF（`pdaf=+160`）
+- **G5 原厂 NVRAM 冷恢复**：切回原厂固件 `7.20s` 正常开机零崩溃
 
 ## 本地从官方原厂 `.DAT` 构建
 

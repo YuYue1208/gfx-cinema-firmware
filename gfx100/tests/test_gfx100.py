@@ -1,4 +1,4 @@
-"""中文模块说明：GFX100 5.12 独立防砖安全门禁、打包边界与 v9.0 电影机模块全量不变量验证。"""
+"""中文模块说明：GFX100 5.12 独立防砖安全门禁、打包边界与 v9.1.0 电影机模块全量不变量验证。"""
 
 import copy
 import json
@@ -173,11 +173,27 @@ class Gfx100SafetyAndV9Tests(unittest.TestCase):
         self.assertEqual(by_og[0x043BD95C], struct.pack('<I', 0xE3A0460C).hex())
         self.assertEqual(by_og[0x043BD970], struct.pack('<I', 0xE3A0361A).hex())
         self.assertEqual(by_og[0x043BD9AC], struct.pack('<I', 0x93A00000).hex())
-        # Live VDECODE 36M bs / 26M fb + External OG hooks
+        # Live VDECODE 36M bs / 26M fb + External OG hooks + v9.1.0 AF CDAF/240L-PDAF + 7x #0x2B CONSTRAIN_*
         self.assertEqual(by_og[0x043E4A84], struct.pack('<I', 0xE3A03624).hex())
         self.assertEqual(by_og[0x043E4AC8], struct.pack('<I', 0xE3A0361A).hex())
         for ext_va in (0x043A88F4, 0x043A9260, 0x043EDE60, 0x0447C44C, 0x0447C324, 0x043E5140, 0x0231F410):
             self.assertIn(ext_va, by_og)
+        self.assertIn(0x025E1CE4, by_og)
+        self.assertEqual(by_og[0x02452838], struct.pack('<I', 0x1A000006).hex())
+        for va_2b in (0x01085DF8, 0x01085E74, 0x01087364, 0x010878F0, 0x01087964, 0x010879E0, 0x01087A5C):
+            self.assertIn(va_2b, by_og)
+
+        # v9.1.0 Mod2: LIVE 31-pt Gamma + LIVE 40-pt LUT + ALL 19 #0x8E CONSTRAIN_* normalizers
+        m_iq = json.loads((ROOT / 'assets/modules/gfx100-v8-flog2c-iq.json').read_text('utf-8'))
+        by_iq = {p['address']: p['data'] for p in m_iq['patches']}
+        self.assertIn(0x0222B71C, by_iq)
+        self.assertIn(0x022248C8, by_iq)
+        for va_8e in (
+            0x01085CA4, 0x01085DF0, 0x01085EF0, 0x01085F7C, 0x0108697C, 0x010869E8, 0x01086A4C,
+            0x01086BB8, 0x0108768C, 0x01087754, 0x010877B8, 0x01087818, 0x0108787C, 0x01087900,
+            0x010879E8, 0x01087A64, 0x010883B0, 0x010884A8, 0x01088600,
+        ):
+            self.assertIn(va_8e, by_iq)
 
         # Profiles integrity (ONLY GFX100 profiles belong in gfx100/)
         profs = json.loads((ROOT / 'configs/profiles.json').read_text('utf-8'))
@@ -186,7 +202,7 @@ class Gfx100SafetyAndV9Tests(unittest.TestCase):
         for pn in ('gfx100-v8-cinema-v60', 'gfx100-v8-cinema-noosd-v60', 'gfx100-v8-og-only-v60',
                    'gfx100-v8-cinema-v90-720m', 'gfx100-v8-cinema-full-ra-v60'):
             self.assertIn(pn, profs)
-            self.assertEqual(profs[pn]['revision'], 'gfx100-512-v9.0')
+            self.assertEqual(profs[pn]['revision'], 'gfx100-512-v9.1')
 
         dat100 = ROOT / 'inputs/GXUP0003.DAT'
         if dat100.is_file():

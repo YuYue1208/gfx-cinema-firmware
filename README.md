@@ -1,4 +1,4 @@
-# GFX Cinema Firmware (`v9.1.0`) — Fujifilm GFX100 (5.12) & GFX100S (2.13)
+# GFX Cinema Firmware (`v9.2.0`) — Fujifilm GFX100 (5.12) & GFX100S (2.13)
 
 非破坏性 SD 卡 RAM 启动（Non-destructive SD RAM Boot）中画幅电影机固件增强套件：**零刷写机内 Flash / NOR，断电或拔卡即 100% 恢复原厂固件**。
 
@@ -14,32 +14,31 @@
 
 | 机型 | 原厂基线 | 独立目录 | 预编译包（GitHub Releases） | 开机触发组合键 |
 | --- | --- | --- | --- | --- |
-| **Fujifilm GFX100** | `5.12` (`GXUP0003.DAT`) | [`gfx100/`](gfx100/README.md) | [`GFX100-5.12-v9.1.0-*`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v9.1.0) | Topaz XP4 双键触发（后拨轮向内 + `AF-ON` / `Fn1`） |
-| **Fujifilm GFX100S** | `2.13` (`GXUP0004.DAT`) | [`gfx100s/`](gfx100s/README.md) | [`GFX100S-2.13-v9.1.0-*`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v9.1.0) | 按住 **后拨轮向内 + `AF-ON`** 开机，出现画面后松开 |
+| **Fujifilm GFX100** | `5.12` (`GXUP0003.DAT`) | [`gfx100/`](gfx100/README.md) | [`GFX100-5.12-v9.2.0-*`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v9.2.0) | Topaz XP4 双键触发（后拨轮向内 + `AF-ON` / `Fn1`） |
+| **Fujifilm GFX100S** | `2.13` (`GXUP0004.DAT`) | [`gfx100s/`](gfx100s/README.md) | [`GFX100S-2.13-v9.2.0-*`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v9.2.0) | 按住 **后拨轮向内 + `AF-ON`** 开机，出现画面后松开 |
 
 ---
 
-## v9.1.0 重大修复（双机型全链路审计与真机痛点根治）
+## v9.2.0 重大修复（F-Log2C 真 -3.00 EV HLG-AE 曝光根治 + 原生基准 ISO 1250）
 
-在 `v9.0.0` 全量特性基础上，针对真机反馈与全执行链路逆向审计一次性根治 **5 项核心 P0 缺陷**（双机型同步修复）：
+在 `v9.1.0` 已打通真实 LIVE F-Log2C 曲线与动态 CDAF/240 线 PDAF 的基础上，针对真机实拍反馈（F-Log2C 套用官方 0 EV LUT 高光过曝约 `+0.8~+1.0 EV`、待机与录制间偶发曝光跳变）完成了底层 AE 执行链路根因定位与双机身同步根治：
 
-1. **真实 F-Log2C 曲线落盘（重挂实机 LIVE 31-pt Gamma + 40-pt LUT 管线）**
-   - 修复原 Hook 落在工厂调试支路（`prop 0x00B5==1`）导致实录画面回落为普通 F-Log1 / 仅在切换瞬间闪现 Log 的根因。现直接挂接至 LiveView / 录制主链路（GFX100 `0x0222B71C` / `0x022248C8`；GFX100S `0x0219A508` / `0x021936B4`），严格由 `ctx[0x142]==1`（仅 F-Log 生效，FilmSim / HLG / 静态拍照零干扰）+ `is_flog2c_eq()` 门控。实机模拟器验证：`drGain=[6511, 5787, 3205, 1036, 512]`、`toneSp=['0x76543211', '0x77']`、真 BT.2020 矩阵，录片 10-bit HEVC 黑/白点呈标准 F-Log2C 压缩分布。
-2. **修复 Open Gate 下自动对焦失灵（动态 `can_use_pdaf()` + CDAF 兜底安全网）**
-   - 根因：原厂在无 PDAF 行模式下进入相位分支后直接冻结退出。现 Hook `can_use_pdaf()`（GFX100 `0x025E1CE4` / GFX100S `0x02554068`）并修补状态机兜底跳转（GFX100 `0x02452838` / GFX100S `0x023C3E30`）：
-     - **原厂 4K / 静态拍照**：100% 维持原厂满血 PDAF；
-     - **Open Gate Mode 4（10-bit 30p）**：待机与录制均自动走原生反差对焦（CDAF），彻底告别对焦冻死；
-     - **Open Gate Mode 5（12-bit 24/25p）**：动态读取实时 `sensor_mode`——待机走原生 CDAF，按下录制立即切换 240 线满幅 PDAF！
-3. **全局 19 处直调 `CONSTRAIN_*` `#0x8E` 归一化 + Base ISO 1600 直调锁定**
-   - 在全部 19 处 R7 `CONSTRAIN_*` 函数入口前统一将 `val=11`（F-Log2C）归一化为 `0`（F-Log 基线），并在 `CONSTRAIN_ISO` 中保留独立 Base ISO 1600（`22`）下限锁定，彻底修复绕过 `UI_AUTOSET` 直接调用 `CONSTRAIN_ISO / CONSTRAIN_DR / CONSTRAIN_FILMSIM / 4K_OUT` 时的约束表越界与回弹。
-4. **全局 7 处直调 `CONSTRAIN_*` `#0x2B` Open Gate 归一化**
-   - 统一修补全部 7 处 R7 `CONSTRAIN_*` 读取 `buf[0x2B]`（视频尺寸槽位）的位置，将 Open Gate Mode 4/5 自动映射回 4K 基线（`0`），消除 Open Gate 模式下的隐藏菜单约束越界，与 `#0x8E` 零字节重叠。
-5. **全链路反砖与零冲突复核**
-   - 验证 GFX100S `is_flog2c_eq`（Main + 物理 `C1..C6` 转盘全 1,584 组合零偏差）、全部 7 处 `FLOG8B`、NOR Main/`C1..C6` 清洗器与 `RA/FC/EYE` 0 字节冲突；全 4 个非 RA 档位严格保持原厂 `FFBOOT.BIN` 零膨胀体积。
+1. **移除旧 `SV_pulldown` 钩子，改为 4 处纯 AE 谓词路由至原厂 HLG-AE（`-2.98 ~ -3.00 EV` 真低曝）**
+   - 根因：旧版 `v9.1.0` 仅 Hook `SV_pulldown`（GFX100 `0x0242A86C` / GFX100S `0x0239BE34`）强行压低传感器增益，但视频连续测光环路仍停留在 F-Log1 目标（`meanAe ≈ 60`），自动拉长快门把 `+0.8~+1.0 EV` 压暗抵消，M 档测光表也反向引导过曝 `+1.0 EV`。
+   - 修复：在视频 `F-Log2C (val=11)` 下将 4 处**纯 AE 谓词**（`FLOG_raw → 0`、`HLG_raw → 1`、`IS_FLOG(1,2,1) → 0`、`IS_HLG(1,2,1) → 1`；GFX100 `0x025290D0/0x025291A0/0x024293D8/0x02429440`，GFX100S `0x0249A788/0x0249A858/0x0239A9A0/0x0239AA08`）精准路由至原厂 HLG-AE 测光曲线（与 ISP 色彩管线 `[ISP_ctx+0x142]==1` 完全解耦）。实机模拟器验证：自动 ISO 相对 F-Log1 精准压暗 **`-0.88 ~ -0.94 EV`**（相对胶片模拟 **`-2.98 ~ -3.00 EV`**，精准贴合 F-Log2 Option B `-3.00 EV` 高光天花板），**待机 ↔ 录制 ↔ 停录 0.00 EV 零跳变**，波形图高光平顺无削顶，录片保留真 `F-Log2C / F-Gamut C / BT.2020 colr=(9,2,9) / EXIF MN_0x3803=0x10 (F-Log)`。
+2. **自动与手动统一原生基准 `ISO 1250`（传感器原生 1× 增益，最低底噪）**
+   - 配合 HLG-AE 原生 `ISO A 1250` 测光，将 `CONSTRAIN_ISO` 手动下限（GFX100 `0x01085FD0` / GFX100S `0x01025F94`）与中英 FDL 菜单备注同步调整为官方 F-Log2 / F-Log2C 标准基准 **`ISO 1250`**（`code 21`，对应传感器原生 unity 模拟增益 `iso_hw=100`，消除原 ISO 1600 额外 `+0.20 EV` 增益底噪）。
+3. **完整保留 `v9.1.0` 全部核心根治修复**
+   - 真 LIVE 31-pt Gamma + 40-pt LUT 管线（`ctx[0x142]==1` + `is_flog2c_eq()` 门控）、动态 `can_use_pdaf()` + CDAF 兜底安全网（Mode 4 待机/录制原生 CDAF、Mode 5 待机 CDAF + 录制 240 线 PDAF、原厂 4K/拍照满血 PDAF）、全局 19 处 `#0x8E` + 7 处 `#0x2B` 直调 `CONSTRAIN_*` 归一化、128M Thumb DPB 机内回放与外录 4K 10-bit 4:2:2 `1.333×` Open Gate。
+
+> [!TIP]
+> **F-Log2C 监看与后期还原建议**：
+> - **“预览闪一下”说明**：若机内开启了 **F-Log 辅助视图（F-Log View Assist）**，机身在切档/开录重建显示 LUT 时会出现 1–2 帧原厂灰片闪现，属原厂正常行为；如需全程所见即所得灰片监看，可关闭「F-Log 辅助视图」。`v9.2.0` 已彻底消除旧版切录时的曝光跳变。
+> - **DaVinci Resolve / LUT 还原**：`v9.2.0` 录制的 F-Log2C 素材请使用 **Color Space Transform（Input: `Fujifilm F-Gamut C` / `Fujifilm F-Log2` → Output: `Rec.709` + 电影感高光滚降 / Tone Mapping）** 或富士官方 `F-Log2C_FGamutC_to_WDR_BT.709` LUT，**曝光偏移设为 `0.0 EV`** 即可准确还原（旧版 `v9.1.0` 拍摄的素材需在 CST 前先压 **`-1.0 EV`**）。
 
 ---
 
-## v9.1.0 核心特性总览
+## v9.2.0 核心特性总览
 
 双机型（GFX100 5.12 与 GFX100S 2.13）已实现全量特性对齐：
 
@@ -52,8 +51,8 @@
 3. **外录 4K 10-bit 4:2:2 `1.333×` 满幅 Open Gate**
    - 支持 **纯外录（`SD_NONE_HDMI_4K`）** 与 **内外双录（`SD_4K_HDMI_4K`）**，通过 XP4 硬件 4K 缩放器将 4433 全片门 `3840×2880` 满帧无黑边水平挤压为 `3840×2160` 10-bit 4:2:2 UHD HDMI 输出（兼容 Atomos Ninja V / BMD Video Assist，后期 1.333× 反挤压即还原完整 4:3）。
    - Layer 1 + Layer 2 双层防死机守卫：在 Open Gate 下自动拦截 16:9 专属 HDMI RAW / 双 Gamma / 混合 `4K_OUT=2`，同时保持原厂 4K 16:9 / DCI 4K（含 HDMI RAW）100% 不受影响。
-4. **独立 F-Log2C（BT.2020 / Base ISO 1600）与画质管线优化**
-   - 独立 F-Log2C 档位（GFX100S 完整适配物理 `C1..C6` 转盘映射与 7 处 `FLOG8B`），Movie 专属权限防切档死机，Base ISO 1600，ISO 自适应 2D 降噪与锐度曲线，180° 快门优先，以及 NOR 双级防砖清洗（回原厂开机零崩溃）。
+4. **独立 F-Log2C（BT.2020 / 原生基准 ISO 1250 / 真 -3.00 EV HLG-AE）与画质管线优化**
+   - 独立 F-Log2C 档位（GFX100S 完整适配物理 `C1..C6` 转盘映射与 7 处 `FLOG8B`），Movie 专属权限防切档死机，原生基准 ISO 1250（自动/手动统一，传感器 1× 增益），4 谓词 HLG-AE 精确测光与待机↔录制零跳变，ISO 自适应 2D 降噪与锐度曲线，180° 快门优先，以及 NOR 双级防砖清洗（回原厂开机零崩溃）。
 5. **电影机实时监看 OSD**
    - 瞬时 12px 全包围红色录制框（轮询实时 `boMovieRecFlag`）、7.5Hz 实时亮度波形图、黑白细框 `[F-Log2C]` 标识与原厂对齐 HUD 图标。
    - 如需极简零 OSD 排障或高码率需求，各机型均提供 `noosd-v60`、`og-only-v60`、`v90-720m`（720Mbps ALL-I / 360Mbps LongGOP）、`full-ra-v60`（叠装 REALA ACE / FORTE CHROME / 36 窗眼控）共 5 档组合。
@@ -64,7 +63,7 @@
 
 ### 方式 A：直接下载预编译 SD 包（推荐）
 
-前往 [**Releases `v9.1.0`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v9.1.0)，按机身型号下载对应 ZIP（新手首选带 `-DEFAULT` 后缀的 V60 安全默认版）：
+前往 [**Releases `v9.2.0`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v9.2.0)，按机身型号下载对应 ZIP（新手首选带 `-DEFAULT` 后缀的 V60 安全默认版）：
 
 1. 准备一张在 Windows 下格式化为 **exFAT**（或 FAT32）的 UHS-II SD 卡（默认版推荐 V60+，`v90-720m` 需 V90）。
 2. 将对应机型 ZIP 解压，把根目录的 **`FFINIT.BIN`** 与 **`FFBOOT.BIN`** 一起复制到 SD 卡根目录。
@@ -93,9 +92,9 @@ cd gfx100s && python -m unittest discover -s tests -v
 
 ## 验证记录摘要
 
-- **静态与单元测试**：双目录全部模块通过原字节核验、零越界写、零低端内存侵入、跨机型防砖拦截、与 `RA/FC/EYE` 零字节重叠，以及 v9.1.0 全部 5 项修复地址（LIVE 31-pt / 40-pt LUT、动态 AF + CDAF 兜底、19 处 `#0x8E` + 7 处 `#0x2B`）硬断言测试。
-- **ARM Unicorn 单元测试与冷启动验签**：GFX100 5.12 与 GFX100S 2.13 均通过 Unicorn LIVE 31-pt/40-pt LUT、直调 `CONSTRAIN_ISO(→ISO 1600)`/`DR`/`FILMSIM`、7 处 `#0x2B` 与动态 `can_use_pdaf()` 全矩阵验证；全部 10 份预编译 SD 包通过完整 ARM Cortex-A7 `FFBOOT.BIN` 冷启动还原一致性校验（字节级完全匹配）。
-- **GFX100S 2.13 硬件模拟器实机全链路验收**：`6.94s` 稳定冷启动、F-Log2C 真硬件 ISP 管线生效（`drGain=[6511, 5787, 3205, 1036, 512]`、`toneSp=['0x76543211', '0x77']`、真 BT.2020 矩阵，FilmSim 与 F-Log1 原厂零干扰）、Mode 4 & Mode 5 真 `3840×2880` 10-bit BT.2020 HEVC 录制（像素分布呈标准 Log 曲线）、对焦全矩阵实测通过（4K/拍照满血 PDAF、Mode 4 待机/录制原生 CDAF 正常驱动镜组、Mode 5 待机 CDAF + 录制 240 线 PDAF）、128M Thumb DPB 缩略图解码与 Live 回放零报错（`+132` 帧 `err=0`），以及原厂 NVRAM 冷启动恢复（`7.20s` 零崩溃）。
+- **静态与单元测试**：双目录全部模块通过原字节核验、零越界写、零低端内存侵入、跨机型防砖拦截、与 `RA/FC/EYE` 零字节重叠，以及 v9.2.0 全部核心修复地址（4 处纯 AE 谓词、移除旧 `SV_pulldown`、LIVE 31-pt / 40-pt LUT、动态 AF + CDAF 兜底、19 处 `#0x8E` + 7 处 `#0x2B`）硬断言测试（GFX100 `11/11`、GFX100S `12/12`）。
+- **ARM Unicorn 单元测试与冷启动验签**：GFX100 5.12 与 GFX100S 2.13 均通过 Unicorn LIVE 31-pt/40-pt LUT、直调 `CONSTRAIN_ISO(→ISO 1250 / code 21)`/`DR`/`FILMSIM`、7 处 `#0x2B`、动态 `can_use_pdaf()` 与全部 320 组纯 AE 谓词全矩阵验证；全部 10 份预编译 SD 包通过完整 ARM Cortex-A7 `FFBOOT.BIN` 冷启动还原一致性校验（字节级完全匹配）。
+- **GFX100S 2.13 硬件模拟器实机全链路验收**：`6.04s` 稳定冷启动、F-Log2C 真硬件 ISP + HLG-AE 管线生效（相对 F-Log1 实测 `-0.883 EV`、待机/录制/停录 `durNs = 643/643/643` 零跳曝光、`drGain=[6511, 5787, 3205, 1036, 512]`、`toneSp=['0x76543211', '0x77']`、真 BT.2020 矩阵，原厂 FilmSim 与 F-Log1 零干扰）、Mode 4 & Mode 5 真 `3840×2880` 10-bit BT.2020 HEVC 录制（原生 `EXIF_ISO=1250`、`MN_0x3803=0x10`、`colr=(9,2,9)`，`below2160 mean=418.4..418.7, max=739..773` 高光无过曝）、对焦全矩阵实测通过（4K/拍照满血 PDAF、Mode 4 待机/录制原生 CDAF 驱动镜组、Mode 5 待机 CDAF + 录制 240 线 PDAF `+288`）、128M Thumb DPB 缩略图解码与 Live 回放零报错（`+126` 帧 `err=0`），以及原厂 NVRAM 冷启动恢复（`6.51s` 零崩溃）。
 
 ---
 

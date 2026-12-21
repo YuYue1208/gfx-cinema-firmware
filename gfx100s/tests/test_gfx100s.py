@@ -1,4 +1,4 @@
-"""中文模块说明：GFX100S 2.13 独立防砖安全门禁、打包边界与 v9.1.0 电影机模块全量不变量验证。"""
+"""中文模块说明：GFX100S 2.13 独立防砖安全门禁、打包边界与 v9.2.0 电影机模块全量不变量验证。"""
 
 import copy
 import json
@@ -158,11 +158,14 @@ class Gfx100sSafetyAndV9Tests(unittest.TestCase):
         for va_2b in (0x01025DBC, 0x01025E38, 0x01027328, 0x010278B4, 0x01027928, 0x010279A4, 0x01027A20):
             self.assertIn(va_2b, by_og)
 
-        # v9.1.0 Mod2: LIVE 31-pt Gamma + LIVE 40-pt LUT + ALL 19 #0x8E CONSTRAIN_* normalizers
+        # v9.2.0 Mod2: LIVE 31-pt Gamma + LIVE 40-pt LUT + 4x Pure-AE HLG-AE hooks (0x0239BE34 removed!) + ALL 19 #0x8E normalizers
         m_iq = json.loads((ROOT / 'assets/modules/gfx100s-v9-flog2c-iq.json').read_text('utf-8'))
         by_iq = {p['address']: p['data'] for p in m_iq['patches']}
         self.assertIn(0x0219A508, by_iq)
         self.assertIn(0x021936B4, by_iq)
+        self.assertNotIn(0x0239BE34, by_iq)
+        for va_ae in (0x0249A788, 0x0249A858, 0x0239A9A0, 0x0239AA08):
+            self.assertIn(va_ae, by_iq)
         for va_8e in (
             0x01025C68, 0x01025DB4, 0x01025EB4, 0x01025F40, 0x01026940, 0x010269AC, 0x01026A10,
             0x01026B7C, 0x01027650, 0x01027718, 0x0102777C, 0x010277DC, 0x01027840, 0x010278C4,
@@ -176,7 +179,7 @@ class Gfx100sSafetyAndV9Tests(unittest.TestCase):
         for pn in ('gfx100s-v9-cinema-v60', 'gfx100s-v9-cinema-noosd-v60', 'gfx100s-v9-og-only-v60',
                    'gfx100s-v9-cinema-v90-720m', 'gfx100s-v9-cinema-full-ra-v60'):
             self.assertIn(pn, profs)
-            self.assertEqual(profs[pn]['revision'], 'gfx100s-213-v9.1')
+            self.assertEqual(profs[pn]['revision'], 'gfx100s-213-v9.2')
 
         dat100s = ROOT / 'inputs/GXUP0004.DAT'
         if dat100s.is_file():

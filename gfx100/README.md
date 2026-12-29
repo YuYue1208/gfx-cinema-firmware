@@ -10,11 +10,11 @@
 
 所有 `v14.4.0` 档位均内置 **电影设置第 1 页实时 `视频码率增强 (BITRATE PRO)`**（默认 `480M/300M/200M V60`，随时可免重刷切至 `600M` / `720M V90` 或回落 `原厂 400M`），并严格通过 **Zero-Seg4 零干扰冷启动门禁** 与 **Stage 0..8H 脏 DRAM 冷启动验证**：
 
-| Profile 名称 | `FFINIT.BIN` | `FFBOOT.BIN` | 推荐场景与包含能力 |
-| --- | :---: | :---: | --- |
-| **`gfx100-v14-apex-full-ra-v60`** *(推荐主刷满配)* | `41,096 B` | `36,212,736 B` | **`v14.4.0` 全家桶旗舰版**：在全部 `v14.4.0` 电影机/12-bit LSRAW 双卡 RAID-0/双语原生 UI/触屏波形图/无分裂硬件反挤压/四层超级对焦+INT8 主体 CNN/F-Log2C 降噪升级之上，**完整叠装 `REALA ACE` + `FORTE CHROME`（覆盖静态、全部 5 张电影胶片表与 Q 菜单）** |
-| **`gfx100-v14-apex-v60`** *(默认纯净主力)* | `41,096 B` | `35,979,264 B` | 全部 `v14.4.0` 电影机、Open Gate 24–60P、12-bit RAW、F-Log2C 降噪、原生双语菜单、3D LUT/伪色、音频 DSP、四层对焦融合与 AI CNN（不含 `RA/FC`） |
-| `gfx100-v14-apex-v90` | `41,096 B` | `35,979,264 B` | 与 `gfx100-v14-apex-v60` 同构（默认 `BITRATE PRO` 支持一键在机内切至 `600M/720M V90`，保留历史命名便于兼容） |
+| Profile 名称 | Release 预编译包（[Releases `v14.4.0`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.0)） | `FFINIT.BIN` | `FFBOOT.BIN` | 推荐场景与包含能力 |
+| --- | --- | :---: | :---: | --- |
+| **`gfx100-v14-apex-full-ra-v60`** *(推荐主刷满配)* | `GFX100-5.12-v14.4.0-apex-full-ra-v60-RECOMMENDED.zip` | `41,096 B` | `36,212,736 B` | **`v14.4.0` 全家桶旗舰版**：在全部 `v14.4.0` 电影机/12-bit LSRAW 双卡 RAID-0/双语原生 UI/触屏波形图/无分裂硬件反挤压/四层超级对焦+INT8 主体 CNN/F-Log2C 降噪升级之上，**完整叠装 `REALA ACE` + `FORTE CHROME`（覆盖静态、全部 5 张电影胶片表与 Q 菜单）** |
+| **`gfx100-v14-apex-v60`** *(默认纯净主力)* | `GFX100-5.12-v14.4.0-apex-v60-DEFAULT.zip` | `41,096 B` | `35,979,264 B` | 全部 `v14.4.0` 电影机、Open Gate 24–60P、12-bit RAW、F-Log2C 降噪、原生双语菜单、3D LUT/伪色、音频 DSP、四层对焦融合与 AI CNN（不含 `RA/FC`） |
+| `gfx100-v14-apex-v90` | `GFX100-5.12-v14.4.0-apex-v90.zip` | `41,096 B` | `35,979,264 B` | 与 `gfx100-v14-apex-v60` 同构（默认 `BITRATE PRO` 支持一键在机内切至 `600M/720M V90`，保留历史命名便于兼容） |
 
 > **历史兼容档位**：`configs/profiles.json` 同时完整保留 `stock`（纯原厂 SD 快启测试）、`gfx100-ra-fc-eye`、`gfx100-v8-cinema-*` (`v9.3.0`)、`gfx100-v10-apex-*`、`gfx100-v11-lsraw-*`、`gfx100-v12-apex-*` 与 `gfx100-v13-apex-*`（已指向 `v14.4.0`）。
 

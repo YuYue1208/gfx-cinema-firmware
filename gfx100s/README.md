@@ -12,12 +12,12 @@ GFX100S 2.13 同时支持两种非破坏性 SD 启动布局（均 **0 闪存写�
 - **`--layout packed`（通用独立版，默认）**：自包含完整 RAM 映像，不依赖机身内 NOR 版本，兼容 `RA/FC` 全家桶。
 - **`--layout hyb2`（<1.1 MB 混合 NOR 极速版）**：仅限**机身内置原厂固件已为 `2.13`** 的机器，直接从机身只读 NOR 复用未改动段、`FFBOOT.BIN` 仅 **`1,109,432 B`（~1.06 MiB）**，冷启动仅约 **4–5 秒**（零闪存写入）。
 
-| Profile 名称 | 布局 (`--layout`) | `FFINIT.BIN` | `FFBOOT.BIN` | 推荐场景与包含能力 |
-| --- | :---: | :---: | :---: | --- |
-| **`gfx100s-v14-apex-full-ra-v60`** *(推荐满配)* | `packed` | `41,568 B` | `37,916,672 B` | **`v14.4.0` 全家桶旗舰版**：`REALA ACE` + `FORTE CHROME`（静态 + 全部 5 张电影表 + Q 菜单）+ 全部 `v14.4.0` Open Gate 24–60P、12-bit LSRAW 双卡 RAID-0、F-Log2C 抗噪、双语菜单、触屏波形、零分裂反挤压、四层对焦与 AI CNN |
-| **`gfx100s-v14-apex-v60`** *(默认纯净主力)* | `packed` | `41,568 B` | `37,707,776 B` | 全部 `v14.4.0` 电影机/RAW/UI/AI/音频/动态范围功能（不含 `RA/FC`），内置第 1 页实时 `BITRATE PRO`（480M/600M/720M） |
-| **`gfx100s-v14-apex-v60`** *(极速混合版)* | **`hyb2`** | `41,568 B` | **`1,109,432 B`** | 与上面功能完全一致，仅限机身内置 `2.13` NOR，约 **4–5 秒极速冷启动** |
-| `gfx100s-v14-apex-v90` | `packed` / `hyb2` | `41,568 B` | 同上 | 同构兼容别名（可在机内实时切至 `600M/720M V90`） |
+| Profile 名称 | Release 预编译包（[Releases `v14.4.0`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.0)） | 布局 (`--layout`) | `FFINIT.BIN` | `FFBOOT.BIN` | 推荐场景与包含能力 |
+| --- | --- | :---: | :---: | :---: | --- |
+| **`gfx100s-v14-apex-full-ra-v60`** *(推荐满配)* | `GFX100S-2.13-v14.4.0-apex-full-ra-v60-RECOMMENDED.zip` | `packed` | `41,568 B` | `37,916,672 B` | **`v14.4.0` 全家桶旗舰版**：`REALA ACE` + `FORTE CHROME`（静态 + 全部 5 张电影表 + Q 菜单）+ 全部 `v14.4.0` Open Gate 24–60P、12-bit LSRAW 双卡 RAID-0、F-Log2C 抗噪、双语菜单、触屏波形、零分裂反挤压、四层对焦与 AI CNN |
+| **`gfx100s-v14-apex-v60`** *(默认纯净主力)* | `GFX100S-2.13-v14.4.0-apex-v60-DEFAULT.zip` | `packed` | `41,568 B` | `37,707,776 B` | 全部 `v14.4.0` 电影机/RAW/UI/AI/音频/动态范围功能（不含 `RA/FC`），内置第 1 页实时 `BITRATE PRO`（480M/600M/720M） |
+| **`gfx100s-v14-apex-v60`** *(极速混合版)* | `GFX100S-2.13-v14.4.0-apex-v60-hyb2-FASTBOOT.zip` | **`hyb2`** | `41,568 B` | **`1,109,432 B`** | 与上面功能完全一致，仅限机身内置 `2.13` NOR，约 **4–5 秒极速冷启动** |
+| `gfx100s-v14-apex-v90` | `GFX100S-2.13-v14.4.0-apex-v90.zip` / `...-v90-hyb2.zip` | `packed` / `hyb2` | `41,568 B` | 同上 | 同构兼容别名（可在机内实时切至 `600M/720M V90`） |
 
 > **历史兼容档位**：`configs/profiles.json` 同时保留 `stock`、`ra`、`ra-fc`、`ra-fc-eye`、`gfx100s-v9-cinema-*` (`v9.3.0`)、`gfx100s-v10-apex-*`、`gfx100s-v11-lsraw-*`、`gfx100s-v12-apex-*` 与 `gfx100s-v13-apex-*`（已指向 `v14.4.0`）。
 

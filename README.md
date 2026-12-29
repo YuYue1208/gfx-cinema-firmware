@@ -14,13 +14,13 @@
 
 ## 目录导航 / Quick Navigation
 
-| 机型 / 模块 | 原厂基线 | 独立目录与详细手册 | 开机触发组合键 | 推荐主力 Profile |
-| --- | --- | --- | --- | --- |
-| **Fujifilm GFX100** | `5.12` (`GXUP0003.DAT`) | [`gfx100/README.md`](gfx100/README.md) | 按住 **后拨轮向内 + `AF-ON`**（或 `Fn1`）开机，亮屏后松手 | `gfx100-v14-apex-full-ra-v60` *(满配含 RA/FC)*<br>`gfx100-v14-apex-v60` *(纯净主力)* |
-| **Fujifilm GFX100S** | `2.13` (`GXUP0004.DAT`) | [`gfx100s/README.md`](gfx100s/README.md) | 按住 **后拨轮向内 + `AF-ON`** 开机，尾部绿灯闪亮/亮屏后松手 | `gfx100s-v14-apex-full-ra-v60` *(满配含 RA/FC)*<br>`gfx100s-v14-apex-v60` *(支持 `packed` 与 `<1.1 MB` `hyb2` 极速启动)* |
-| **RAW 转码工具** | 零依赖 C11 / Win64 | [`tools/frw2dng/README.md`](tools/frw2dng/README.md) | `frw2dng.exe G50000A.FRW ./out_dng` | `LSRAW-V14` → CinemaDNG 1.4+ & Gyroflow `.gcsv` |
-| **版本演进日志** | `v9.0.0 → v14.4.0` | [`CHANGELOG.md`](CHANGELOG.md) | — | 完整工程架构与缺陷根治记录 |
-| **开源致谢与许可** | GPL-2.0 | [`UPSTREAM.md`](UPSTREAM.md) / [`LICENSE`](LICENSE) | — | 上游项目来源与版权边界 |
+| 机型 / 模块 | 原厂基线 | 独立目录与详细手册 | 预编译固件包（GitHub Releases） | 开机触发组合键 | 推荐主力 Profile |
+| --- | --- | --- | --- | --- | --- |
+| **Fujifilm GFX100** | `5.12` (`GXUP0003.DAT`) | [`gfx100/README.md`](gfx100/README.md) | [**`GFX100-5.12-v14.4.0-*`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.0) | 按住 **后拨轮向内 + `AF-ON`**（或 `Fn1`）开机，亮屏后松手 | `gfx100-v14-apex-full-ra-v60` *(满配含 RA/FC)*<br>`gfx100-v14-apex-v60` *(纯净主力)* |
+| **Fujifilm GFX100S** | `2.13` (`GXUP0004.DAT`) | [`gfx100s/README.md`](gfx100s/README.md) | [**`GFX100S-2.13-v14.4.0-*`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.0) | 按住 **后拨轮向内 + `AF-ON`** 开机，尾部绿灯闪亮/亮屏后松手 | `gfx100s-v14-apex-full-ra-v60` *(满配含 RA/FC)*<br>`gfx100s-v14-apex-v60` *(支持 `packed` 与 `<1.1 MB` `hyb2` 极速启动)* |
+| **RAW 转码工具** | 零依赖 C11 / Win64 | [`tools/frw2dng/README.md`](tools/frw2dng/README.md) | [**`frw2dng-v14.4.0-win64-and-ai-tools.zip`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.0) | `frw2dng.exe G50000A.FRW ./out_dng` | `LSRAW-V14` → CinemaDNG 1.4+ & Gyroflow `.gcsv` |
+| **版本演进日志** | `v9.0.0 → v14.4.0` | [`CHANGELOG.md`](CHANGELOG.md) | — | — | 完整工程架构与缺陷根治记录 |
+| **开源致谢与许可** | GPL-2.0 | [`UPSTREAM.md`](UPSTREAM.md) / [`LICENSE`](LICENSE) | — | — | 上游项目来源与版权边界 |
 
 ---
 
@@ -170,9 +170,20 @@
 
 ---
 
-## 三、快速上手与从零本地构建（零第三方 Python 依赖）
+## 三、快速上手：预编译下载（推荐）与本地从零构建
 
-> 本仓库遵循开源版权边界，**不包含**富士官方 `.DAT` 与预编译 `FFBOOT.BIN/FFINIT.BIN`；你可以自行从富士官网下载对应原厂 `.DAT` 在本地几秒内 100% 字节级复现任意档位。
+### 方式 A：直接下载预编译 SD 固件包（推荐）
+
+前往 [**GitHub Releases `v14.4.0`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.0) 按机型直接下载预编译 ZIP（均附 `SHA256SUMS.txt` 校验清单）：
+- **GFX100 (`5.12`) 推荐主刷**：`GFX100-5.12-v14.4.0-apex-full-ra-v60-RECOMMENDED.zip`（含 RA+FC 满配）或 `GFX100-5.12-v14.4.0-apex-v60-DEFAULT.zip`
+- **GFX100S (`2.13`) 推荐主刷**：`GFX100S-2.13-v14.4.0-apex-full-ra-v60-RECOMMENDED.zip`（含 RA+FC 满配）、`GFX100S-2.13-v14.4.0-apex-v60-DEFAULT.zip` 或 `GFX100S-2.13-v14.4.0-apex-v60-hyb2-FASTBOOT.zip`（仅限机身 2.13 NOR，4–5 秒极速启动）
+- **RAW 后处理工具**：`frw2dng-v14.4.0-win64-and-ai-tools.zip`
+
+解压后将 **`FFINIT.BIN`** 与 **`FFBOOT.BIN`** 放入干净的 exFAT SD 卡根目录，安全弹出后按住对应双键开机即可。
+
+### 方式 B：从官方原厂 `.DAT` 本地复现构建（零第三方 Python 依赖）
+
+> 本 Git 源码树遵循开源版权边界，**不提交**富士官方 `.DAT` 与二进制 `FFBOOT.BIN/FFINIT.BIN`（预编译包统一发布在 [Releases `v14.4.0`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.0)）；你也可自行从富士官网下载对应原厂 `.DAT` 在本地几秒内 100% 字节级复现任意档位。
 
 ### 1. GFX100 (`5.12` / `GXUP0003.DAT`) 本地构建
 

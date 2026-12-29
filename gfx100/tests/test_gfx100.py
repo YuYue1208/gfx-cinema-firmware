@@ -1,4 +1,4 @@
-"""中文模块说明：GFX100 5.12 独立防砖安全门禁、打包边界与 v9.2.1 电影机模块全量不变量验证。"""
+"""中文模块说明：GFX100 5.12 独立防砖安全门禁、打包边界与 v9.3.0 电影机模块全量不变量验证。"""
 
 import copy
 import json
@@ -30,6 +30,15 @@ class Gfx100SafetyAndV9Tests(unittest.TestCase):
         for mod_name in (
             'gfx100-ra', 'gfx100-fc', 'gfx100-eye', 'gfx100-og-2880',
             'gfx100-v8-og-dual-engine', 'gfx100-br-720m-v90',
+            'gfx100-v10-highrate-50-60p', 'gfx100-v10-menu-desqueeze',
+            'gfx100-v10-menu-desqueeze-ra', 'gfx100-v10-cinema-osd',
+            'gfx100-v10-af-super-fusion', 'gfx100-v10-sys-turbo',
+            'gfx100-v11-lsraw-video',
+            'gfx100-v12-native-ui-pro', 'gfx100-v12-native-ui-pro-ra',
+            'gfx100-v12-cinema-pro', 'gfx100-v12-lsraw-video',
+            'gfx100-v12-stills-computational', 'gfx100-v12-subject-ai-cnn',
+            'gfx100-v13-native-ui-pro', 'gfx100-v13-native-ui-pro-ra',
+            'gfx100-v13-lsraw-raid0', 'gfx100-v13-ultra-formats',
         ):
             with self.assertRaises(ValueError) as ctx:
                 FeatureModules(ROOT).apply(dummy_other, [mod_name], config=self.other_model_cfg)
@@ -173,22 +182,39 @@ class Gfx100SafetyAndV9Tests(unittest.TestCase):
         self.assertEqual(by_og[0x043BD95C], struct.pack('<I', 0xE3A0460C).hex())
         self.assertEqual(by_og[0x043BD970], struct.pack('<I', 0xE3A0361A).hex())
         self.assertEqual(by_og[0x043BD9AC], struct.pack('<I', 0x93A00000).hex())
-        # Live VDECODE 36M bs / 26M fb + External OG hooks + v9.1.0 AF CDAF/240L-PDAF + 7x #0x2B CONSTRAIN_*
-        self.assertEqual(by_og[0x043E4A84], struct.pack('<I', 0xE3A03624).hex())
+        # Live VDECODE 18M bs (3x18M=54M -> fb[2]=0x73000000, 35 MiB clear of MasterMem 0x76D06000!) / 26M fb + External OG hooks + v9.1.0 AF CDAF/240L-PDAF + 7x #0x2B CONSTRAIN_*
+        self.assertEqual(by_og[0x043E4A84], struct.pack('<I', 0xE3A03612).hex())
         self.assertEqual(by_og[0x043E4AC8], struct.pack('<I', 0xE3A0361A).hex())
+        fbs = struct.unpack_from('<4I', bytes.fromhex(by_og[0x0447C44C]), 0)
+        self.assertFalse(fbs[2] < 0x78D00000 and fbs[2] + 0x01A00000 > 0x76D06000, f'VDECODE fb[2] overlaps 0x76D06000: {hex(fbs[2])}')
         for ext_va in (0x043A88F4, 0x043A9260, 0x043EDE60, 0x0447C44C, 0x0447C324, 0x043E5140, 0x0231F410):
             self.assertIn(ext_va, by_og)
         self.assertIn(0x025E1CE4, by_og)
         self.assertEqual(by_og[0x02452838], struct.pack('<I', 0x1A000006).hex())
         for va_2b in (0x01085DF8, 0x01085E74, 0x01087364, 0x010878F0, 0x01087964, 0x010879E0, 0x01087A5C):
             self.assertIn(va_2b, by_og)
+        for va_sd in (0x01FBCA80, 0x00EED000, 0x01254B68, 0x0124FAB8):
+            self.assertNotIn(va_sd, by_og, f'Banned clock-gated SDHCI MMIO / pin-teardown / XN-R8 SD stub must NEVER be present: 0x{va_sd:08X}!')
+        # v13.2.2 Non-shadowing +16 CCDTG/OB hooks & single-line w=560 native FDL specs!
+        for va_16 in (0x02597428, 0x0259AB68, 0x023EB238):
+            self.assertIn(va_16, by_og, f'v13.2.2 non-shadowing +16 CCDTG/OB hook missing: 0x{va_16:08X}')
+        for va_0 in (0x02597418, 0x0259AB58, 0x023EB228):
+            self.assertNotIn(va_0, by_og, f'Shadowed +0 CCDTG/OB hook must NOT be present: 0x{va_0:08X}')
+        fdl_blob = bytes.fromhex(by_og[0x04054C90])
+        for fidx in (0, 1, 3, 4):
+            self.assertEqual(struct.unpack_from('<hb', fdl_blob, fidx * 8), (560, 1))
+        self.assertEqual(by_og[0x041B348C], struct.pack('<H', 330).hex())
 
-        # v9.2.0 Mod2: LIVE 31-pt Gamma + LIVE 40-pt LUT + 4x Pure-AE HLG-AE hooks (0x0242A86C removed!) + ALL 19 #0x8E normalizers
+        # v9.3.0 Mod2: True-Color F-Gamut C (CCM[12]+FG_TO_FGC_Q10+ChromaMat/Luma-Chroma bypass) + LIVE 31/40-pt LUT + 4x Pure-AE HLG-AE hooks + ALL 19 #0x8E normalizers
         m_iq = json.loads((ROOT / 'assets/modules/gfx100-v8-flog2c-iq.json').read_text('utf-8'))
         by_iq = {p['address']: p['data'] for p in m_iq['patches']}
         self.assertIn(0x0222B71C, by_iq)
         self.assertIn(0x022248C8, by_iq)
         self.assertNotIn(0x0242A86C, by_iq)
+        self.assertNotIn(0x021F4FC8, by_iq, 'BUG-143-SS14: rogue unconditional 0x5D/0x63 shutter_180 hook must NEVER be present!')
+        for va_color in (0x0222592C, 0x02225FFC, 0x0222BA14, 0x0222BB0C):
+            self.assertIn(va_color, by_iq)
+        self.assertIn(struct.pack('<9h', 825, 161, 38, 46, 875, 103, 0, 26, 998).hex(), by_iq[0x0189C560])
         for va_ae in (0x025290D0, 0x025291A0, 0x024293D8, 0x02429440):
             self.assertIn(va_ae, by_iq)
         for va_8e in (
@@ -205,16 +231,386 @@ class Gfx100SafetyAndV9Tests(unittest.TestCase):
         for pn in ('gfx100-v8-cinema-v60', 'gfx100-v8-cinema-noosd-v60', 'gfx100-v8-og-only-v60',
                    'gfx100-v8-cinema-v90-720m', 'gfx100-v8-cinema-full-ra-v60'):
             self.assertIn(pn, profs)
-            self.assertEqual(profs[pn]['revision'], 'gfx100-512-v9.2.1')
+            self.assertEqual(profs[pn]['revision'], 'gfx100-512-v9.3.0')
 
         dat100 = ROOT / 'inputs/GXUP0003.DAT'
         if dat100.is_file():
             fw = FirmwareImage(dat100, self.cfg_100)
             for pn in ('gfx100-v8-cinema-v60', 'gfx100-v8-cinema-noosd-v60', 'gfx100-v8-og-only-v60',
-                       'gfx100-v8-cinema-v90-720m', 'gfx100-v8-cinema-full-ra-v60'):
+                       'gfx100-v8-cinema-v90-720m', 'gfx100-v8-cinema-full-ra-v60',
+                       'gfx100-v10-apex-v60', 'gfx100-v10-apex-v90-720m', 'gfx100-v10-apex-full-ra-v60',
+                       'gfx100-v11-lsraw-v60', 'gfx100-v11-lsraw-v90-720m', 'gfx100-v11-lsraw-full-ra-v60',
+                       'gfx100-v12-apex-v60', 'gfx100-v12-apex-v90-720m', 'gfx100-v12-apex-full-ra-v60',
+                       'gfx100-v13-apex-v60', 'gfx100-v13-apex-v90-720m', 'gfx100-v13-apex-full-ra-v60',
+                       'gfx100-v14-apex-v60', 'gfx100-v14-apex-v90', 'gfx100-v14-apex-full-ra-v60'):
                 ram_buf = bytearray(fw.ram())
                 FeatureModules(ROOT).apply(ram_buf, profs[pn]['modules'], config=self.cfg_100)
                 self.assertEqual(len(ram_buf), ram_limit)
+
+    def test_gfx100_v10_apex_modules_collision_and_early_led_guards(self):
+        """方法说明：校验 GFX100 5.12 全部 v10.0.0 模块不变量、零碰撞矩阵、早亮绿灯校验拒绝及 v10 配置完整性。"""
+        v10_core = (
+            'gfx100-v10-highrate-50-60p',
+            'gfx100-v10-menu-desqueeze',
+            'gfx100-v10-cinema-osd',
+            'gfx100-v10-af-super-fusion',
+            'gfx100-v10-sys-turbo',
+        )
+        ram_limit = self.cfg_100['ram_bytes']
+        mod_bytes = {}
+        for mod_name in v10_core + ('gfx100-v10-menu-desqueeze-ra',):
+            m = json.loads((ROOT / f'assets/modules/{mod_name}.json').read_text('utf-8'))
+            self.assertEqual(m['model'], 'GFX100')
+            self.assertEqual(m['firmware'], '5.12')
+            self.assertIn(m['version'], ('v10.0.0', 'v11.0.0'))
+            self.assertEqual(m['kind'], 'patches')
+            self.assertGreater(len(m['patches']), 0)
+            s = set()
+            for p in m['patches']:
+                raw = bytes.fromhex(p['data'])
+                end = p['address'] + len(raw)
+                self.assertLessEqual(end, ram_limit)
+                self.assertFalse(p['address'] < 0x00940000 and end > 0x008B0000)
+                s.update(range(p['address'], end))
+            mod_bytes[mod_name] = s
+
+        for i, a in enumerate(v10_core):
+            for b in v10_core[i + 1:]:
+                self.assertEqual(len(mod_bytes[a] & mod_bytes[b]), 0, f'{a} overlaps {b}')
+
+        # Verify RA chain variant strictly requires gfx100-ra and checks RA measure hook bytes
+        m_ra_menu = json.loads((ROOT / 'assets/modules/gfx100-v10-menu-desqueeze-ra.json').read_text('utf-8'))
+        self.assertIn('gfx100-ra', m_ra_menu['requires'])
+        by_rm = {p['address']: p['old'] for p in m_ra_menu['patches']}
+        self.assertEqual(by_rm[0x0402314C], '04f01fe560218b00')
+
+        # Verify early_led rejects corrupted/empty RAM descriptors
+        loader = SdLoader(ROOT, self.cfg_100)
+        with self.assertRaises(ValueError):
+            loader.verified_green_led_writes(bytes(ram_limit))
+
+        profs = json.loads((ROOT / 'configs/profiles.json').read_text('utf-8'))
+        for pn in ('gfx100-v10-apex-v60', 'gfx100-v10-apex-v90-720m', 'gfx100-v10-apex-full-ra-v60'):
+            self.assertIn(pn, profs)
+            self.assertEqual(profs[pn]['revision'], 'gfx100-512-v10.0.0')
+            self.assertIn('gfx100-v10-highrate-50-60p', profs[pn]['modules'])
+            self.assertIn('gfx100-v10-af-super-fusion', profs[pn]['modules'])
+            self.assertIn('gfx100-v10-sys-turbo', profs[pn]['modules'])
+
+    def test_gfx100_v11_lsraw_video_module_and_profiles(self):
+        """方法说明：校验 GFX100 5.12 v11.0.0 硬件 LSRAW 压缩内录 RAW 模块的零 NEON/VFP 审计、零碰撞矩阵及配置完整性。"""
+        m = json.loads((ROOT / 'assets/modules/gfx100-v11-lsraw-video.json').read_text('utf-8'))
+        self.assertEqual(m['model'], 'GFX100')
+        self.assertEqual(m['firmware'], '5.12')
+        self.assertEqual(m['version'], 'v11.0.0')
+        self.assertEqual(m['kind'], 'patches')
+        aud = m['audit']
+        self.assertEqual((aud['neon'], aud['vfp_d16_insns'], aud['d16_31'], aud['undefs']), (0, 0, 0, 0))
+        ram_limit = self.cfg_100['ram_bytes']
+        v11_bytes = set()
+        for p in m['patches']:
+            raw = bytes.fromhex(p['data'])
+            end = p['address'] + len(raw)
+            self.assertLessEqual(end, ram_limit)
+            self.assertFalse(p['address'] < 0x00940000 and end > 0x008B0000)
+            v11_bytes.update(range(p['address'], end))
+
+        for other in (
+            'gfx100-v8-og-dual-engine', 'gfx100-v8-flog2c-iq', 'gfx100-v10-highrate-50-60p',
+            'gfx100-v10-menu-desqueeze', 'gfx100-v10-menu-desqueeze-ra', 'gfx100-v10-cinema-osd',
+            'gfx100-v10-af-super-fusion', 'gfx100-v10-sys-turbo', 'gfx100-br-720m-v90',
+        ):
+            om = json.loads((ROOT / f'assets/modules/{other}.json').read_text('utf-8'))
+            ob = set()
+            for p in om['patches']:
+                ob.update(range(p['address'], p['address'] + len(bytes.fromhex(p['data']))))
+            self.assertEqual(len(v11_bytes & ob), 0, f'gfx100-v11-lsraw-video overlaps {other}')
+
+        profs = json.loads((ROOT / 'configs/profiles.json').read_text('utf-8'))
+        for pn in ('gfx100-v11-lsraw-v60', 'gfx100-v11-lsraw-v90-720m', 'gfx100-v11-lsraw-full-ra-v60'):
+            self.assertIn(pn, profs)
+            self.assertEqual(profs[pn]['revision'], 'gfx100-512-v11.0.0')
+            self.assertIn('gfx100-v11-lsraw-video', profs[pn]['modules'])
+
+    def test_gfx100_v12_all_four_groups_collision_and_audit_guards(self):
+        """方法说明：校验 GFX100 5.12 v12.0.0 全部四大王炸组模块的零 NEON/VFP/D16..31 审计、零低端碰撞及配置完整性。"""
+        v12_mods = (
+            'gfx100-v12-native-ui-pro',
+            'gfx100-v12-cinema-pro',
+            'gfx100-v12-lsraw-video',
+            'gfx100-v12-stills-computational',
+            'gfx100-v12-subject-ai-cnn',
+        )
+        ram_limit = self.cfg_100['ram_bytes']
+        mod_bytes = {}
+        for mod_name in v12_mods + ('gfx100-v12-native-ui-pro-ra',):
+            m = json.loads((ROOT / f'assets/modules/{mod_name}.json').read_text('utf-8'))
+            self.assertEqual(m['model'], 'GFX100')
+            self.assertEqual(m['firmware'], '5.12')
+            self.assertIn(m['version'], ('v12.0.0', 'v14.0.0', 'v14.1.0', 'v14.2.0', 'v14.3.0', 'v14.4.0'))
+            aud = m['audit']
+            self.assertEqual((aud['neon'], aud['vfp_d16_insns'], aud['d16_31'], aud['undefs']), (0, 0, 0, 0))
+            s = set()
+            for p in m['patches']:
+                raw = bytes.fromhex(p['data'])
+                end = p['address'] + len(raw)
+                self.assertLessEqual(end, ram_limit)
+                self.assertFalse(p['address'] < 0x00940000 and end > 0x008B0000)
+                s.update(range(p['address'], end))
+            mod_bytes[mod_name] = s
+
+        for i, a in enumerate(v12_mods):
+            for b in v12_mods[i + 1:]:
+                self.assertEqual(len(mod_bytes[a] & mod_bytes[b]), 0, f'{a} overlaps {b}')
+
+        ra_chain_allow = set()
+        for va in (0x04022FDC, 0x04023038, 0x04023094, 0x040230F0, 0x0402314C,
+                   0x0157962C, 0x015945DC, 0x015A4AA4, 0x015A4AC4):
+            ra_chain_allow.update(range(va, va + 8))
+        fc_chain_allow = set()
+        for va in (0x0157962C, 0x015945DC, 0x015A4AA4, 0x015A4AC4):
+            fc_chain_allow.update(range(va, va + 8))
+        for base_n in ('gfx100-ra', 'gfx100-fc'):
+            bm = json.loads((ROOT / f'assets/modules/{base_n}.json').read_text('utf-8'))
+            bs = set()
+            for addr, _, sz in bm['records']:
+                bs.update(range(addr, addr + sz))
+            for mod_name in ('gfx100-v12-native-ui-pro-ra', 'gfx100-v12-cinema-pro', 'gfx100-v12-lsraw-video', 'gfx100-v12-stills-computational', 'gfx100-v12-subject-ai-cnn'):
+                ov = mod_bytes[mod_name] & bs
+                if mod_name == 'gfx100-v12-native-ui-pro-ra':
+                    allow = ra_chain_allow if base_n == 'gfx100-ra' else fc_chain_allow
+                    self.assertTrue(ov.issubset(allow), f'Unexpected {mod_name} overlap with {base_n}: {[hex(x) for x in sorted(ov - allow)[:8]]}')
+                else:
+                    self.assertEqual(len(ov), 0, f'{mod_name} overlaps {base_n} records!')
+
+        for co_mod in ('gfx100-v8-og-dual-engine', 'gfx100-v8-flog2c-iq', 'gfx100-v10-highrate-50-60p',
+                       'gfx100-v10-af-super-fusion', 'gfx100-v10-sys-turbo', 'gfx100-br-720m-v90'):
+            om = json.loads((ROOT / f'assets/modules/{co_mod}.json').read_text('utf-8'))
+            ob = set()
+            for p in om['patches']:
+                ob.update(range(p['address'], p['address'] + len(bytes.fromhex(p['data']))))
+            for mod_name in v12_mods:
+                self.assertEqual(len(mod_bytes[mod_name] & ob), 0, f'{mod_name} overlaps {co_mod}')
+
+        profs = json.loads((ROOT / 'configs/profiles.json').read_text('utf-8'))
+        for pn in ('gfx100-v12-apex-v60', 'gfx100-v12-apex-v90-720m', 'gfx100-v12-apex-full-ra-v60'):
+            self.assertIn(pn, profs)
+            self.assertEqual(profs[pn]['revision'], 'gfx100-512-v12.0.0')
+            for req in ('gfx100-v12-cinema-pro', 'gfx100-v12-lsraw-video', 'gfx100-v12-stills-computational', 'gfx100-v12-subject-ai-cnn'):
+                self.assertIn(req, profs[pn]['modules'])
+
+        # Guard ALL v12 runtime scratch/state/LUT/code/BSS ranges strictly outside stock R00..R09 AND Seg 3/4 live BSS!
+        stock_regs = [(r['address'], r['address'] + r['decoded_size']) for r in self.cfg_100['regions']]
+        seg_bss_forbidden = ((0x00EA4D80, 0x00EDDA00), (0x00F80400, 0x00FDDA00))
+        v12_rt = (
+            (0x00F30000, 0x00F38800), (0x00F40000, 0x00F48800), (0x00F50000, 0x00F58800),
+            (0x00F60000, 0x00F80000), (0x00FF4000, 0x0100B000), (0x01028000, 0x01056000),
+        )
+        for lo, hi in v12_rt:
+            for rlo, rhi in stock_regs + list(seg_bss_forbidden):
+                self.assertFalse(lo < rhi and rlo < hi, f'v12 range [0x{lo:08X}..0x{hi:08X}) overlaps stock/BSS [0x{rlo:08X}..0x{rhi:08X})!')
+
+    def test_gfx100_v13_ultra_raid0_native_ui_guards(self):
+        """方法说明：校验 GFX100 5.12 v13.0.0 全套模块（原生格式切换器、双卡 RAID-0、六大超采格式）的零 NEON/VFP、零非法碰撞、PB1/PB2 3072 与配置完整性。"""
+        v13_mods = (
+            'gfx100-v13-native-ui-pro',
+            'gfx100-v13-lsraw-raid0',
+            'gfx100-v13-ultra-formats',
+            'gfx100-v12-cinema-pro',
+            'gfx100-v12-subject-ai-cnn',
+        )
+        ram_limit = self.cfg_100['ram_bytes']
+        mod_bytes = {}
+        for mod_name in ('gfx100-v13-native-ui-pro', 'gfx100-v13-native-ui-pro-ra',
+                         'gfx100-v13-lsraw-raid0', 'gfx100-v13-ultra-formats'):
+            m = json.loads((ROOT / f'assets/modules/{mod_name}.json').read_text('utf-8'))
+            self.assertEqual(m['model'], 'GFX100')
+            self.assertEqual(m['firmware'], '5.12')
+            self.assertIn(m['version'], ('v14.0.0', 'v14.1.0', 'v14.2.0', 'v14.3.0', 'v14.4.0'))
+            aud = m['audit']
+            self.assertEqual((aud['neon'], aud['vfp_d16_insns'], aud['d16_31'], aud['undefs']), (0, 0, 0, 0))
+            s = set()
+            for p in m['patches']:
+                raw = bytes.fromhex(p['data'])
+                end = p['address'] + len(raw)
+                self.assertLessEqual(end, ram_limit)
+                self.assertFalse(p['address'] < 0x00940000 and end > 0x008B0000)
+                s.update(range(p['address'], end))
+            mod_bytes[mod_name] = s
+        for mod_name in ('gfx100-v12-cinema-pro', 'gfx100-v12-subject-ai-cnn'):
+            m = json.loads((ROOT / f'assets/modules/{mod_name}.json').read_text('utf-8'))
+            s = set()
+            for p in m['patches']:
+                s.update(range(p['address'], p['address'] + len(bytes.fromhex(p['data']))))
+            mod_bytes[mod_name] = s
+
+        for i, a in enumerate(v13_mods):
+            for b in v13_mods[i + 1:]:
+                self.assertEqual(len(mod_bytes[a] & mod_bytes[b]), 0, f'{a} overlaps {b}')
+
+        m_ul = json.loads((ROOT / 'assets/modules/gfx100-v13-ultra-formats.json').read_text('utf-8'))
+        by_ul = {p['address']: bytes.fromhex(p['data']) for p in m_ul['patches']}
+        self.assertEqual(struct.unpack_from('<I', by_ul[0x00F50000], 0)[0], 0x33315556)
+        self.assertLess(0x00F50000 + len(by_ul[0x00F50000]), 0x00F58000)
+        self.assertNotIn(0x043A9260, by_ul, 'v13.2.0 must keep stock 2880 playback cap (no 4096x3072 ch28 overflow!)')
+        self.assertNotIn(0x043EDE60, by_ul, 'v13.2.0 must keep stock 2880 playback cap (no 4096x3072 ch28 overflow!)')
+        self.assertIn(0x022248D4, by_ul, 'v13-ultra-formats must wire Topaz XP4 40-pt DR/DCG hook @ 0x022248D4')
+        self.assertIn(0x01341DC8, by_ul, 'v14-ultra-formats must wire 3200x2400 OG 50/60P getW hook @ 0x01341DC8')
+        self.assertIn(0x01341F38, by_ul, 'v14-ultra-formats must wire 3200x2400 OG 50/60P getH hook @ 0x01341F38')
+        self.assertIn(0x023CC4D8, by_ul, 'v14-ultra-formats must wire runtime BITRATE PRO hook @ 0x023CC4D8')
+        self.assertIn(0x00F58000, by_ul, 'v14-ultra-formats must explicitly zero-init .bss @ 0x00F58000')
+
+        # v14.1: True LCDC1 PIC0_POS/PIC1_POS (0x012CEB78/0x012CEC48, SCALE untouched!) & explicit .bss zero-init in v12-cinema-pro
+        m_cp = json.loads((ROOT / 'assets/modules/gfx100-v12-cinema-pro.json').read_text('utf-8'))
+        by_cp = {p['address']: bytes.fromhex(p['data']) for p in m_cp['patches']}
+        self.assertEqual(m_cp['version'], 'v14.4.0')
+        self.assertIn(0x012CEB78, by_cp, 'v14.1 cinema-pro must wire LCDC1 PIC0_POS desqueeze hook')
+        self.assertIn(0x012CEC48, by_cp, 'v14.1 cinema-pro must wire LCDC1 PIC1_POS desqueeze hook')
+        self.assertNotIn(0x012CEB88, by_cp, 'v14.1 cinema-pro must NOT hook PIC0_SIZE (corrupted PIC0_SCALE!)')
+        self.assertNotIn(0x012CEC58, by_cp, 'v14.1 cinema-pro must NOT hook PIC1_SIZE (corrupted PIC1_SCALE!)')
+        self.assertIn(0x00F48000, by_cp, 'v14.1 cinema-pro must explicitly zero-init .bss @ 0x00F48000')
+
+        # Guard P0-1/P0-2/P0-3 in v13-native-ui-pro[-ra]: fn_dof_main callsite patched (callee untouched) + all 4 RA icon chains present!
+        for ui_n, is_ra in (('gfx100-v13-native-ui-pro', False), ('gfx100-v13-native-ui-pro-ra', True)):
+            m_ui = json.loads((ROOT / f'assets/modules/{ui_n}.json').read_text('utf-8'))
+            by_ui = {p['address']: bytes.fromhex(p['data']) for p in m_ui['patches']}
+            self.assertEqual(m_ui['version'], 'v14.4.0')
+            self.assertIn(0x0401F8E0, by_ui, f'{ui_n} must expand arena strlen cap 64->255 @ 0x0401F8E0')
+            self.assertEqual(by_ui[0x0401F8E0], struct.pack('<I', 0xE35000FF))
+            self.assertIn('录制格式 MOV/RAW'.encode('utf-8') + b'\x1fREC MOV / RAW', by_ui[0x00F00000])
+            self.assertIn('4K全开门 24P 10b MOV'.encode('utf-8') + b'\x1f4K OG 24P OS 10b MOV', by_ui[0x00F00000])
+            self.assertIn('4K全开门 12b 无损双RAW'.encode('utf-8') + b'\x1f4K OG 12b Lossless 2SD', by_ui[0x00F00000])
+            self.assertIn('监看红框波形'.encode('utf-8') + b'\x1fCINEMA SCOPES', by_ui[0x00F00000])
+            self.assertIn('红框+波形(可触屏拖动)'.encode('utf-8') + b'\x1fFRAME+WF (Touch Drag)', by_ui[0x00F00000])
+            self.assertIn('变形反挤压'.encode('utf-8') + b'\x1fANAMORPHIC DESQ', by_ui[0x00F00000])
+            self.assertNotIn('RAW存储模式'.encode('utf-8'), by_ui[0x00F00000])
+            self.assertNotIn(b'3.8K', by_ui[0x00F00000])
+            self.assertNotIn('稳录'.encode('utf-8'), by_ui[0x00F00000])
+            self.assertIn(0x02174098, by_ui, f'{ui_n} must hook fn_dof_main callsite 0x02174098')
+            self.assertNotIn(0x02147BA8, by_ui, f'{ui_n} must NEVER overwrite callee entry 0x02147BA8')
+            self.assertIn(0x02177BFC, by_ui, f'{ui_n} must hook fn_dof_allow 0x02177BFC')
+            self.assertIn(0x00F18000, by_ui, f'{ui_n} must explicitly zero-init .bss @ 0x00F18000')
+            self.assertIn(0x00F78000, by_ui, f'{ui_n} must explicitly zero-init V12_STATE @ 0x00F78000')
+            # v14.0.0: Page-1 placement (right after MOVIE MODE at idx 2..6: REC FORMAT PRO, RAW STORAGE PRO, BITRATE PRO, DR/DCG PRO, CINEMA SCOPES)
+            self.assertIn(0x01584108 + 20, by_ui)
+            self.assertIn(0x01581F88 + 20, by_ui)
+            self.assertIn(0x01581CC8 + 20, by_ui)
+            mv_ent_va = struct.unpack_from('<I', by_ui[0x01584108 + 20], 0)[0]
+            mv_off = mv_ent_va - 0x00F00000
+            ui_arena = by_ui[0x00F00000]
+            self.assertEqual(
+                [struct.unpack_from('<I', ui_arena, mv_off + k * 8)[0] for k in (2, 3, 4, 5)],
+                [0x306, 0x318, 0x310, 0x301],
+                f'{ui_n} must mount unified REC MOV/RAW / BITRATE PRO / DR-DCG PRO / CINEMA SCOPES on MOVIE Page 1!',
+            )
+            if is_ra:
+                for mv_fs_va in (0x015A4A50 + 20, 0x015A4A70 + 20, 0x01579510 + 20, 0x01579530 + 20, 0x015945A8 + 20):
+                    self.assertIn(mv_fs_va, by_ui, f'{ui_n} missing Movie 0x0455 Film Sim table patch @0x{mv_fs_va:08X}')
+                ui_code = by_ui[0x00F10000]
+                for tgt in (0x008B2000, 0x008B2008, 0x008B2010, 0x008B2018, 0x008B2160):
+                    self.assertIn(struct.pack('<I', tgt), ui_code, f'{ui_n} missing RA chain literal 0x{tgt:08X}')
+
+        for co_mod in ('gfx100-v8-og-dual-engine', 'gfx100-v8-flog2c-iq', 'gfx100-v10-highrate-50-60p',
+                       'gfx100-v10-af-super-fusion', 'gfx100-v10-sys-turbo'):
+            om = json.loads((ROOT / f'assets/modules/{co_mod}.json').read_text('utf-8'))
+            ob = set()
+            for p in om['patches']:
+                ob.update(range(p['address'], p['address'] + len(bytes.fromhex(p['data']))))
+            for mod_name in ('gfx100-v13-native-ui-pro', 'gfx100-v13-lsraw-raid0', 'gfx100-v13-ultra-formats'):
+                ov = mod_bytes[mod_name] & ob
+                self.assertEqual(len(ov), 0, f'{mod_name} overlaps {co_mod}')
+
+        ra_chain_allow = set()
+        for va in (0x04022FDC, 0x04023038, 0x04023094, 0x040230F0, 0x0402314C,
+                   0x0157962C, 0x015945DC, 0x015A4AA4, 0x015A4AC4):
+            ra_chain_allow.update(range(va, va + 8))
+        fc_chain_allow = set()
+        for va in (0x0157962C, 0x015945DC, 0x015A4AA4, 0x015A4AC4):
+            fc_chain_allow.update(range(va, va + 8))
+        for base_n in ('gfx100-ra', 'gfx100-fc'):
+            bm = json.loads((ROOT / f'assets/modules/{base_n}.json').read_text('utf-8'))
+            bs = set()
+            for addr, _, sz in bm['records']:
+                bs.update(range(addr, addr + sz))
+            for mod_name in ('gfx100-v13-native-ui-pro-ra', 'gfx100-v13-lsraw-raid0', 'gfx100-v13-ultra-formats'):
+                ov = mod_bytes[mod_name] & bs
+                if mod_name == 'gfx100-v13-native-ui-pro-ra':
+                    allow = ra_chain_allow if base_n == 'gfx100-ra' else fc_chain_allow
+                    self.assertTrue(ov.issubset(allow))
+                else:
+                    self.assertEqual(len(ov), 0, f'{mod_name} overlaps {base_n}')
+
+        profs = json.loads((ROOT / 'configs/profiles.json').read_text('utf-8'))
+        for pn in ('gfx100-v13-apex-v60', 'gfx100-v13-apex-v90-720m', 'gfx100-v13-apex-full-ra-v60',
+                   'gfx100-v14-apex-v60', 'gfx100-v14-apex-v90', 'gfx100-v14-apex-full-ra-v60'):
+            self.assertIn(pn, profs)
+            self.assertEqual(profs[pn]['revision'], 'gfx100-512-v14.4.0')
+            self.assertNotIn('gfx100-v10-sys-turbo', profs[pn]['modules'],
+                             f'{pn} must NOT include gfx100-v10-sys-turbo (Stage 8F real-HW cold-boot zero-interference guard)!')
+            self.assertNotIn('gfx100-br-720m-v90', profs[pn]['modules'],
+                             f'{pn} must NOT co-install static br-720m-v90 (superseded by live BITRATE PRO in v13-ultra-formats)!')
+            for req in ('gfx100-v12-cinema-pro', 'gfx100-v13-lsraw-raid0', 'gfx100-v13-ultra-formats', 'gfx100-v12-subject-ai-cnn'):
+                self.assertIn(req, profs[pn]['modules'])
+
+        stock_regs = [(r['address'], r['address'] + r['decoded_size']) for r in self.cfg_100['regions']]
+        seg_bss_forbidden = ((0x00EA4D80, 0x00EDDA00), (0x00F80400, 0x00FDDA00))
+        v13_rt = (
+            (0x00F00000, 0x00F20000), (0x00F30000, 0x00F39000), (0x00F40000, 0x00F48800),
+            (0x00F50000, 0x00F60000), (0x00F60000, 0x00F80000), (0x01028000, 0x01056000),
+        )
+        for lo, hi in v13_rt:
+            for rlo, rhi in stock_regs + list(seg_bss_forbidden):
+                self.assertFalse(lo < rhi and rlo < hi, f'v13 range [0x{lo:08X}..0x{hi:08X}) overlaps stock/BSS [0x{rlo:08X}..0x{rhi:08X})!')
+        for mod_name in v13_mods:
+            for slo, shi in seg_bss_forbidden:
+                self.assertFalse(any(slo <= a < shi for a in mod_bytes[mod_name]), f'{mod_name} touches Seg3/Seg4 BSS!')
+
+        # Permanent Stage 8F Real-HW Cold-Boot Zero-Interference & R7->XN-R8 MMU guards!
+        # NO v13-apex-* module may patch R0/R1 (< 0x000A0000), early-boot R7 libc/EEPROM/SPI4,
+        # turbo arena (0x00F20000..0x00F2FFFF), or branch from R7 into XN=1 R8/R9 (>= 0x01FBC000)!
+        def is_exec_r7_early(va):
+            return (0x00004000 <= va < 0x01477000) or (0x017E8000 <= va < 0x017E9000)
+
+        banned_cold_boot = {
+            0x00059224, 0x0005B2A0,
+            0x0130324C, 0x0130325C, 0x013032A8,
+            0x01320C5C, 0x01320E2C, 0x01320E54,
+            0x02422524, 0x02422658,
+        }
+        for mn in profs['gfx100-v13-apex-v60']['modules'] + ['gfx100-v13-native-ui-pro-ra', 'gfx100-br-720m-v90']:
+            dm = json.loads((ROOT / f'assets/modules/{mn}.json').read_text('utf-8'))
+            for p in dm.get('patches', []):
+                a = p['address']
+                b = bytes.fromhex(p['data'])
+                e = a + len(b)
+                self.assertGreaterEqual(
+                    a, 0x000A0000,
+                    f'Stage 8F-1 R0/R1 guard: {mn} must NEVER patch R0/R1 @0x{a:08X}!',
+                )
+                self.assertNotIn(
+                    a, banned_cold_boot,
+                    f'Stage 8F-2/3 cold-boot guard: {mn} must NEVER hook 0x{a:08X}!',
+                )
+                self.assertFalse(
+                    a < 0x00F30000 and 0x00F20000 < e,
+                    f'Stage 8F-5 turbo-arena guard: {mn} touches retired 0x00F20000..0x00F2FFFF @0x{a:08X}!',
+                )
+                if len(b) not in (4, 8) or not is_exec_r7_early(a):
+                    continue
+                w0 = struct.unpack_from('<I', b, 0)[0]
+                tgt = None
+                if len(b) == 4 and ((w0 >> 24) & 0xF) in (0xA, 0xB):
+                    im = w0 & 0xFFFFFF
+                    if im & 0x800000:
+                        im -= 0x1000000
+                    tgt = a + 8 + (im << 2)
+                elif len(b) == 8 and w0 == 0xE51FF004:
+                    tgt = struct.unpack_from('<I', b, 4)[0]
+                if tgt is not None:
+                    self.assertTrue(
+                        is_exec_r7_early(tgt),
+                        f'R7->XN-R8 MMU violation in {mn}: 0x{a:08X} -> 0x{tgt:08X} ({p.get("note", "")})',
+                    )
 
 
 if __name__ == '__main__':

@@ -362,7 +362,7 @@
     "revision": "gfx100-512-v7.0"
   },
   "gfx100-v8-cinema-v60": {
-    "description": "GFX100 5.12 v9.2.1 真 -3.00 EV HLG-AE F-Log2C 曝光修复·原生基准 ISO 1250·真 LIVE 曲线·动态 CDAF/240 线 PDAF·128M 缩略图 DPB 回放·外录 4K 10-bit 4:2:2 满幅 OG 旗舰默认版（推荐首选·V60 安全 400M，FFBOOT 严格 35,725,312 B 零膨胀）：在 v9.1.0 基础上彻底根治 F-Log2C 过曝 +0.8~+1.0 EV 与预览/录制跳曝光问题——（1）将 4 处纯 AE 谓词（0x025290D0/0x025291A0/0x024293D8/0x02429440）路由至原厂 HLG-AE 测光曲线并移除旧 SV_pulldown 钩子（0x0242A86C），实现相对胶片模拟精准 -2.98..-3.00 EV（相对 F-Log1 约 -0.9 EV）真低曝、待机↔录制 0.00 EV 零跳变与自动/手动统一基准 ISO 1250（传感器原生 1x 增益），同时 100% 保持 LIVE F-Log2C 曲线/F-Gamut C/BT.2020/EXIF F-Log 标记；（2）完整保留动态 can_use_pdaf()/CDAF 兜底、全 19+7 CONSTRAIN_* 归一化、128M Thumb DPB 机内回放、外录 4K 10-bit 4:2:2 1.333× 满幅 OG、ISO 自适应降噪/锐度、瞬时 12px 红框/7.5Hz 波形图与 NOR 双级防砖清洗",
+    "description": "GFX100 5.12 v9.3.0 真彩 F-Gamut C + 真 -3.0 EV 动态范围 F-Log2C 全链路净化旗舰默认版（推荐首选·V60 安全 400M，FFBOOT 严格 35,725,312 B 零膨胀，含 50ms SD 冷复位稳定补丁）：基于全量 52 处 ISP 色彩管线审计彻底根治 F-Log2C 偏色与高光过曝——（1）上游 CCM 基座切换至 CCM[12]（F-Gamut/BT.2020，0x0222BA14）并左乘富士官方 Data Sheet Ver 1.0 精确 F-Gamut→F-Gamut C 矩阵 [825,161,38;46,875,103;0,26,998]（0x0222BB0C）；（2）硬件旁路 F-Log1 专用 ChromaMat 畸变矩阵（0x0222592C→单位阵 [1024,0,0,1024]）与 5 段非线性 Luma-Chroma 增益（0x02225FFC→0x100 禁用）；（3）纯 AE 路由至 HLG-AE 测光曲线（0x025290D0/0x025291A0/0x024293D8/0x02429440），实测强光自动 -0.91 EV / 暗光自动 -0.88 EV / 固定 M 挡 -0.80 EV（相对胶片模拟 -2.79..-3.06 EV，待机↔录制 0.000 EV 零跳变，实录 10-bit HEVC 高光峰值 868/1023 零削波，对比 F-Log1 1023 硬截断多出约 +1 挡真实高光宽容度）；（4）完整保留 50ms SD 冷复位补丁、LIVE F-Log2 曲线/BT.2020/原生 ISO 1250、动态 CDAF/240 线 PDAF、128M Thumb DPB 机内回放、外录 4K 10-bit 4:2:2 满幅 OG、ISO 自适应降噪/锐度、瞬时 12px 红框/7.5Hz 波形图与 NOR 双级防砖清洗",
     "models": [
       "GFX100"
     ],
@@ -371,10 +371,10 @@
       "gfx100-v8-flog2c-iq",
       "gfx100-v8-cinema-osd"
     ],
-    "revision": "gfx100-512-v9.2.1"
+    "revision": "gfx100-512-v9.3.0"
   },
   "gfx100-v8-cinema-noosd-v60": {
-    "description": "GFX100 5.12 v9.2.1 纯净排障版（不含 OSD 红框/波形图/微标，V60 安全 400M，严格 35,725,312 B 零膨胀）：含真 -3.00 EV HLG-AE F-Log2C（原生基准 ISO 1250 + LIVE 曲线）、动态 CDAF/240 线 PDAF 兜底、全 19+7 CONSTRAIN_* 修复、128M Thumb DPB 机内回放、外录 4K 10-bit 4:2:2 1.333× 满幅 OG、ISO 自适应降噪与 NOR 双级防砖清洗",
+    "description": "GFX100 5.12 v9.3.0 纯净排障版（不含 OSD 红框/波形图/微标，V60 安全 400M，严格 35,725,312 B 零膨胀，含 50ms SD 冷复位补丁）：含 v9.3.0 真彩 F-Gamut C 全链路净化（CCM[12] + 官方 FG_TO_FGC_Q10 + ChromaMat/Luma-Chroma 硬件旁路）+ 真 -3.0 EV 动态范围 F-Log2C（原生基准 ISO 1250 + LIVE 曲线）、动态 CDAF/240 线 PDAF 兜底、全 19+7 CONSTRAIN_* 修复、128M Thumb DPB 机内回放、外录 4K 10-bit 4:2:2 1.333× 满幅 OG、ISO 自适应降噪与 NOR 双级防砖清洗",
     "models": [
       "GFX100"
     ],
@@ -382,20 +382,20 @@
       "gfx100-v8-og-dual-engine",
       "gfx100-v8-flog2c-iq"
     ],
-    "revision": "gfx100-512-v9.2.1"
+    "revision": "gfx100-512-v9.3.0"
   },
   "gfx100-v8-og-only-v60": {
-    "description": "GFX100 5.12 v9.2.1 极简双引擎 OG 基础版（仅 Open Gate 核心：128M Thumb DPB 机内回放 + 外录 4K 10-bit 4:2:2 1.333× 满幅 OG + 动态 CDAF/24p PDAF 兜底 + 全 7 处 #0x2B 修复 + 零跳视角 + 原厂中英备注 + 60.07fps 待机，V60 安全 400M，严格 35,725,312 B 零膨胀）",
+    "description": "GFX100 5.12 v9.3.0 极简双引擎 OG 基础版（仅 Open Gate 核心：50ms SD 冷复位稳定补丁 + 128M Thumb DPB 机内回放 + 外录 4K 10-bit 4:2:2 1.333× 满幅 OG + 动态 CDAF/24p PDAF 兜底 + 全 7 处 #0x2B 修复 + 零跳视角 + 原厂中英备注 + 60.07fps 待机，V60 安全 400M，严格 35,725,312 B 零膨胀）",
     "models": [
       "GFX100"
     ],
     "modules": [
       "gfx100-v8-og-dual-engine"
     ],
-    "revision": "gfx100-512-v9.2.1"
+    "revision": "gfx100-512-v9.3.0"
   },
   "gfx100-v8-cinema-v90-720m": {
-    "description": "GFX100 5.12 v9.2.1 旗舰电影机高码率全升级版（需 UHS-II V90 卡，严格 35,725,312 B）：gfx100-v8-cinema-v60（v9.2.1 全套）+ 720Mbps ALL-I / 360Mbps LongGOP",
+    "description": "GFX100 5.12 v9.3.0 旗舰电影机高码率全升级版（需 UHS-II V90 卡，严格 35,725,312 B）：gfx100-v8-cinema-v60（v9.3.0 全套）+ 720Mbps ALL-I / 360Mbps LongGOP",
     "models": [
       "GFX100"
     ],
@@ -405,10 +405,10 @@
       "gfx100-v8-cinema-osd",
       "gfx100-br-720m-v90"
     ],
-    "revision": "gfx100-512-v9.2.1"
+    "revision": "gfx100-512-v9.3.0"
   },
   "gfx100-v8-cinema-full-ra-v60": {
-    "description": "GFX100 5.12 v9.2.1 含 RA/FC/眼搜索实验版（V60 安全 400M；零冲突叠装 gfx100-ra/fc/eye 与 v9.2.1 全套电影机模块）",
+    "description": "GFX100 5.12 v9.3.0 含 RA/FC/眼搜索实验版（V60 安全 400M；零冲突叠装 gfx100-ra/fc/eye 与 v9.3.0 全套电影机模块）",
     "models": [
       "GFX100"
     ],
@@ -420,10 +420,10 @@
       "gfx100-v8-flog2c-iq",
       "gfx100-v8-cinema-osd"
     ],
-    "revision": "gfx100-512-v9.2.1"
+    "revision": "gfx100-512-v9.3.0"
   },
   "gfx100-v8-cinema-lite-v60": {
-    "description": "GFX100 5.12 v9.2.1 纯视频精简版兼容别名（同 gfx100-v8-cinema-v60 v9.2.1 默认版，严格 35,725,312 B）",
+    "description": "GFX100 5.12 v9.3.0 纯视频精简版兼容别名（同 gfx100-v8-cinema-v60 v9.3.0 默认版，严格 35,725,312 B）",
     "models": [
       "GFX100"
     ],
@@ -432,6 +432,283 @@
       "gfx100-v8-flog2c-iq",
       "gfx100-v8-cinema-osd"
     ],
-    "revision": "gfx100-512-v9.2.1"
+    "revision": "gfx100-512-v9.3.0"
+  },
+  "gfx100-v10-apex-v60": {
+    "description": "GFX100 5.12 v10.0.0 跨仓跃升旗舰默认版（V60 安全 400M，含瞬时尾部绿灯、独立 packed 布局兼容机身 5.00 NOR，0 NEON/0 D16..D31/0 闪存写入/0 非法 NVRAM 写入）：（1）4K 16:9 50.00P/59.94P + 全球首创 44×33 片门全开 3840×2880 10-bit H.265 50.00P/59.94P（IMX461 T[15] 1456L / 16.14ms 果冻）+ 4K 59.94P 双窗 RAW 稳环；（2）原生零 NVRAM 电影设置新增 3 项实时开关（ANAMORPHIC DESQ 1.33X..2.00X 硬件 60fps 变形反挤压 + 手动镜头兼容一键 Fn 轮换 / CINEMA OSD 15.0Hz 流畅波形图与红框开关 / AF SUPER BOOST 实时开关）与等比拉丁字体；（3）四层对焦超级融合（6× 核心 SIMD TSK_CHASE 追焦 FFT + 3× 真机 CDAF + 36 窗 + 快速重采样 + 12 树排序器 + R2 Lite V1.5 INT8 神经网络眼部补搜）；（4）Core 3 PDAF 越界防宕守卫 + 系统/UI/数学/缓存 ARMv7 Turbo + 纯整数 param_get + SPI4 内联快轮询；（5）完整保留 v9.3.0 真彩 F-Gamut C + 真 -3.0 EV F-Log2C、128M Thumb 回放、外录 4K 4:2:2 满幅 OG 与 50ms SD 冷复位补丁",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v10-highrate-50-60p",
+      "gfx100-v10-menu-desqueeze",
+      "gfx100-v10-cinema-osd",
+      "gfx100-v10-af-super-fusion",
+      "gfx100-v10-sys-turbo"
+    ],
+    "revision": "gfx100-512-v10.0.0"
+  },
+  "gfx100-v10-apex-v90-720m": {
+    "description": "GFX100 5.12 v10.0.0 跨仓跃升旗舰 V90 高码率版（需 UHS-II V90 卡）：gfx100-v10-apex-v60 全套 + 720Mbps ALL-I / 360Mbps LongGOP（全覆盖 4K/OG 24..59.94P）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v10-highrate-50-60p",
+      "gfx100-v10-menu-desqueeze",
+      "gfx100-v10-cinema-osd",
+      "gfx100-v10-af-super-fusion",
+      "gfx100-v10-sys-turbo",
+      "gfx100-br-720m-v90"
+    ],
+    "revision": "gfx100-512-v10.0.0"
+  },
+  "gfx100-v10-apex-full-ra-v60": {
+    "description": "GFX100 5.12 v10.0.0 全家桶满配版（V60 安全 400M）：REALA ACE + FORTE CHROME + v10.0.0 完整电影机/高帧/反挤压/四层对焦融合/Turbo（通过 gfx100-v10-menu-desqueeze-ra 无缝链式挂接 ui_measure_text，零字节冲突）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v10-highrate-50-60p",
+      "gfx100-v10-menu-desqueeze-ra",
+      "gfx100-v10-cinema-osd",
+      "gfx100-v10-af-super-fusion",
+      "gfx100-v10-sys-turbo"
+    ],
+    "revision": "gfx100-512-v10.0.0"
+  },
+  "gfx100-v11-lsraw-v60": {
+    "description": "GFX100 5.12 v11.0.0 单张 V60 硬件 LSRAW 压缩内录 RAW 视频旗舰默认版（V60 安全，含瞬时尾部绿灯、独立 packed 布局兼容机身 5.00 NOR，0 NEON/0 VFP/0 D16..D31/0 闪存写入/0 非法 NVRAM 写入）：在完整保留 v10.0.0 全套特性（4K/44×33 OG 50/59.94P、F-Log2C 真彩 F-Gamut C、15Hz 电影 OSD、四层对焦超级融合、Sys-Turbo）之上，新增：（1）原生零 NVRAM 电影设置第 4 行实时开关 RAW VIDEO REC（OFF / V60SAFE / V60PRO / V90HQ），默认 OFF 零开销原厂直通；（2）零 CPU 占用直驱 Topaz XP4 硬件 LSRAW 编码引擎（0xFFFA2000），按原厂 raw_pool_setup 双平面协议读取满高 16-bit LE 34-bit AXI Bayer RAW（44×33 OG 24/25/30P 3888×2934、OG 50/60P 3888×1470、4K 24/25/30P 3888×2220、4K 50/60P 3888×1104），经闲置 102MP 静态拍照池 RECMR ch[6]（0x55000000 64 MiB 8×8 MiB 环）与原生 RAW_POOL bit-6 引用计数零撕裂流式异步写入防覆盖 X:\\G5xxxx.FRW + X:\\O5xxxx.BIN（CRC32）；（3）开启 RAW 时自动将伴随 .MOV 降码为 50 Mbps 智能代理（含音频/时间码/机内回放），关闭即刻恢复原厂 400M；（4）配套零依赖 PC 工具 tools/frw2dng/frw2dng.exe 一键转码为 Sony IMX461 色彩标定 CinemaDNG 1.4+（支持 16-bit LE 与 --pack12）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v10-highrate-50-60p",
+      "gfx100-v10-menu-desqueeze",
+      "gfx100-v10-cinema-osd",
+      "gfx100-v10-af-super-fusion",
+      "gfx100-v10-sys-turbo",
+      "gfx100-v11-lsraw-video"
+    ],
+    "revision": "gfx100-512-v11.0.0"
+  },
+  "gfx100-v11-lsraw-v90-720m": {
+    "description": "GFX100 5.12 v11.0.0 硬件 LSRAW 内录 RAW + V90 高码率版（需 UHS-II V90 卡，独立 packed 兼容机身 5.00 NOR）：gfx100-v11-lsraw-v60 全套 + 720Mbps ALL-I / 360Mbps LongGOP（RAW=OFF 时享有 720M，RAW=ON 时自动 50M 代理让道给 V90 HQ RAW）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v10-highrate-50-60p",
+      "gfx100-v10-menu-desqueeze",
+      "gfx100-v10-cinema-osd",
+      "gfx100-v10-af-super-fusion",
+      "gfx100-v10-sys-turbo",
+      "gfx100-br-720m-v90",
+      "gfx100-v11-lsraw-video"
+    ],
+    "revision": "gfx100-512-v11.0.0"
+  },
+  "gfx100-v11-lsraw-full-ra-v60": {
+    "description": "GFX100 5.12 v11.0.0 全家桶满配版（V60 安全，独立 packed 兼容机身 5.00 NOR）：REALA ACE + FORTE CHROME + v11.0.0 硬件 LSRAW 压缩内录 RAW + v10.0.0 完整电影机/高帧/反挤压/四层对焦融合/Turbo（通过 gfx100-v10-menu-desqueeze-ra 链式挂接，零字节冲突）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v10-highrate-50-60p",
+      "gfx100-v10-menu-desqueeze-ra",
+      "gfx100-v10-cinema-osd",
+      "gfx100-v10-af-super-fusion",
+      "gfx100-v10-sys-turbo",
+      "gfx100-v11-lsraw-video"
+    ],
+    "revision": "gfx100-512-v11.0.0"
+  },
+  "gfx100-v12-apex-v60": {
+    "description": "GFX100 5.12 v12.0.0 全量四大王炸组旗舰默认版（V60 安全，独立 packed 布局兼容机身 5.00 NOR，0 NEON/0 VFP/0 D16..D31/0 闪存写入/0 非法 NVRAM 写入）：完整覆盖组 1（0% CPU 16³ 3D LUT / 仅监视 ARRI 14 分区假色 / RGB Parade & Vectorscope & Waveform / 180° 快门自动联动 / Open Gate HDMI 4:3 居中 / 1:1 12-bit 4K S03 / WM8962 音频 DSP & -12dB 安全轨 & SMPTE 12M LTC / 单卡 V60 LSRAW 内录 RAW + GYR1 陀螺仪 .gcsv 导出）、组 2（102MP 12-bit 8.7fps & 75MP 11.9fps 连拍 / Compact LSRAW & Pro JPEG Q98-99 / Live ND2..64 & Live GND & SW DGO HDR / 7 处异步清晰度去清缓存）、组 3（24 项多表零 NVRAM 原生菜单 + Film Sim / DRIVE / FACE-EYE 原生折叠 + 22 枚 4-bit AA 图标 + Smoked Slate / Starlight Red 主题 + 全菜单触控 + 背屏 60/59.94Hz + LCDC1 硬件显示色彩 + 画幅遮罩 + 顶屏 5 模式电影场记板（含双轴滚转俯仰水平仪）与关机铭牌 + USB3 DWC3 Turbo）与组 4（49,316 B 真实训练 GSC1 6 类主体 ARMv7 SMLAD INT8 CNN 逐帧 YYUV 接入 + SD /AI/SUBJECT.GSC 覆盖 + 实时中心梯度三箭头手动对焦引导）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v10-highrate-50-60p",
+      "gfx100-v10-af-super-fusion",
+      "gfx100-v10-sys-turbo",
+      "gfx100-v12-native-ui-pro",
+      "gfx100-v12-cinema-pro",
+      "gfx100-v12-lsraw-video",
+      "gfx100-v12-stills-computational",
+      "gfx100-v12-subject-ai-cnn"
+    ],
+    "revision": "gfx100-512-v12.0.0"
+  },
+  "gfx100-v12-apex-v90-720m": {
+    "description": "GFX100 5.12 v12.0.0 全量四大王炸组 V90 高码率版（需 UHS-II V90 卡，独立 packed 兼容机身 5.00 NOR）：gfx100-v12-apex-v60 全套 + 720Mbps ALL-I / 360Mbps LongGOP",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v10-highrate-50-60p",
+      "gfx100-v10-af-super-fusion",
+      "gfx100-v10-sys-turbo",
+      "gfx100-br-720m-v90",
+      "gfx100-v12-native-ui-pro",
+      "gfx100-v12-cinema-pro",
+      "gfx100-v12-lsraw-video",
+      "gfx100-v12-stills-computational",
+      "gfx100-v12-subject-ai-cnn"
+    ],
+    "revision": "gfx100-512-v12.0.0"
+  },
+  "gfx100-v12-apex-full-ra-v60": {
+    "description": "GFX100 5.12 v12.0.0 全家桶满配版（V60 安全，独立 packed 兼容机身 5.00 NOR）：REALA ACE + FORTE CHROME + v12.0.0 全量四大王炸组（通过 gfx100-v12-native-ui-pro-ra 无缝链式挂接 ui_measure_text，零字节冲突）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v10-highrate-50-60p",
+      "gfx100-v10-af-super-fusion",
+      "gfx100-v10-sys-turbo",
+      "gfx100-v12-native-ui-pro-ra",
+      "gfx100-v12-cinema-pro",
+      "gfx100-v12-lsraw-video",
+      "gfx100-v12-stills-computational",
+      "gfx100-v12-subject-ai-cnn"
+    ],
+    "revision": "gfx100-512-v12.0.0"
+  },
+  "gfx100-v13-apex-v60": {
+    "description": "GFX100 5.12 v14.0.0 兼容别名（同 gfx100-v14-apex-v60：全量 11 项实机缺陷根治 + 零干扰冷启动 + BITRATE PRO 菜单实时高码率 + 3200×2400 OG 50/60P + 0-Split 变形反挤压 + 标定 3.8K 纯 OG RAW + F-Log2C HUD + 完整菜单触控）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v10-highrate-50-60p",
+      "gfx100-v10-af-super-fusion",
+      "gfx100-v13-native-ui-pro",
+      "gfx100-v12-cinema-pro",
+      "gfx100-v13-lsraw-raid0",
+      "gfx100-v13-ultra-formats",
+      "gfx100-v12-subject-ai-cnn"
+    ],
+    "revision": "gfx100-512-v14.4.0"
+  },
+  "gfx100-v13-apex-v90-720m": {
+    "description": "GFX100 5.12 v14.0.0 兼容别名（同 gfx100-v14-apex-v90：v14 全套 + 电影设置第 1 页 BITRATE PRO 实时支持 V60 PRO 480M / V90 PRO 600M / V90 MAX 720M，零静态覆盖冲突）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v10-highrate-50-60p",
+      "gfx100-v10-af-super-fusion",
+      "gfx100-v13-native-ui-pro",
+      "gfx100-v12-cinema-pro",
+      "gfx100-v13-lsraw-raid0",
+      "gfx100-v13-ultra-formats",
+      "gfx100-v12-subject-ai-cnn"
+    ],
+    "revision": "gfx100-512-v14.4.0"
+  },
+  "gfx100-v13-apex-full-ra-v60": {
+    "description": "GFX100 5.12 v14.0.0 兼容别名（同 gfx100-v14-apex-full-ra-v60：REALA ACE + FORTE CHROME + OPEN REAL/CHROMA PRO/WARM NEG+/USER .CUBE 静态与视频全表进菜单 + v14 全部 11 项实机升级）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v10-highrate-50-60p",
+      "gfx100-v10-af-super-fusion",
+      "gfx100-v13-native-ui-pro-ra",
+      "gfx100-v12-cinema-pro",
+      "gfx100-v13-lsraw-raid0",
+      "gfx100-v13-ultra-formats",
+      "gfx100-v12-subject-ai-cnn"
+    ],
+    "revision": "gfx100-512-v14.4.0"
+  },
+  "gfx100-v14-apex-v60": {
+    "description": "GFX100 5.12 v14.0.0 旗舰默认版（全部 11 项实机缺陷根治 + BITRATE PRO 实时码率跃升 + Stage 8F/8H 零干扰冷启动，FFINIT 精确 41,096 B）：（1）满幅 4:3 Open Gate 50P/59.94P 实装 RAW_WIN[10] + 动态 3200×2400（460.3 Mpx/s < Mali-V61 硬件上限，零裁切零死机）；（2）4K 16:9 59.94P 修复 T1 0x6F/0x70 与 RECC blk[2] 顶部偏移及 (556,546)，消除顶部 15% 画面错位；（3）VDECODE frame_buf[2] 迁至 0x73000000 彻底避开 MasterMem 0x76D06000 根治回放变绿；（4）全部 5 个 C 模块 .bss 与 V12_STATE 显式写零根治冷启动伪色框；（5）LCDC1 PIC0/PIC1 居中反挤压根治变形宽银幕上下分裂；（6）按 576 B/bpp 校准 LSRAW（budget>=1600 零彩边）+ 精确 5 条带 3840×2880 + 单 V60 零丢帧 RAW 档 + 8M 微代理；（7）CINEMA SCOPES 默认 1（纯录制 12px 红框，待机零浮窗）+ F-Log2C 原生 HUD 标识 + 完整 YutingXu 菜单触控；（8）电影设置第 1 页新增 BITRATE PRO（默认 V60 PRO 480M/300M/200M，可选 V90 600M/720M）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v10-highrate-50-60p",
+      "gfx100-v10-af-super-fusion",
+      "gfx100-v13-native-ui-pro",
+      "gfx100-v12-cinema-pro",
+      "gfx100-v13-lsraw-raid0",
+      "gfx100-v13-ultra-formats",
+      "gfx100-v12-subject-ai-cnn"
+    ],
+    "revision": "gfx100-512-v14.4.0"
+  },
+  "gfx100-v14-apex-v90": {
+    "description": "GFX100 5.12 v14.0.0 V90 高码率版（同 v14 全套 Stage 8F/8H 零干扰冷启动架构；电影设置第 1 页 BITRATE PRO 支持实时切换 STOCK / V60 PRO 480M / V90 PRO 600M / V90 MAX 720M，与 RAW 8M 微代理零冲突）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v10-highrate-50-60p",
+      "gfx100-v10-af-super-fusion",
+      "gfx100-v13-native-ui-pro",
+      "gfx100-v12-cinema-pro",
+      "gfx100-v13-lsraw-raid0",
+      "gfx100-v13-ultra-formats",
+      "gfx100-v12-subject-ai-cnn"
+    ],
+    "revision": "gfx100-512-v14.4.0"
+  },
+  "gfx100-v14-apex-full-ra-v60": {
+    "description": "GFX100 5.12 v14.4.0 全家桶满配旗舰版（推荐主刷！F-Log2C/OG/50-60P 专用 2D 降噪与抗锐化颗粒 + 3.2K OG 60P 底部 4px 噪斑根治 + 24P RAW 全档升级 12-bit ADC T[6]+240L PDAF + 真机实测单 V60 40M q=1 零丢帧 2.3K OG / 3K 宽银幕 RAW + 50/60P 与 FHD 跳采 RAW 硬拦截 + Mode 5 12b 24P 双向防呆 + UI/OSD/音频/LSRAW 全链路提速，FFINIT 精确 41,096 B）",
+    "models": [
+      "GFX100"
+    ],
+    "modules": [
+      "gfx100-ra",
+      "gfx100-fc",
+      "gfx100-v8-og-dual-engine",
+      "gfx100-v8-flog2c-iq",
+      "gfx100-v10-highrate-50-60p",
+      "gfx100-v10-af-super-fusion",
+      "gfx100-v13-native-ui-pro-ra",
+      "gfx100-v12-cinema-pro",
+      "gfx100-v13-lsraw-raid0",
+      "gfx100-v13-ultra-formats",
+      "gfx100-v12-subject-ai-cnn"
+    ],
+    "revision": "gfx100-512-v14.4.0"
   }
 }

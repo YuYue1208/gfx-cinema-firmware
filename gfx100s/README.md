@@ -1,51 +1,86 @@
-# Fujifilm GFX100S (`2.13`) — Cinema Open Gate Firmware (`v9.2.1`)
+# Fujifilm GFX100S (`2.13`) — Cinema Open Gate & LSRAW Firmware (`v14.4.0`)
 
 > [!CAUTION]
-> 本目录**仅适用于 Fujifilm GFX100S（原厂固件版本 `2.13`，源固件 `GXUP0004.DAT`）**。
-> **严禁**将本目录产物用于 GFX100 或其他机型！
+> 本目录**仅适用于 Fujifilm GFX100S（目标固件版本 `2.13`，源固件 `GXUP0004.DAT`）**。
+> **严禁**将本目录产物用于 GFX100 或其他机型！构建脚本会在提取阶段自动执行 `DAT SHA-256` + 机型标识 + 模块原字节三重防砖硬锁。
 
-## 预编译档位说明（5 选 1）
+---
 
-所有非 RA 档位均保持与原厂完全一致的紧凑 `FFBOOT.BIN` 体积（严格 `37,453,824 B`，零膨胀、零低端内存侵入、与 `ra/fc/eye` 零冲突）：
+## 一、`v14.4.0` 推荐档位与启动布局一览
 
-| Profile 名称 | Release 文件名 | 适用卡速 | 包含能力 |
-| --- | --- | --- | --- |
-| **`gfx100s-v9-cinema-v60`** *(推荐默认)* | `GFX100S-2.13-v9.2.1-cinema-v60-DEFAULT.zip` | UHS-II V60 (400M) | 双引擎 3840×2880 4:3 Open Gate + 128M Thumb DPB 机内回放 + 外录 4K 10-bit 4:2:2 1.333× OG + 动态 CDAF/240线 PDAF 兜底 + 真 -3.00 EV HLG-AE F-Log2C（适配 C1..C6 转盘 + 原生基准 ISO 1250 + LIVE 曲线 + 全 19+7 `CONSTRAIN_*` 修复）+ ISO 自适应降噪/锐度 + 电影机红框/波形图 OSD |
-| `gfx100s-v9-cinema-noosd-v60` | `GFX100S-2.13-v9.2.1-cinema-noosd-v60.zip` | UHS-II V60 (400M) | 同默认版，**不含**红框/波形图/微标 OSD（纯净监看与排障首选） |
-| `gfx100s-v9-og-only-v60` | `GFX100S-2.13-v9.2.1-og-only-v60.zip` | UHS-II V60 (400M) | 极简纯 Open Gate 核心（含 128M 回放 + 外录 OG + 动态 CDAF/24p PDAF + 7 处 `#0x2B` 修复，无 F-Log2C 与 OSD） |
-| `gfx100s-v9-cinema-v90-720m` | `GFX100S-2.13-v9.2.1-cinema-v90-720m.zip` | **UHS-II V90** | 默认版全套 + **720Mbps ALL-I / 360Mbps LongGOP** 高码率解锁 |
-| `gfx100s-v9-cinema-full-ra-v60` | `GFX100S-2.13-v9.2.1-cinema-full-ra-v60.zip` | UHS-II V60 (400M) | 在上游 `ra` + `fc` + `eye` 基础上零冲突叠装全套 v9.2.1 电影机模块 |
+GFX100S 2.13 同时支持两种非破坏性 SD 启动布局（均 **0 闪存写入**，且默认内置 5ms 尾部绿灯开机反馈，可用 `--no-early-led` 关闭）：
+- **`--layout packed`（通用独立版，默认）**：自包含完整 RAM 映像，不依赖机身内 NOR 版本，兼容 `RA/FC` 全家桶。
+- **`--layout hyb2`（<1.1 MB 混合 NOR 极速版）**：仅限**机身内置原厂固件已为 `2.13`** 的机器，直接从机身只读 NOR 复用未改动段、`FFBOOT.BIN` 仅 **`1,109,432 B`（~1.06 MiB）**，冷启动仅约 **4–5 秒**（零闪存写入）。
 
-> 另保留上游基础档位：`stock`、`ra`、`ra-fc`、`ra-fc-eye`，均可按需通过 `scripts/build.py` 本地构建。
+| Profile 名称 | 布局 (`--layout`) | `FFINIT.BIN` | `FFBOOT.BIN` | 推荐场景与包含能力 |
+| --- | :---: | :---: | :---: | --- |
+| **`gfx100s-v14-apex-full-ra-v60`** *(推荐满配)* | `packed` | `41,568 B` | `37,916,672 B` | **`v14.4.0` 全家桶旗舰版**：`REALA ACE` + `FORTE CHROME`（静态 + 全部 5 张电影表 + Q 菜单）+ 全部 `v14.4.0` Open Gate 24–60P、12-bit LSRAW 双卡 RAID-0、F-Log2C 抗噪、双语菜单、触屏波形、零分裂反挤压、四层对焦与 AI CNN |
+| **`gfx100s-v14-apex-v60`** *(默认纯净主力)* | `packed` | `41,568 B` | `37,707,776 B` | 全部 `v14.4.0` 电影机/RAW/UI/AI/音频/动态范围功能（不含 `RA/FC`），内置第 1 页实时 `BITRATE PRO`（480M/600M/720M） |
+| **`gfx100s-v14-apex-v60`** *(极速混合版)* | **`hyb2`** | `41,568 B` | **`1,109,432 B`** | 与上面功能完全一致，仅限机身内置 `2.13` NOR，约 **4–5 秒极速冷启动** |
+| `gfx100s-v14-apex-v90` | `packed` / `hyb2` | `41,568 B` | 同上 | 同构兼容别名（可在机内实时切至 `600M/720M V90`） |
 
-## 上机使用步骤
+> **历史兼容档位**：`configs/profiles.json` 同时保留 `stock`、`ra`、`ra-fc`、`ra-fc-eye`、`gfx100s-v9-cinema-*` (`v9.3.0`)、`gfx100s-v10-apex-*`、`gfx100s-v11-lsraw-*`、`gfx100s-v12-apex-*` 与 `gfx100s-v13-apex-*`（已指向 `v14.4.0`）。
 
-1. 在 Windows 下将 SD 卡格式化为 **exFAT**（详见 [docs/SD卡准备.md](docs/SD卡准备.md)）。
-2. 将所选档位的 **`FFINIT.BIN`** 与 **`FFBOOT.BIN`** 复制到 SD 卡根目录。
-3. 将 SD 卡插入卡槽，**按住 后拨轮向内 + `AF-ON` 开机**，出现画面后松开按键。
-4. 断电后直接正常电源开机即 100% 恢复原厂固件；不会修改机内 Flash，NOR 退出时自动执行双级防砖清洗。
+---
 
-## 硬件模拟器 v9.2.1 全链路实测验收结果
+## 二、GFX100S 专属 Zero-Seg4 内存安全布局
 
-- **G1 冷启动与零崩溃**：`6.04s` 稳定进主界面，规范关机（0 Data Abort / 0 Prefetch Abort）
-- **G2 真 -3.00 EV HLG-AE F-Log2C 曝光 + 原生 ISO 1250 + 10-bit 录片**：实机 ISP 输出 `drGain=[6511, 5787, 3205, 1036, 512]`、`toneSp=['0x76543211', '0x77']`、真 BT.2020 矩阵（原厂 FilmSim 与 F-Log1 100% 零干扰）；自动测光相对 F-Log1 精准压暗 `-0.883 EV`，待机/录制/停录 `durNs = 643/643/643` 零跳曝光；Mode 4 & Mode 5 录片均为真 `3840×2880` 10-bit BT.2020 HEVC（原生 `EXIF_ISO=1250`、`MN_0x3803=0x10`、`colr=(9,2,9)`、`below2160 mean=418.4..418.7, max=739..773` 无高光削顶），红框 100% 满边 + 波形图绿线饱满（`2062` 绿 / `50` 警告）；Unicorn 验证直调 `CONSTRAIN_ISO` 锁定 `21`（原生基准 ISO 1250，F-Log1 为 `19`/ISO 800）
-- **G3 机内回放（128 MiB Thumb DPB）**：缩略图硬解 `err=0`；全屏 Live 回放推进 `+126` 帧 `err=0`，退出回放 LiveView 恢复 `+93` 帧
-- **G4 全矩阵自动对焦（CDAF 兜底 + 240 线 PDAF）**：原厂 4K 16:9 与静态拍照满血 PDAF；Mode 4 待机与录制均走原生 CDAF（`pdaf=+0`，镜组正常对焦驱动且实测合焦 `inF=True`）；Mode 5 待机走原生 CDAF（`pdaf=+0`），录制立即激活 240 线满幅 PDAF（`pdaf=+288`）
-- **G5 原厂 NVRAM 冷恢复**：切回原厂固件 `6.51s` 正常开机零崩溃
+- 严禁触碰原厂低端内存 `0x00860000..0x00990000`、R0/R1（`< 0x000A0000`）、早期冷启动 R7/SPI4，以及 Seg 3/4 活 BSS（`0x00E44D80..0x00E7D600`、`0x00F20400..0x00F7D600`）。
+- `v14.4.0` 模块独占纯净 SDRAM 区间（且完整适配 `HYB2` Slot A `< 0x00F00000` 边界）：
+  - `0x00EA0000..0x00EBFFFF`：`v13-native-ui-pro` 48 KiB 双语菜单池 + 代码 + 显式写零 `.bss`
+  - `0x00ED0000..0x00ED8FFF`：`v13-lsraw-raid0` 硬件 LSRAW/RAID-0 代码 + 显式写零状态池
+  - `0x00EE0000..0x00EE87FF`：`v12-cinema-pro` OSD/波形/3D LUT/反挤压/音频代码 + 显式写零 `.bss`
+  - `0x00EF0000..0x00EFFFFF`：`v13-ultra-formats` 18 档格式遥测/码率/DR-DCG 代码 + 显式写零 `.bss`
+  - `0x00F00000..0x00F1FFFF`：统一 `V12SharedState`（`0x00F18000`，显式写零）与运行时 3D LUT 缓冲
+  - `0x00FC8000..0x00FF5FFF`：`v12-subject-ai-cnn` 49,316 B 真实训练 INT8 CNN 权重与推理缓冲
+  - `0x55000000..0x59000000`：录影期闲置 102MP 拍照池 `RECMR ch[6]`（`8 × 8 MiB = 64 MiB` LSRAW 乱序环）
+- 原厂 HCG 迟滞 `0x024F69A4` 保持原厂 `0xE0840000` 零改动，无亮度乱跳隐患；同时完整适配 GFX100S 物理 `C1..C6` 自定义转盘与全部 7 处 `FLOG8B` 映射。
 
-## 本地从官方原厂 `.DAT` 构建
+---
 
-1. 从富士官网下载 GFX100S `2.13` 官方固件 `GXUP0004.DAT`（`50,197,040` 字节，SHA-256 `ea997915ac5accc79699392b47909bb29506f66ec8d571e5804dd1fb0408fd12`），放入 `gfx100s/inputs/GXUP0004.DAT`。
-2. 在 `gfx100s/` 目录执行（无需任何第三方 Python 依赖）：
+## 三、上机安装与安全启动步骤
+
+1. 在 Windows 下将 SD 卡格式化为 **exFAT**（详见 [docs/SD卡准备.md](docs/SD卡准备.md)），或先运行 `chkdsk X:` 确认无卷位图损坏。
+2. 将所选档位的 **`FFINIT.BIN`** 与 **`FFBOOT.BIN`** 一次性复制至 SD 卡根目录（建议先删旧版再拷新版以保持 `extents=1` 连续分配），安全弹出硬件。
+3. 将 SD 卡插入卡槽，**按住 后拨轮向内 + `AF-ON` 拨动电源开机**，看到尾部绿灯闪亮或屏幕亮起后松开按键。
+4. 断电后正常拨动电源开关即 100% 回到机内原厂 `2.13` 固件（零刷写机内 NOR，退出自动执行 NOR 双级防砖清洗）。
+
+---
+
+## 四、Topaz XP4 硬件模拟器 `v14.4.0` 双阶段实测验收记录
+
+- **Phase 1（真实 UI + 5 支实录 `.MOV` + 12-bit 双卡 RAID-0 & 单 V60 40M RAW）**：
+  - 3× 连续冷启动全部稳定（`7.08s / 7.52s / 7.09s`，默认 `SCOPES=1`、`BITRATE_PRO=1`，0 Data/Prefetch Abort）+ 10× 菜单高速压测流畅通过（`31.88s`, `dseq=1773`）。
+  - 实录 5 支 10-bit HEVC 全部解码核验通过：`DSCF0004.MOV`（`3840×2160` 59.94P 515.6 Mbps `comb=0.016`）、`DSCF0005.MOV`（`3200×2400` 59.94P 513.5 Mbps `comb=0.009`，**底边 20 行零噪斑**）、`DSCF0006.MOV`（`3840×2880` 23.98P 440.5 Mbps `comb=0.029`）及 2 支同步 8M RAW 代理。
+  - **从真实 60fps 待机态（`s1_h=1468`）无缝开录 12-bit RAW**：
+    - Mode 15（双卡 RAID-0 `3840×2880 b=1840`）：`G50000A.FRW` + `G50000B.FRW` + `O50000.BIN`，**`38/38` 帧 0 丢帧 `err=0x00`** → `frw2dng --raid0` 解码 `crc_fail=0 hdr_fail=0`；
+    - Mode 11（单 V60 40M `2304×1728 b=1880`）：`G50001.FRW` + `O50001.BIN`，**`38/38` 帧 0 丢帧 `err=0x00`** → `frw2dng` 解码 `crc_fail=0 hdr_fail=0`。
+  - `BITRATE PRO` (`2→3→1`) 与正交 `DR/DCG PRO` (`dr0: 870→1305→1609→870`) 实测实时生效。
+- **Phase 2（真实 `v12_cinema_pro.c` OSD / 波形拖动 / 零分裂反挤压 / 实时中文 / 原厂恢复）**：
+  - `SCOPES=1` 待机零浮窗、录时 `red_border_ratio=1.0`、停录 `0.0`；`SCOPES=2` 波形图停靠 `(700,552)` 零遮挡底部 ISO 栏（`iso_bar_green_ratio=0.0`）；原厂单色 `F-Log2C` 标牌 `(860,520)`（`white_px=506, yellow_px=0`）；拖动至 `(120,140)` / 标牌 `(280,108)` 后原位置零残影（`old_rect_green=0.0, old_pill_white=0`）。
+  - `LCDC1 PIC1` 硬件 Q12 变形反挤压：1.33X（`pos=0x00A80000, sz=0x01B00400, scale=0x15551000`, 线性度 `13/13 <=5px`）与 1.50X（`pos=0x00C00000, sz=0x01800400, scale=0x18001000`, 线性度 `10/11 <=1px`）对称纯黑信箱（`top=0.0, bot=0.0`），关闭按位恢复 `0x00600000 / 0x02400400 / 0x10001000`。
+  - 实时切换简体中文 `FONT_GB.FDL 5→2` 并捕获 6 张中英文菜单截图，视觉子 Agent 审核全部无截断/无错字；随后切回原厂 `2.13` 固件 `5.94s` 冷恢复零崩溃。
+
+---
+
+## 五、从官方原厂 `GXUP0004.DAT` 本地复现构建（仅需 Python 3 标准库）
+
+1. 从富士官网下载 GFX100S `2.13` 官方固件 `GXUP0004.DAT`：
+   - 文件大小：`50,197,040` 字节
+   - SHA-256：`ea997915ac5accc79699392b47909bb29506f66ec8d571e5804dd1fb0408fd12`
+   - 放入 `gfx100s/inputs/GXUP0004.DAT`
+2. 在 `gfx100s/` 目录执行：
 
 ```bash
-# 构建推荐默认版（输出到 gfx100s/sd/gfx100s-v9-cinema-v60/）
+# 1) 构建推荐满配版（含 RA + FC + 全套 v14.4.0，输出到 gfx100s/sd/gfx100s-v14-apex-full-ra-v60/）
+python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v14-apex-full-ra-v60
+
+# 2) 构建纯净默认版（packed 通用布局）
 python scripts/build.py --dat inputs/GXUP0004.DAT
 
-# 或指定其他档位：
-python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v9-cinema-v90-720m
-python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v9-cinema-full-ra-v60
+# 3) 构建 <1.1 MB 混合 NOR 极速版（仅限机身内置原厂 2.13！）
+python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v14-apex-v60 --layout hyb2
 
-# 运行本目录独立安全、图稿与模块单元测试
+# 4) 运行本目录全部 11 项独立防砖、Zero-Seg4、HYB2 与 v14.4.0 单元测试（无需 .DAT）
 python -m unittest discover -s tests -v
 ```

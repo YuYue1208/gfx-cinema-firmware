@@ -1,100 +1,224 @@
-# GFX Cinema Firmware (`v9.2.1`) — Fujifilm GFX100 (5.12) & GFX100S (2.13)
+# GFX Cinema Firmware (`v14.4.0`) — Fujifilm GFX100 (5.12) & GFX100S (2.13)
 
-非破坏性 SD 卡 RAM 启动（Non-destructive SD RAM Boot）中画幅电影机固件增强套件：**零刷写机内 Flash / NOR，断电或拔卡即 100% 恢复原厂固件**。
+非破坏性 SD 卡 RAM 启动（**Non-destructive SD RAM Boot**）中画幅电影机固件增强套件：把 **Fujifilm GFX100 (5.12)** 与 **Fujifilm GFX100S (2.13)** 升级为支持 **44×33 全片门 Open Gate 24/25/30/50/60P、机内硬件 12-bit LSRAW 压缩/无损双卡 RAID-0 内录 RAW、真彩 F-Gamut C / 真 -3.00 EV F-Log2C、0% CPU 硬件 16³ 3D LUT 与 ARRI 14 分区伪色、无分裂硬件变形反挤压、触屏可拖动波形图、全菜单双语（简体中文/英文）与全触控、四层超级对焦 + INT8 主体识别 CNN、正交 7 档动态范围/DCG 增强与专业音频 DSP** 的完整电影机系统。
+
+> **安全边界**：全程 **0 字节刷写机内 NOR/Flash、0 字节非法写入 BKUP NVRAM**，断电正常开机或拔出 SD 卡即 **100% 瞬间恢复原厂固件**；全部 C 编译模块严格遵循 Topaz XP4 Cortex-A7 纯整数规则（**0 NEON、0 VFP、0 D16..D31、0 `*UND*`**）与 **Zero-Seg4 零干扰冷启动架构**。
 
 > [!CAUTION]
 > **严禁跨机型混用 SD 卡文件！**
-> - **`gfx100/`** 仅适用于 **Fujifilm GFX100（原厂固件 5.12 / `GXUP0003.DAT`）**
-> - **`gfx100s/`** 仅适用于 **Fujifilm GFX100S（原厂固件 2.13 / `GXUP0004.DAT`）**
-> - 本仓库两个机型目录**完全独立隔离**，构建脚本同时执行 `DAT SHA-256` + 机型配置 + 模块原字节三重防砖硬锁。
+> - **`gfx100/`** 仅适用于 **Fujifilm GFX100（目标固件 `5.12` / `GXUP0003.DAT`，兼容机身 5.00/5.12 NOR）**
+> - **`gfx100s/`** 仅适用于 **Fujifilm GFX100S（目标固件 `2.13` / `GXUP0004.DAT`）**
+> - 两个机型目录完全独立隔离，构建脚本内置 **`DAT SHA-256` + 机型配方 + 模块原字节核验** 三重防砖硬锁，任何错配均直接拒绝构建。
 
 ---
 
-## 目录导航 / Model Directories
+## 目录导航 / Quick Navigation
 
-| 机型 | 原厂基线 | 独立目录 | 预编译包（GitHub Releases） | 开机触发组合键 |
+| 机型 / 模块 | 原厂基线 | 独立目录与详细手册 | 开机触发组合键 | 推荐主力 Profile |
 | --- | --- | --- | --- | --- |
-| **Fujifilm GFX100** | `5.12` (`GXUP0003.DAT`) | [`gfx100/`](gfx100/README.md) | [`GFX100-5.12-v9.2.1-*`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v9.2.1) | Topaz XP4 双键触发（后拨轮向内 + `AF-ON` / `Fn1`） |
-| **Fujifilm GFX100S** | `2.13` (`GXUP0004.DAT`) | [`gfx100s/`](gfx100s/README.md) | [`GFX100S-2.13-v9.2.1-*`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v9.2.1) | 按住 **后拨轮向内 + `AF-ON`** 开机，出现画面后松开 |
+| **Fujifilm GFX100** | `5.12` (`GXUP0003.DAT`) | [`gfx100/README.md`](gfx100/README.md) | 按住 **后拨轮向内 + `AF-ON`**（或 `Fn1`）开机，亮屏后松手 | `gfx100-v14-apex-full-ra-v60` *(满配含 RA/FC)*<br>`gfx100-v14-apex-v60` *(纯净主力)* |
+| **Fujifilm GFX100S** | `2.13` (`GXUP0004.DAT`) | [`gfx100s/README.md`](gfx100s/README.md) | 按住 **后拨轮向内 + `AF-ON`** 开机，尾部绿灯闪亮/亮屏后松手 | `gfx100s-v14-apex-full-ra-v60` *(满配含 RA/FC)*<br>`gfx100s-v14-apex-v60` *(支持 `packed` 与 `<1.1 MB` `hyb2` 极速启动)* |
+| **RAW 转码工具** | 零依赖 C11 / Win64 | [`tools/frw2dng/README.md`](tools/frw2dng/README.md) | `frw2dng.exe G50000A.FRW ./out_dng` | `LSRAW-V14` → CinemaDNG 1.4+ & Gyroflow `.gcsv` |
+| **版本演进日志** | `v9.0.0 → v14.4.0` | [`CHANGELOG.md`](CHANGELOG.md) | — | 完整工程架构与缺陷根治记录 |
+| **开源致谢与许可** | GPL-2.0 | [`UPSTREAM.md`](UPSTREAM.md) / [`LICENSE`](LICENSE) | — | 上游项目来源与版权边界 |
 
 ---
 
-## v9.2.1 重大修复（F-Log2C 真 -3.00 EV 全 4 谓词 HLG-AE + 原生基准 ISO 1250 + GFX100 真机实拍验收）
+## 一、`v14.4.0` 旗舰能力全景
 
-在 `v9.1.0` 已打通真实 LIVE F-Log2C 曲线与动态 CDAF/240 线 PDAF 的基础上，针对真机实拍反馈（F-Log2C 套用官方 0 EV LUT 高光过曝约 `+0.8~+1.0 EV`、待机与录制间偶发曝光跳变）完成了底层 AE 执行链路根因定位与双机身同步根治（`v9.2.1` 进一步修正 `IS_HLG` 调用方 `r1=[r7,#0x77]` 独立 HLG 字段判断，实现全部 4 处纯 AE 谓词零遗漏、非命中快路径零压栈）：
+### 1. 单页整合 18 档 `录制格式 MOV/RAW`（电影设置第 1 页置顶）
 
-1. **移除旧 `SV_pulldown` 钩子，全 4 处纯 AE 谓词路由至原厂 HLG-AE（`-2.98 ~ -3.00 EV` 真低曝）**
-   - 根因：旧版 `v9.1.0` 仅 Hook `SV_pulldown`（GFX100 `0x0242A86C` / GFX100S `0x0239BE34`）强行压低传感器增益，但视频连续测光环路仍停留在 F-Log1 目标（`meanAe ≈ 60`），自动拉长快门把 `+0.8~+1.0 EV` 压暗抵消，M 档测光表也反向引导过曝 `+1.0 EV`。
-   - 修复：在视频 `F-Log2C (val=11)` 下将全部 4 处**纯 AE 谓词**（`FLOG_raw → 0`、`HLG_raw → 1`、`IS_FLOG(1,2,1) → 0`、`IS_HLG(1,*,1) → 1`；GFX100 `0x025290D0/0x025291A0/0x024293D8/0x02429440`，GFX100S `0x0249A788/0x0249A858/0x0239A9A0/0x0239AA08`）精准路由至原厂 HLG-AE 测光曲线（与 ISP 色彩管线 `[ISP_ctx+0x142]==1` 完全解耦）。**GFX100 真机实拍验证**：原生 `EXIF_ISO=1250`、`3840×2880` 10-bit BT.2020 HEVC、`MN_0x3803=0x10 (F-Log)`、`colr=(9,2,9)`，亮度均值 `405.8 (39.7% IRE)` 精准贴合官方 F-Log2C `18%` 中灰标准（`400 / 39.1%`），`0.0 EV` 直接还原无高光溢出。
-2. **自动与手动统一原生基准 `ISO 1250`（传感器原生 1× 增益，最低底噪）**
-   - 配合 HLG-AE 原生 `ISO A 1250` 测光，将 `CONSTRAIN_ISO` 手动下限（GFX100 `0x01085FD0` / GFX100S `0x01025F94`）与中英 FDL 菜单备注同步调整为官方 F-Log2 / F-Log2C 标准基准 **`ISO 1250`**（`code 21`，对应传感器原生 unity 模拟增益 `iso_hw=100`，消除原 ISO 1600 额外 `+0.20 EV` 增益底噪）。
-3. **完整保留 `v9.1.0` 全部核心根治修复**
-   - 真 LIVE 31-pt Gamma + 40-pt LUT 管线（`ctx[0x142]==1` + `is_flog2c_eq()` 门控）、动态 `can_use_pdaf()` + CDAF 兜底安全网（Mode 4 待机/录制原生 CDAF、Mode 5 待机 CDAF + 录制 240 线 PDAF、原厂 4K/拍照满血 PDAF）、全局 19 处 `#0x8E` + 7 处 `#0x2B` 直调 `CONSTRAIN_*` 归一化、128M Thumb DPB 机内回放与外录 4K 10-bit 4:2:2 `1.333×` Open Gate。
+彻底告别分散在多个菜单页的繁琐切换——在 **`电影设置` 第 1 页** 第一行自定义入口 **`录制格式 MOV/RAW`（`REC MOV / RAW`）** 中，一页即可直选所有超采 MOV 与 12-bit 机内 RAW 规格，底层自动联动传感器读出模式、帧率、画幅、码率与 RAW 引擎，并带 **全自动防呆互斥保护**：
 
-> [!TIP]
-> **F-Log2C 监看与后期还原建议**：
-> - **“预览闪一下”说明**：若机内开启了 **F-Log 辅助视图（F-Log View Assist）**，机身在切档/开录重建显示 LUT 时会出现 1–2 帧原厂灰片闪现，属原厂正常行为；如需全程所见即所得灰片监看，可关闭「F-Log 辅助视图」。`v9.2.0` 已彻底消除旧版切录时的曝光跳变。
-> - **DaVinci Resolve / LUT 还原**：`v9.2.0` 录制的 F-Log2C 素材请使用 **Color Space Transform（Input: `Fujifilm F-Gamut C` / `Fujifilm F-Log2` → Output: `Rec.709` + 电影感高光滚降 / Tone Mapping）** 或富士官方 `F-Log2C_FGamutC_to_WDR_BT.709` LUT，**曝光偏移设为 `0.0 EV`** 即可准确还原（旧版 `v9.1.0` 拍摄的素材需在 CST 前先压 **`-1.0 EV`**）。
+| 序号 | 简体中文菜单 | 英文菜单 | 实际分辨率与画幅 | 传感器读出 / ADC / 对焦 | 目标码率 / 存储策略 | 推荐 SD 卡 | RAW 兼容 |
+| :---: | --- | --- | --- | --- | --- | --- | :---: |
+| `0` | `原厂手动 (动画模式) MOV` | `Manual (Stock) MOV` | 跟随原厂 `动画模式` | 原厂直通（自动关闭 RAW） | 跟随 `视频码率增强` | V60+ | 关 RAW |
+| `1` | `4K全开门 24P 10b MOV` | `4K OG 24P OS 10b MOV` | `3840×2880` 4:3 全片门 | IMX461 10-bit `T[8]` 全幅超采 + CDAF | 最高 480M (V60) / 720M (V90) | V60+ | MOV |
+| `2` | `4K全开门 12b低噪 MOV` | `4K OG 24P OS 12b MOV` | `3840×2880` 4:3 全片门 | **IMX461 12-bit `T[6]` + 240 线 PDAF**（暗部降噪 **-30%**） | 最高 480M (V60) / 720M (V90) | V60+ | MOV |
+| `3` | `4K全开门 25P 10b MOV` | `4K OG 25P OS 10b MOV` | `3840×2880` 4:3 全片门 | IMX461 10-bit `T[8]` 全幅超采 + CDAF | 最高 480M (V60) / 720M (V90) | V60+ | MOV |
+| `4` | `4K全开门 30P 10b MOV` | `4K OG 30P OS 10b MOV` | `3840×2880` 4:3 全片门 | IMX461 10-bit `T[8]` 全幅超采 + CDAF | 最高 480M (V60) / 720M (V90) | V60+ | MOV |
+| `5` | `3.2K全开门 50P 仅MOV` | `3.2K OG 50P MOV Only` | `3200×2400` 4:3 全片门 | IMX461 `T[15]` 1456L (`16.14ms` 果冻，已修底边噪斑) | 最高 480M / 720M (`460.3 Mpx/s`) | V60+ | **硬拦截** |
+| `6` | `3.2K全开门 60P 仅MOV` | `3.2K OG 60P MOV Only` | `3200×2400` 4:3 全片门 | IMX461 `T[15]` 1456L (`16.14ms` 果冻，已修底边噪斑) | 最高 480M / 720M (`460.3 Mpx/s`) | V60+ | **硬拦截** |
+| `7` | `4K 16:9 24P 超采 MOV` | `4K 16:9 24P OS MOV` | `3840×2160` 16:9 | 原厂 4K 24P 超采 + 满血 PDAF | 跟随 `视频码率增强` | V60+ | MOV |
+| `8` | `4K 16:9 30P 超采 MOV` | `4K 16:9 30P OS MOV` | `3840×2160` 16:9 | 原厂 4K 30P 超采 + 满血 PDAF | 跟随 `视频码率增强` | V60+ | MOV |
+| `9` | `4K 16:9 60P 仅MOV` | `4K 16:9 60P MOV Only` | `3840×2160` 16:9 | IMX461 `T[14]` 1108L + `T1 0x6F/0x70` 零错位 | 最高 480M / 720M | V60+ | **硬拦截** |
+| `10` | `DCI 4K 24P 超采 MOV` | `DCI 4K 24P OS MOV` | `4096×2160` 17:9 | 原厂 DCI 4K 24P 超采 + 满血 PDAF | 跟随 `视频码率增强` | V60+ | MOV |
+| `11` | **`2.3K全开门 12b 40M RAW`** | `2.3K OG 12b 40MB/s RAW` | `2304×1728` 4:3（3 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | `~39 MB/s` RAW (`b=1880 q=1`) + `8M` 代理 ≈ **40 MB/s** | **单张 V60 零丢帧** | **12b RAW** |
+| `12` | **`3K宽银幕 12b 40M RAW`** | `3K 2.37 12b 40MB/s RAW` | `3072×1296` 2.37:1（4 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | `~39 MB/s` RAW (`b=1880 q=1`) + `8M` 代理 ≈ **40 MB/s** | **单张 V60 零丢帧** | **12b RAW** |
+| `13` | `3K全开门 12b 62M RAW` | `3K OG 12b 62MB/s RAW` | `3072×2304` 4:3（4 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | `~62 MB/s` RAW (`b=1681`) + `8M` 代理 | 高速单 V60 / V90 | **12b RAW** |
+| `14` | `4K全开门 12b 95M RAW` | `4K OG 12b 95MB/s RAW` | `3840×2880` 4:3（5 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | `~95 MB/s` RAW + `8M` 代理 | 单张 V90 | **12b RAW** |
+| `15` | **`4K全开门 12b 106M双RAW`** | `4K OG 12b 106M 2SD RAW` | `3840×2880` 4:3（5 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | **双卡 RAID-0** `~106 MB/s` (`b=1840`, ~53 MB/s/卡) + `8M` 代理 | **2×V60 零丢帧** | **双卡 RAW** |
+| `16` | `4K全开门 12b 133M双RAW` | `4K OG 12b 133M 2SD RAW` | `3840×2880` 4:3（5 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | **双卡 RAID-0** `~133 MB/s` (`b=2304` 4.00 bpp 原厂压缩质量) | **2×V90** | **双卡 RAW** |
+| `17` | `4K全开门 12b 无损双RAW` | `4K OG 12b Lossless 2SD` | `3840×2880` 4:3（5 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | **双卡 RAID-0 硬件无损** (`lossless=1`，缺 B 卡自动安全降级单卡有损) | **2×V90** | **无损 RAW** |
 
----
-
-## v9.2.1 核心特性总览
-
-双机型（GFX100 5.12 与 GFX100S 2.13）已实现全量特性对齐：
-
-1. **双引擎 4433 全片门 `3840×2880` 4:3 Open Gate（11.06 MP，60×45 HEVC CTU）**
-   - **Mode 4（10-bit 30p 甜点档）**：`3840×2880` 4:3 Open Gate，IMX461 10-bit 23.98 / 24 / 25 / 29.97p，低果冻、60.07 fps 流畅待机预览、零跳视角、2896→2880 抗横纹。
-   - **Mode 5（12-bit 25p 电影档 + 24p 满幅相位对焦）**：IMX461 12-bit 23.98 / 24 / 25p，覆盖全部 16 处调用方与 7 处 240 线满幅 PDAF 窗口。
-   - **原厂 4K 16:9 / DCI 4K / FHD / 静态拍照 100% 零干扰**，原厂对齐中英菜单备注（`FDL` 与 `RA/FC/EYE` 零冲突）。
-2. **真根因 128 MiB 缩略图 DPB 机内回放修复**
-   - 彻底解决 `3840×2880` 4:3 Open Gate 视频机内缩略图加载报错与无法播放的根因：将缩略图硬解器（`SMDEC1_S`）参考帧 DPB 由原厂 `2×8 MiB = 16 MiB`（不足以容纳 2 帧 `3840×2880 10-bit` 参考帧）升格为 DDR Bank 1 `2×64 MiB = 128 MiB`（与 Live VDECODE 互斥，零额外常驻内存占用），配合 Live `72 MiB internal_bufs` + `3×36 MiB bs_bufs` + `4×26 MiB` 无重叠帧缓冲与 Thumb `26 MiB` 帧缓冲 / `12 MiB` 码流缓冲 / 高速时钟，实现 25/30fps 全彩流畅机内回放。
-3. **外录 4K 10-bit 4:2:2 `1.333×` 满幅 Open Gate**
-   - 支持 **纯外录（`SD_NONE_HDMI_4K`）** 与 **内外双录（`SD_4K_HDMI_4K`）**，通过 XP4 硬件 4K 缩放器将 4433 全片门 `3840×2880` 满帧无黑边水平挤压为 `3840×2160` 10-bit 4:2:2 UHD HDMI 输出（兼容 Atomos Ninja V / BMD Video Assist，后期 1.333× 反挤压即还原完整 4:3）。
-   - Layer 1 + Layer 2 双层防死机守卫：在 Open Gate 下自动拦截 16:9 专属 HDMI RAW / 双 Gamma / 混合 `4K_OUT=2`，同时保持原厂 4K 16:9 / DCI 4K（含 HDMI RAW）100% 不受影响。
-4. **独立 F-Log2C（BT.2020 / 原生基准 ISO 1250 / 真 -3.00 EV HLG-AE）与画质管线优化**
-   - 独立 F-Log2C 档位（GFX100S 完整适配物理 `C1..C6` 转盘映射与 7 处 `FLOG8B`），Movie 专属权限防切档死机，原生基准 ISO 1250（自动/手动统一，传感器 1× 增益），4 谓词 HLG-AE 精确测光与待机↔录制零跳变，ISO 自适应 2D 降噪与锐度曲线，180° 快门优先，以及 NOR 双级防砖清洗（回原厂开机零崩溃）。
-5. **电影机实时监看 OSD**
-   - 瞬时 12px 全包围红色录制框（轮询实时 `boMovieRecFlag`）、7.5Hz 实时亮度波形图、黑白细框 `[F-Log2C]` 标识与原厂对齐 HUD 图标。
-   - 如需极简零 OSD 排障或高码率需求，各机型均提供 `noosd-v60`、`og-only-v60`、`v90-720m`（720Mbps ALL-I / 360Mbps LongGOP）、`full-ra-v60`（叠装 REALA ACE / FORTE CHROME / 36 窗眼控）共 5 档组合。
+> **为什么 50P/60P 与 FHD 硬件级禁止录制 RAW？**
+> - 3.2K OG 50/60P（`T[15]`）与 4K 60P（`T[14]`）使用传感器 **2:1 垂直跳行抽采**，裸 Bayer 画面纵向已被压扁 2 倍且带宽超过 `122 MB/s`（实机测试单 V60 掉帧率高达 81.2%）。
+> - `v14.4.0` 在开录入口 `v11_on_movie_open`（写入诊断码 `diag_err=0xC0`、不建 `.FRW`）与码率钩子 `v11_cap_proxy_kbps`（保持全码率 MOV 不降 8M 代理）两处同时读取原厂目标高度 `rec_params+0xA96`（绝不误读 60fps 待机时的 `s1_h=1468/1105`）与 `fps_idx >= 4`，从底层杜绝非法 RAW 录制；同时在原生菜单实现 **Mode 5（12-bit）↔ 帧率（`>=25P`）双向自动护栏**（选 12b 自动归 24P，切 `>=25P` 自动归 10b）。
 
 ---
 
-## 快速上手
+### 2. 机内硬件 `LSRAW` 压缩/无损 RAW 与双卡 RAID-0 架构（`v11 → v14.4.0`）
 
-### 方式 A：直接下载预编译 SD 包（推荐）
+- **零 CPU 占用驱动 Topaz XP4 独立硬件压缩引擎（`0xFFFA2000`）**：直接从 34-bit AXI `RAW_POOL` 截取全高 16-bit Bayer RAW，借用录影期完全闲置的 102MP 静态拍照缓存池 `RECMR ch[6]`（`0x55000000`, `8 × 8 MiB = 64 MiB` 乱序环形缓冲）并通过原生 `RAW_POOL` bit-6 引用计数防撕裂，**2 帧/tick DMAC 泵**消除 SDHC 写入空隙。
+- **双 UHS-II 控制器并行条带 RAID-0**：在模式 `15/16/17` 下同时开启卡槽 A 与卡槽 B 两路独立异步 DMA 通道，偶数帧写入 `A:\G5xxxxA.FRW`、奇数帧写入 `B:\G5xxxxB.FRW`，单剪辑摘要写入 `A:\O5xxxx.BIN`（含 IEEE CRC32 校验与掉帧/写入遥测），若 B 卡未插入则自动无感降级为单卡 `A:\G5xxxx.FRW` 防宕机。
+- **真机 V60 卡速标定与精确 5 条带裁切**：依据真机 UHS-II V60 实测持续写入 `40.9–44.1 MB/s` 校准 `576 B/bpp` 码控模型（硬底限 `budget >= 1600` 根除 `q_base=255` 竖纹，单卡 40M 档锁 `b=1880 q=1` 消除 `q=2` 暗部色阶断层）；全幅 OG RAW 采用精确 5 条带 `3840×2880 (sx=24, sy=12)` 裁除无效第 6 填充条带与 16px 黑边，节省 `8.4 MB/s` 带宽。
+- **同步 8 Mbps 微代理 + 逐帧 `GYR1` 陀螺仪日志**：录 RAW 同时自动生成 `X:\DCIM\...\DSCFxxxx.MOV`（8 Mbps 微代理，含完整音轨、时间码与机内快速回放），且每帧 `128 B` `FR2F` 帧头均嵌入实时三轴陀螺仪数据，配套零依赖工具 [`tools/frw2dng/frw2dng.exe`](tools/frw2dng/README.md) 一键转出 **Sony IMX461 色彩标定 CinemaDNG 1.4+（OB 自动黑电平校准 `BlackLevel=254`）+ Gyroflow `gyro.gcsv`**。
 
-前往 [**Releases `v9.2.1`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v9.2.1)，按机身型号下载对应 ZIP（新手首选带 `-DEFAULT` 后缀的 V60 安全默认版）：
+---
 
-1. 准备一张在 Windows 下格式化为 **exFAT**（或 FAT32）的 UHS-II SD 卡（默认版推荐 V60+，`v90-720m` 需 V90）。
-2. 将对应机型 ZIP 解压，把根目录的 **`FFINIT.BIN`** 与 **`FFBOOT.BIN`** 一起复制到 SD 卡根目录。
-3. 放入卡槽，按住对应机型的 SD 启动组合键开机，屏幕亮起后松手即可进入增强固件；正常电源开机则直接进入原厂固件。
+### 3. 噪声深度优化（`v14.4.0`）+ 真彩 F-Gamut C / 真 -3.00 EV F-Log2C（`v9.3.0 → v14.4.0`）
 
-### 方式 B：从官方原厂 `.DAT` 本地从零复现构建（仅需 Python 3 标准库）
+1. **全链路 F-Gamut C 色彩净化（零偏色、+1 档真实高光宽容度）**
+   - 上游 CCM 基座切换至 `CCM[12]`（F-Gamut/BT.2020）并左乘富士官方 Data Sheet Ver 1.0 精确 `F-Gamut → F-Gamut C` 转换矩阵 `[825, 161, 38; 46, 875, 103; 0, 26, 998]`；
+   - 硬件旁路原厂 F-Log1 专用 `ChromaMat` 畸变矩阵（改写为单位阵 `[1024, 0, 0, 1024]`）与 5 段非线性 Luma-Chroma 饱和度增益（设为 `0x100` 禁用）；
+   - 全部 4 处纯 AE 谓词路由至原厂 HLG-AE 测光曲线（`-2.98 ~ -3.00 EV` 真低曝，待机 ↔ 录制 `0.000 EV` 零跳曝光），原生基准 **ISO 1250**（`code 21`，自动/手动统一），配合真 LIVE 31-pt Gamma + 40-pt Tone LUT，实录 10-bit HEVC 高光峰值 `868/1023` 零硬削波，**`0.0 EV` 直套官方 LUT / CST 即可准确还原**。
+2. **`v14.4.0` F-Log2C / OG / 50-60P 专设抗噪体系（严格隔离静态拍照）**
+   - **F-Log2C 专属 2D YNR 曲线**：按 ISO 分段增强 `125% / 137.5% / 150% / 162.5%`（50/60P 追加 `+12.5%`，硬上限 `120` 防止涂抹），同时在全画幅范围对 F-Log2C 施行抗颗粒锐化回撤（`-12.5% / -25%`），有效压制 F-Log2C 12.7× 暗部提亮带来的噪点放大。
+   - **非 F-Log2C OG 增强**：取消低 ISO 降噪削减，并在 DR400 ISO 1600 与 50/60P 追加 `+12.5%` 2D YNR。
+   - **严格 `[r5/r6, #0x142] == 1` 硬门控**：所有 F-Log2C 降噪/锐化分支均校验实时 ISP 帧上下文的 F-Log 标志，持久化电影 `PITEM=11` 绝不串扰 **102MP 静态拍照、HLG 或胶片模拟**。
+   - **3.2K OG 50/60P 底边 45× 亮噪斑根治**：双机 `geom[10]`（`T[15]` `@0x027D7154` / `0x0275B850`）收紧垂直有效窗口 4px（`act_y: 32→36`, `act_h: 1456→1448`），彻底消除解拜耳/缩放器越界底边噪点。
+   - **保留原厂 IMX461 HCG 迟滞**：绝不擅改原厂 HCG 切换阈值（`0x025851D8` / `0x024F69A4` 保持原厂 `0xE0840000`），杜绝待机/曝光微变时的画面亮度乱跳；需要提前进高转换增益可在菜单手动启用正交 `动态范围增强 -> 锁高感 (HCG+1.3)`。
+
+---
+
+### 4. 电影级实时监看、零分裂硬件反挤压、0% CPU 3D LUT 与专业音频
+
+- **富士原厂质感 `F-Log2C` 标牌 + 触屏可拖动零遮挡波形图**：
+  - 废除旧版粗糙黄框，重绘 **96×26px 暗玻璃圆角细白边 + 14px 比例无衬线 `F-Log2C` 投影标牌**，右对齐紧贴波形图正上方 `(860, 520)`，随波形图拖动同步跟随（贴顶自动翻转至下方）。
+  - `256×112` 实时亮度波形图 / RGB Parade / 矢量图默认停靠黄金零遮挡区 `(700, 552)`（距底部 ISO 栏 `y=672` 留白 `8px`，距右侧触控栏 `x=965` 留白 `9px`）；**在取景画面按住波形图即可 60Hz 跟手拖至屏幕任意安全区**（高亮琥珀框提示、绝不误触 Touch-AF、原厂关触屏时依然可单拖波形、双击复位），4 交换缓冲逐帧零残留擦除。
+  - 默认 `监看红框波形 = 仅录制红框`：待机零浮窗遮挡，开录瞬亮 **12px 全包围红框**，停录即净。
+- **Topaz XP4 `LCDC1 PIC1` 硬件 Q12 零分裂变形反挤压（`1.33X / 1.50X / 1.60X / 1.80X / 2.00X`）**：
+  - 彻底弃用旧版导致上下屏分裂的 `LV S1` 裁切方案，直接接管 Topaz XP4 硬件显示器缩放寄存器 `PIC1_POS/SIZE/SCALE`（`0x15551000` / `0x18001000` / `0x20001000`）实现居中纯黑信箱 60Hz 无撕裂硬件反挤压；手动放大对焦时自动检测 `cur_sc != 0x10001000` 瞬时让行，关闭即幂等恢复全屏；并支持在视频模式下通过 `Fn` 键快速轮换倍率。
+- **0% CPU 硬件 `16³` 12-bit 3D LUT 与仅监看 ARRI 14 分区伪色**：
+  - 内置 `真实自然 (OPEN REAL)`、`反转片+ (CHROMA PRO)`、`暖调负片 (WARM NEG+)`、`OpenLog-14`、`ACEScct` 及流式读取 SD 卡 **`/LUTS/USER.CUBE`**；
+  - `伪色曝光监看 (ARRI14)` 仅作用于硬件监看通道（60fps 零 CPU 占用），**录盘素材 100% 纯净无叠加**。
+- **实时 `视频码率增强` (`BITRATE PRO`)**：电影设置第 1 页免重刷实时切换 `原厂 (400/200/100M)`、`480M/300M/200M (V60 默认)`、`600M/360M/240M (V90)`、`720M/420M/300M (V90)`，与 RAW 8M 微代理零冲突。
+- **WM8962 专业音频 DSP**：支持 `80Hz 低切`、`-1dB 防爆音限幅`、`低切+防爆+精细增益`、`右声道 -12dB 安全备份轨` 与 `右声道 SMPTE 12M 电影时间码 (LTC)`。
+- **128 MiB 缩略图 DPB 机内回放 + 外录 4K 10-bit 4:2:2 `1.333×` 满幅 Open Gate**：Live `VDECODE frame_buf[2]` 迁至 `0x73000000`（距 `MasterMem 0x76D06000` 留足 35 MiB 净空根治回放发绿），支持 `3840×2880` 与 `3200×2400` 流畅机内回放及 `4:3 居中` HDMI 外录监看。
+
+---
+
+### 5. 全原生双语菜单（24 项零 NVRAM 菜单 + 3 组原生折叠 + 全触控 + 肩屏场记板）
+
+自动检测机身语言标志 **`FONT_GB.FDL == 2`**（简体中文时渲染完整 GB2312 实测防截断中文，其他语言自动切回纯英文），支持点按 + 滑动 + 右侧滚动条 + 底栏 BACK 全菜单触控：
+
+| 所在原厂菜单页 | 新增原生菜单项（中 / 英） | 可选档位摘要 |
+| --- | --- | --- |
+| **电影设置（第 1 页置顶 4 项）** | `录制格式 MOV/RAW` (`REC MOV / RAW`) | 18 档统一超采 MOV 与 12-bit RAW（见上表） |
+| | `视频码率增强` (`BITRATE PRO`) | 原厂 / `480M (V60)` *(默认)* / `600M (V90)` / `720M (V90)` |
+| | `动态范围增强` (`DR / DCG PRO`) | 自动 / `锁高感 HCG+1.3` / `锁低感 LCG+HL` / `硬件DR+` / `高感+DR+` / `双曝光 DOL-HDR` / `照片双增益 SW-DGO` |
+| | `监看红框波形` (`CINEMA SCOPES`) | 关闭 / `仅红框` *(默认)* / `红框+波形(可触屏拖动)` / `RGB分量波形` / `色彩矢量图` / `全套示波器` |
+| **电影设置（其余 5 项）** | `变形反挤压` (`ANAMORPHIC DESQ`) | 关闭 / `1.33X` / `1.50X` / `1.60X` / `1.80X` / `2.00X` |
+| | `对焦性能增强` (`AF SUPER BOOST`) | 开启 *(默认)* / 原厂 |
+| | `伪色曝光监看` (`FALSE COLOR LUT`) | 关闭 / `ARRI 14区伪色 (不进成片)` |
+| | `180度快门锁` (`180 SHUTTER LOCK`) | 关闭 / `180° 自动 1/(2×FPS)`（仅开启时写入合法原厂快门码，彻底根除退回桌面变 1/4 bug） |
+| | `HDMI居中监看` (`HDMI OG MONITOR`) | 原厂输出 / `4:3 居中` |
+| **音频设置（+1 项）** | `专业音频处理` (`PRO AUDIO DSP`) | 原厂 / `80Hz低切` / `-1dB限幅` / `全增强` / `右声道-12dB安全轨` / `右声道SMPTE LTC` |
+| **图像质量设置（+3 项，电影同步挂接 3D 调色）** | `3D调色引擎` (`3D LUT ENGINE`) | 原厂 / `真实自然` / `反转片+` / `暖调负片` / `OpenLog-14` / `ACEScct` / `SD /LUTS/USER.CUBE` |
+| | `高画质压缩` (`PRO JPEG / RAW`) | 原厂 / `JPEG Q98` / `JPEG Q99` / `紧凑14位RAW` |
+| | `清晰度加速` (`ASYNC CLARITY`) | `极速开 (取消存图黑屏)` / 原厂 |
+| **AF/MF 设置（静态+电影同步 +2 项）** | `AI主体识别` (`AI SUBJECT CNN`) | 关闭 / `全主体` / `动物AI` / `鸟类AI` / `车辆AI` / `飞机火车`（内置 49,316 B INT8 CNN，支持 `/AI/SUBJECT.GSC` 覆盖） |
+| | `手动合焦向导` (`MF FOCUS GUIDE`) | 关闭 / `三箭头中心梯度合焦变绿` |
+| **拍摄设置（+4 项）** | `实时电子ND` (`LIVE ND FILTER`) | 关闭 / `ND2 (-1EV)` ~ `ND64 (-6EV, 64帧融合)` |
+| | `实时渐变灰` (`LIVE GND FILTER`) | 关闭 / `柔GND2/4/8` / `硬GND4/8` |
+| | `动态范围增强` (`DR / DCG PRO`) | 与电影页同步共享 7 档正交动态范围与双增益引擎 |
+| | `12位高速连拍` (`12B HIGH BURST`) | 原厂 / `102MP 12-bit 8.7张/秒 (S02)` / `75MP 12-bit 11.9张/秒 (S03)` |
+| **屏幕设置（+6 项）** | `界面主题配色` (`UI THEME PRO`) | 原厂黑 / `高级烟灰 (Smoked Slate)` / `星空夜视红 (Starlight Red)` |
+| | `菜单全触控` (`TOUCH IN MENUS`) | `点按+滑动+右栏滚动` / `仅点按` / 关闭 |
+| | `背屏刷新率` (`REAR LCD HZ`) | `50Hz` / `60Hz (PAL自动让行)` / `59.94Hz (NTSC同步)` |
+| | `屏幕色彩校准` (`LCD COLOR PROF`) | 原厂 / `D65标准` / `户外高反差` / `5500K暖色` / `7500K冷色` / `电影柔和` |
+| | `画幅遮罩参考` (`ASPECT MASK`) | 关闭 / `65:24 XPan` / `2.39:1` / `16:9` / `4:5` / `1:1` |
+| | `肩屏专业模式` (`TOP SUB-LCD PRO`) | `智能` / `常驻电影场记板` / `双轴滚转俯仰水平仪` / `关机专属铭牌` / 原厂 |
+| **3 组原生折叠注入** | 胶片模拟（静态 + 全部 5 张电影表 + Q 菜单） | 满配版含 `REALA ACE` + `FORTE CHROME` + `OPEN REAL / CHROMA PRO / WARM NEG+ / USER .CUBE` |
+| | `DRIVE` 驱动模式 | 折叠注入 `LIVE ND`、`LIVE GND` |
+| | `人脸/人眼识别` | 折叠注入 `动物AI`、`鸟类AI`、`车辆AI`、`全主体` |
+
+---
+
+### 6. 四层对焦超级融合 + 真实训练 INT8 主体识别 CNN + 全栈速度优化
+
+- **四层对焦融合**：① 6× 核心 SIMD `TSK_CHASE` 追焦 FFT；② 3× 真机 CDAF 加速与 Mode 4/5 动态 `can_use_pdaf()` 安全网（4K/拍照满血 PDAF，OG 12-bit Mode 5 录时激活 240 线满幅 PDAF，OG 10-bit Mode 4 走稳定高速 CDAF）；③ 36 窗 + 缺眼 40 窗补搜 + 快速重采样 + 12 树整数排序器 + Core 3 PDAF 越界防宕守卫；④ 嵌入式 **49,316 B 真实训练 `GSC1` ARMv7 `SMLAD` INT8 6 类主体识别 CNN**（逐帧 YYUV 推理，菜单打开时自动短路省去 13.5ms 延迟）。
+- **全栈交互与执行流畅度优化（`v14.3 → v14.4.0`）**：
+  - `录制格式 MOV/RAW` 差量提交 + 纯 RAM 同步，根除三连 `MOVIE_REFRESH(0)` 约 750ms ISP 重启卡顿；
+  - `v12_hook_lcdc1_commit` 顶部 `MENU_OPEN_FLAG` 12 周期瞬时短路、128 帧 `TTBR0` 页表缓存、MF 向导脏跳过、F-Log2C 稳态零写入、空闲音频 VU 跳过；
+  - UI 无符号单减法区间判断、中文 `\x1F` 单遍扫描、原厂英文快速通道、1 项图标光栅缓存与折叠位单字快路径；
+  - `USB3 DWC3 DCFG NUMP=15` 提速与 ZLP 精简。
+
+---
+
+## 二、实战拍摄与后期调色手册（实机踩坑总结）
+
+### 1. F-Log2C 暗光降噪黄金法则（双原生 ISO 实测指南）
+- **优先使用 `ISO 3200`，避开暗光 `ISO 1600`**：因为 F-Log2C 为保高光采用 `-3.00 EV` 测光，标称 `ISO 1250 / 1600` 实际传感器只跑在物理 `ISO 160 / 200`（IMX461 LCG 低转换增益区），再经 12.7× 暗部提亮后噪点反而明显；**切到标称 `ISO 3200`（物理 `ISO 400`）才正式进入 IMX461 第二原生 HCG 高转换增益区**，暗部往往比 ISO 1600 更纯净！
+- **更低 ISO 强制低噪**：若光线允许较低 ISO 但暗部噪点偏明显，可直接在电影设置第 1 页开启 **`动态范围增强 → 锁高感 (HCG+1.3)`**，强行启用硬件高转换增益（约降低 2.5× 读出噪声）。
+- **`<= 30P` 暗光打开原厂 `4K 帧间降噪`（4KTNR）**：固件已打通 Open Gate 与 F-Log2C 下的 `4KTNR`，固定机位或慢推拉镜头的暗部抑噪收益显著。
+- **24P 追求极致低噪优先选 Mode 2（`4K全开门 12b低噪 MOV`）**：真机同场景实测 12-bit `T[6]` 比 10-bit `T[8]` 单靠传感器 ADC 即可再降约 **-30%** 暗部噪声，且自带 240 线满幅 PDAF。
+
+### 2. DaVinci Resolve F-Log2C 调色还原
+- 推荐 **Color Space Transform (CST)**：`Input Color Space = Fujifilm F-Gamut C`，`Input Gamma = Fujifilm F-Log2`，`Output = Rec.709 / Gamma 2.4`，开启 `Luminance Mapping / Tone Mapping`，**曝光偏移保持 `0.0 EV`** 即可准确还原（或直套富士官方 `F-Log2C_FGamutC_to_WDR_BT.709` LUT）。
+- **“切档/开录闪一下灰片”属原厂现象**：开启机内「F-Log 辅助视图」时，机身重建显示 LUT 会闪现 1–2 帧原厂灰片；关闭辅助视图即可全程稳定灰片监看。
+
+### 3. 机内 RAW 录制与 `frw2dng` 后期工作流
+- **单张 V60 零丢帧推荐**：选 **`Mode 11 (2.3K全开门 12b 40M RAW)`** 或 **`Mode 12 (3K宽银幕 12b 40M RAW)`**，实测总写入 `~40.3 MB/s`（含 8M 代理），精准匹配 UHS-II V60 卡（`41–44 MB/s` 实测持续写入）并锁定 `q=1` 零暗部断层；两张 V60 插满双槽可直接开启 **`Mode 15 (4K全开门 12b 106M双RAW)`** 享受全幅 `3840×2880` 12-bit 零丢帧 RAID-0！
+- **录 RAW 曝光建议**：RAW 记录传感器原始线性数据，建议切换至普通胶片模拟测光或主动向右曝光（**ETTR +1 ~ +2 EV**，看波形图高光不触顶），避免 F-Log2C 的 `-3 EV` 测光无谓压暗 RAW 信噪比。
+- **转码 CinemaDNG + Gyroflow 增稳**：详见 [`tools/frw2dng/README.md`](tools/frw2dng/README.md)，单命令即可合并双卡 RAID-0、导出 16-bit/12-bit CinemaDNG 1.4+ 与 `gyro.gcsv`。
+
+### 4. SD 卡准备与冷启动排障（实机 Stage 9 铁律）
+1. 推荐使用 Windows 格式化为 **exFAT**（不要在存在文件系统位图损坏的卡上直接拷入启动文件——XP4 BootROM 遇到 exFAT 脏位图会静默 `ffinit_halt` 表现为通电黑屏不开机）。
+2. 将所选档位的 **`FFINIT.BIN`** 与 **`FFBOOT.BIN`** 拷至 SD 卡根目录；建议先删除旧版再一次性拷入新文件，保证两文件连续存放（`extents=1`），拷完后执行安全弹出（或运行 `chkdsk X:` 确认无误）。
+3. 正常拨动电源开关始终直接进入机内原厂固件；仅按住双键组合开机才进入 SD RAM 增强固件。
+
+---
+
+## 三、快速上手与从零本地构建（零第三方 Python 依赖）
+
+> 本仓库遵循开源版权边界，**不包含**富士官方 `.DAT` 与预编译 `FFBOOT.BIN/FFINIT.BIN`；你可以自行从富士官网下载对应原厂 `.DAT` 在本地几秒内 100% 字节级复现任意档位。
+
+### 1. GFX100 (`5.12` / `GXUP0003.DAT`) 本地构建
 
 ```bash
-# 1) 构建 GFX100 5.12 旗舰默认版（需自行准备富士官方 GXUP0003.DAT）
 cd gfx100
-python scripts/build.py --dat inputs/GXUP0003.DAT --profile gfx100-v8-cinema-v60
+# 推荐满配版（含 REALA ACE + FORTE CHROME + 全部 v14.4.0 电影机/RAW/AI/UI 功能）
+python scripts/build.py --dat inputs/GXUP0003.DAT --profile gfx100-v14-apex-full-ra-v60
 
-# 2) 构建 GFX100S 2.13 旗舰默认版（需自行准备富士官方 GXUP0004.DAT）
-cd gfx100s
-python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v9-cinema-v60
+# 或纯净主力版（不含 RA/FC，默认档位）
+python scripts/build.py --dat inputs/GXUP0003.DAT --profile gfx100-v14-apex-v60
+
+# 运行 GFX100 独立防砖、Zero-Seg4 与 v14.4.0 单元测试（无需原厂 .DAT）
+python -m unittest discover -s tests -v
 ```
 
-运行各目录自带的独立单元测试（无需原厂 `.DAT` 即可校验全部模块不变量与防砖门禁）：
+### 2. GFX100S (`2.13` / `GXUP0004.DAT`) 本地构建
 
 ```bash
-cd gfx100  && python -m unittest discover -s tests -v
-cd gfx100s && python -m unittest discover -s tests -v
+cd gfx100s
+# 推荐满配版（通用 packed 布局，含 RA + FC + 全部 v14.4.0 功能）
+python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v14-apex-full-ra-v60
+
+# 纯净主力版（通用 packed 布局，默认档位）
+python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v14-apex-v60
+
+# 仅限机身内置 2.13 NOR 的极速混合启动版（FFBOOT.BIN 仅 ~1.1 MB，约 4-5 秒开机，0 闪存写入）
+python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v14-apex-v60 --layout hyb2
+
+# 运行 GFX100S 独立防砖、Zero-Seg4、HYB2 与 v14.4.0 单元测试（无需原厂 .DAT）
+python -m unittest discover -s tests -v
 ```
 
 ---
 
-## 验证记录摘要
+## 四、`v14.4.0` 全量验收门禁矩阵（10/10 PASS）
 
-- **静态与单元测试**：双目录全部模块通过原字节核验、零越界写、零低端内存侵入、跨机型防砖拦截、与 `RA/FC/EYE` 零字节重叠，以及 v9.2.0 全部核心修复地址（4 处纯 AE 谓词、移除旧 `SV_pulldown`、LIVE 31-pt / 40-pt LUT、动态 AF + CDAF 兜底、19 处 `#0x8E` + 7 处 `#0x2B`）硬断言测试（GFX100 `11/11`、GFX100S `12/12`）。
-- **ARM Unicorn 单元测试与冷启动验签**：GFX100 5.12 与 GFX100S 2.13 均通过 Unicorn LIVE 31-pt/40-pt LUT、直调 `CONSTRAIN_ISO(→ISO 1250 / code 21)`/`DR`/`FILMSIM`、7 处 `#0x2B`、动态 `can_use_pdaf()` 与全部 320 组纯 AE 谓词全矩阵验证；全部 10 份预编译 SD 包通过完整 ARM Cortex-A7 `FFBOOT.BIN` 冷启动还原一致性校验（字节级完全匹配）。
-- **GFX100S 2.13 硬件模拟器实机全链路验收**：`6.04s` 稳定冷启动、F-Log2C 真硬件 ISP + HLG-AE 管线生效（相对 F-Log1 实测 `-0.883 EV`、待机/录制/停录 `durNs = 643/643/643` 零跳曝光、`drGain=[6511, 5787, 3205, 1036, 512]`、`toneSp=['0x76543211', '0x77']`、真 BT.2020 矩阵，原厂 FilmSim 与 F-Log1 零干扰）、Mode 4 & Mode 5 真 `3840×2880` 10-bit BT.2020 HEVC 录制（原生 `EXIF_ISO=1250`、`MN_0x3803=0x10`、`colr=(9,2,9)`，`below2160 mean=418.4..418.7, max=739..773` 高光无过曝）、对焦全矩阵实测通过（4K/拍照满血 PDAF、Mode 4 待机/录制原生 CDAF 驱动镜组、Mode 5 待机 CDAF + 录制 240 线 PDAF `+288`）、128M Thumb DPB 缩略图解码与 Live 回放零报错（`+126` 帧 `err=0`），以及原厂 NVRAM 冷启动恢复（`6.51s` 零崩溃）。
+| 验收维度 | 覆盖范围 | 实测结果 |
+| --- | --- | --- |
+| **双机静态回归与防砖单测** | `test_gfx100.py` + `test_gfx100s.py` + `repro_v14_bugs.py` | **GFX100 12/12 + GFX100S 11/11 + 专项 14/14+14/14 PASS** |
+| **Zero-Seg4 & R7→XN-R8 MMU 门禁** | 全部 6 个 `v14` Profile（含封禁 P0 HCG / R0-R1 / Early-R7 / SPI4 / Seg3-4 BSS 核验） | **6/6 PASS**（0 违规字节、0 非预期重叠） |
+| **ARMv7 Unicorn 双机全路径验证** | Gates `0..11`（含待机 `s1_h=1468/1105` 允许 24P RAW、50/60P & FHD 硬拦截、Mode 5↔FPS 双向防呆、102MP 拍照/HLG 零串扰 `11E`、菜单空闲音频跳过 `11D`、`frw2dng` RAID-0 & DOL-HDR E2E） | **GFX100 & GFX100S 100% PASS** |
+| **GFX100 真机冷启动链（Stages 0..8H）** | 完整模拟 `FFINIT → FFBOOT → DDR → 0xA5A5A5A5` 脏 DRAM 冷启动（`v60` & `full-ra-v60`） | **Stages 0..8H 全绿**（0 脏字节残留、`FFINIT = 41,096 B`） |
+| **Topaz XP4 硬件模拟器无头压测（Phase 1）** | 3× 冷启动（`7.08–7.52s`）+ 10× 菜单压测 + 5 支实录 `.MOV`（`4K60 / 3.2K OG60 / 4K OG24` + 双 RAW 代理）+ 从真实待机 `s1_h=1468` 开录 12b RAID-0（`38/38 b=1840`）与 12b 单 V60 40M（`38/38 b=1880`）+ `frw2dng` 解码 `crc_fail=0` + `BITRATE PRO` & `DR/DCG PRO` 实时切换 | **100% PASS**（`0` 丢帧、`0` 崩、无残留进程） |
+| **Topaz XP4 硬件模拟器无头压测（Phase 2）** | 默认 `SCOPES=1` 待机/录红框/停录清理 + 原厂单色 `F-Log2C` 标牌 `(860,520)` + 波形图拖动 `(120,140)` 零残影 + `PIC1` HW Q12 1.33X (`13/13 <=5px`) & 1.50X (`10/11 <=1px`) 零分裂反挤压 + 实时切换简体中文 `FONT_GB.FDL 5→2` + 切回原厂 2.13 NVRAM 冷恢复 (`5.94s`) | **100% PASS** |
+| **视觉排版与成片帧抽检** | 8 张新鲜中英文菜单、波形拖动、F-Log2C 标牌、1.33X 反挤压及 3.2K OG 60P 第 0 帧底边检查 | **`VISUAL_AUDIT_VERDICT: PASS`**（底边 20 行零噪斑、零截断） |
+| **零上下文独立盲审检察官（Round-2）** | 独立复核 50/50 产物 SHA-256、双机 ARMv7 真实字节码反汇编、二进制 `FR2F` 帧头与全 6 套脚本重跑 | **`v14.4.0 VERDICT: APPROVE`**（0 阻塞、0 回归） |
 
 ---
 

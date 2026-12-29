@@ -10,6 +10,13 @@ FAST_READ_OFFSET = 0x2000
 FAST_READ_TEMPLATE = 0x4000
 DDR_SETUP_STACK = 0x400
 PACKED_STAGE_LIMIT = 0x2000
+ELEVATED_WORKSPACE_THRESHOLD = 0x04800000
+ELEVATED_WORKSPACE_ADDR = 0x0A300000
+TOPAZ_GPIO_BASE = 0xFFF41000
+EARLY_LED_MODELS = {
+    ('GFX100', '5.12'): (0x0162136C, 0x0000A5DC),
+    ('GFX100S', '2.13'): (0x015B356C, 0x0000A6D8),
+}
 
 
 class SdLoader:
@@ -134,6 +141,8 @@ class SdLoader:
                 value = (value >> 1) ^ (0xEDB88320 if value & 1 else 0)
             struct.pack_into('<I', output, 0x4000 + self.symbols['ffinit_crc_table'] + index * 4, value)
         workspace = (len(payload) + 0xFFFF) & ~0xFFFF
+        if len(payload) > ELEVATED_WORKSPACE_THRESHOLD:
+            workspace = max(workspace, ELEVATED_WORKSPACE_ADDR)
         struct.pack_into('<9I', output, 0x4000 + self.symbols['ffinit_config'],
                          0, len(payload), zlib.crc32(payload) & 0xFFFFFFFF, workspace, api['mount'], api['open'],
                          api['read'], api['close'], data_address)
@@ -251,4 +260,116 @@ class SdLoader:
                 raise ValueError(f'无效的紧凑阶段参数：{packed_stage}')
             struct.pack_into('<4I', program, config + 20, p_addr, p_hdr, p_rec, p_sz)
         init[offset:offset + len(program)] = program
+        return init
+
+    def verified_green_led_writes(self, stock_ram):
+        """方法说明：按机型核验原厂尾部绿/红 LED 描述符与 Port 14 GPIO 记录，返回 10 条 Topaz MMIO 写操作。"""
+        key = (self.config.get('model'), self.config.get('firmware'))
+        if key not in EARLY_LED_MODELS:
+            raise ValueError(f'未登记机型的早亮绿灯 GPIO 校验表：{key}')
+        led_desc_addr, gpio_p14_addr = EARLY_LED_MODELS[key]
+        pads = []
+        for idx in range(2):
+            off = led_desc_addr + idx * 20
+            kind, pad_id, pol, z0, z1 = struct.unpack_from('<5I', stock_ram, off)
+            if kind != 0 or z0 != 0 or z1 != 0 or pol > 1:
+                raise ValueError(f'LED 描述符 #{idx} 异常@{off:#x}')
+            pads.append((pad_id >> 16, pad_id & 0xFFFF, pol))
+        if pads != [(14, 3, 1), (14, 2, 1)]:
+            raise ValueError(f'意外的尾部 LED 引脚映射：{pads}')
+
+        ext, mux0, _, ctrl, direction, data = struct.unpack_from('<6I', stock_ram, gpio_p14_addr)
+        if (
+            (ext & 0x000000F0) != 0
+            or ((mux0 >> 16) & 0x00F0) != 0x00F0
+            or (mux0 & 0x00F0) != 0
+            or ((ctrl >> 16) & 0x000C) != 0x000C
+            or ((direction >> 16) & 0x000C) != 0x000C
+            or (direction & 0x000C) != 0x000C
+            or ((data >> 16) & 0x000C) != 0x000C
+        ):
+            raise ValueError(f'Port 14 引导 GPIO 记录核验失败@{gpio_p14_addr:#x}')
+
+        writes = []
+        for index in (1, 0):
+            port, pin, pol = pads[index]
+            bit = 1 << pin
+            mux_mask = 3 << (2 * (pin % 8))
+            gpio = TOPAZ_GPIO_BASE + port * 64
+            high = pol if index == 0 else (1 - pol)
+            writes.extend([
+                (gpio + 24, 3 << (2 * pin), 0),
+                (gpio + 12 + 4 * (pin // 8), 0, mux_mask << 16),
+                (gpio + 8, 0, (bit << 16) | (ctrl & bit)),
+                (gpio, 0, (bit << 16) | (high << pin)),
+                (gpio + 4, 0, (bit << 16) | bit),
+            ])
+        return writes
+
+    def early_led(self, init, stock_ram):
+        """方法说明：在 FFINIT 入口处挂接瞬时尾部绿灯程序（5ms 内亮灯反馈，严格核验 SRAM 边界与 MMIO）。"""
+        writes = self.verified_green_led_writes(stock_ram)
+        layout = json.loads((self.assets / 'early-led-arm.generated.json').read_text('utf-8'))
+        prog_bytes = (self.assets / 'early-led-arm.generated.bin').read_bytes()
+        cfg, resume = int(layout['config']), int(layout['resume'])
+        if (
+            layout.get('schema') != 1
+            or layout.get('size') != len(prog_bytes)
+            or layout.get('capacity') != 24
+            or resume + 16 > cfg
+            or cfg + 292 > len(prog_bytes)
+            or not (1 <= len(writes) <= 24)
+            or any(prog_bytes[cfg:cfg + 292])
+        ):
+            raise ValueError('无效的早亮绿灯模板布局或配置槽已被占用')
+
+        template = (self.assets / 'sd-boot-v1-xp4-loader.generated.bin').read_bytes()
+        text_meta = self.layout['text']
+        text = template[text_meta['offset']:text_meta['offset'] + text_meta['size']]
+        calls = []
+        for site in range(self.symbols['ffinit_entry'], self.symbols['ffinit_dram_ready'], 4):
+            w = struct.unpack_from('<I', text, site)[0]
+            if (w >> 24) == 0xEA:
+                raw = w & 0x00FFFFFF
+                if raw & 0x00800000:
+                    raw -= 0x01000000
+                if site + 8 + (raw << 2) == self.symbols['ffinit_prepare']:
+                    calls.append(site)
+        if len(calls) != 1:
+            raise ValueError(f'期望找到唯一 ffinit_prepare 跳转，实际找到 {len(calls)} 处')
+
+        entry = 0x4000 + calls[0]
+        api = self.config['file_api']
+        base = api['load_address']
+        stack = api['workspace'] & ~0xFFF
+        limit = (stack - base) - 0x1000
+        at = (len(init) + 3) & ~3
+        if at + len(prog_bytes) > limit:
+            raise ValueError(f'早亮绿灯超出 FFINIT SRAM 安全边界：at={at:#x}, limit={limit:#x}')
+
+        first = struct.unpack_from('<I', init, entry)[0]
+        if (first >> 24) != 0xEA:
+            raise ValueError(f'FFINIT 入口分支指令异常@{entry:#x}: {first:#010x}')
+        raw = first & 0x00FFFFFF
+        if raw & 0x00800000:
+            raw -= 0x01000000
+        offset = entry + 8 + (raw << 2)
+        if not (0 <= offset < len(init)):
+            raise ValueError('FFINIT 入口分支目标越界')
+        target = (base + offset) & 0xFFFFFFFF
+
+        led_prog = bytearray(prog_bytes)
+        struct.pack_into('<I', led_prog, cfg, len(writes))
+        for i, (addr, clear, value) in enumerate(writes):
+            if not (0xF0000000 <= addr < 0xFFFFF000 and (addr & 3) == 0):
+                raise ValueError(f'非法早亮绿灯 MMIO 寄存器：{addr:#x}')
+            struct.pack_into('<3I', led_prog, cfg + 4 + i * 12, addr, clear, value)
+        struct.pack_into('<I', led_prog, resume, 0xE1A00000)
+        struct.pack_into('<I', led_prog, resume + 8, target)
+        struct.pack_into('<I', led_prog, resume + 12, 0)
+
+        if len(init) < at:
+            init.extend(bytes(at - len(init)))
+        init.extend(led_prog)
+        struct.pack_into('<I', init, entry, self.branch(entry, at, False))
         return init

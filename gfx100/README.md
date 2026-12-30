@@ -1,4 +1,4 @@
-# Fujifilm GFX100 (`5.12`) — Cinema Open Gate & LSRAW Firmware (`v14.4.0`)
+# Fujifilm GFX100 (`5.12`) — Cinema Open Gate & LSRAW Firmware (`v14.4.1`)
 
 > [!CAUTION]
 > 本目录**仅适用于 Fujifilm GFX100（目标固件版本 `5.12`，源固件 `GXUP0003.DAT`，兼容机身 5.00 / 5.12 NOR）**。
@@ -6,17 +6,17 @@
 
 ---
 
-## 一、`v14.4.0` 推荐档位一览
+## 一、`v14.4.1` 推荐档位一览
 
-所有 `v14.4.0` 档位均内置 **电影设置第 1 页实时 `视频码率增强 (BITRATE PRO)`**（默认 `480M/300M/200M V60`，随时可免重刷切至 `600M` / `720M V90` 或回落 `原厂 400M`），并严格通过 **Zero-Seg4 零干扰冷启动门禁** 与 **Stage 0..8H 脏 DRAM 冷启动验证**：
+所有 `v14.4.1` 档位均内置 **电影设置第 1 页实时 `视频码率增强 (BITRATE PRO)`**（默认 `480M/300M/200M V60`，随时可免重刷切至 `600M` / `720M V90` 或回落 `原厂 400M`），并严格通过 **Zero-Seg4 零干扰冷启动门禁** 与 **Stage 0..8H 脏 DRAM 冷启动验证**：
 
-| Profile 名称 | Release 预编译包（[Releases `v14.4.0`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.0)） | `FFINIT.BIN` | `FFBOOT.BIN` | 推荐场景与包含能力 |
+| Profile 名称 | Release 预编译包（[Releases `v14.4.1`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.1)） | `FFINIT.BIN` | `FFBOOT.BIN` | 推荐场景与包含能力 |
 | --- | --- | :---: | :---: | --- |
-| **`gfx100-v14-apex-full-ra-v60`** *(推荐主刷满配)* | `GFX100-5.12-v14.4.0-apex-full-ra-v60-RECOMMENDED.zip` | `41,096 B` | `36,212,736 B` | **`v14.4.0` 全家桶旗舰版**：在全部 `v14.4.0` 电影机/12-bit LSRAW 双卡 RAID-0/双语原生 UI/触屏波形图/无分裂硬件反挤压/四层超级对焦+INT8 主体 CNN/F-Log2C 降噪升级之上，**完整叠装 `REALA ACE` + `FORTE CHROME`（覆盖静态、全部 5 张电影胶片表与 Q 菜单）** |
-| **`gfx100-v14-apex-v60`** *(默认纯净主力)* | `GFX100-5.12-v14.4.0-apex-v60-DEFAULT.zip` | `41,096 B` | `35,979,264 B` | 全部 `v14.4.0` 电影机、Open Gate 24–60P、12-bit RAW、F-Log2C 降噪、原生双语菜单、3D LUT/伪色、音频 DSP、四层对焦融合与 AI CNN（不含 `RA/FC`） |
-| `gfx100-v14-apex-v90` | `GFX100-5.12-v14.4.0-apex-v90.zip` | `41,096 B` | `35,979,264 B` | 与 `gfx100-v14-apex-v60` 同构（默认 `BITRATE PRO` 支持一键在机内切至 `600M/720M V90`，保留历史命名便于兼容） |
+| **`gfx100-v14-apex-full-ra-v60`** *(推荐主刷满配)* | `GFX100-5.12-v14.4.1-apex-full-ra-v60-RECOMMENDED.zip` | `41,096 B` | `36,212,736 B` | **`v14.4.1` 全家桶旗舰版**：在全部 `v14.4.1` 电影机/12-bit LSRAW 双卡 RAID-0/双语原生 UI/触屏波形图/无分裂硬件反挤压/四层超级对焦+INT8 主体 CNN/F-Log2C 降噪升级之上，**完整叠装 `REALA ACE` + `FORTE CHROME`（覆盖静态、全部 5 张电影胶片表与 Q 菜单）** |
+| **`gfx100-v14-apex-v60`** *(默认纯净主力)* | `GFX100-5.12-v14.4.1-apex-v60-DEFAULT.zip` | `41,096 B` | `35,979,264 B` | 全部 `v14.4.1` 电影机、Open Gate 24–60P、12-bit RAW、F-Log2C 降噪、原生双语菜单、3D LUT/伪色、音频 DSP、四层对焦融合与 AI CNN（不含 `RA/FC`） |
+| `gfx100-v14-apex-v90` | `GFX100-5.12-v14.4.1-apex-v90.zip` | `41,096 B` | `35,979,264 B` | 与 `gfx100-v14-apex-v60` 同构（默认 `BITRATE PRO` 支持一键在机内切至 `600M/720M V90`，保留历史命名便于兼容） |
 
-> **历史兼容档位**：`configs/profiles.json` 同时完整保留 `stock`（纯原厂 SD 快启测试）、`gfx100-ra-fc-eye`、`gfx100-v8-cinema-*` (`v9.3.0`)、`gfx100-v10-apex-*`、`gfx100-v11-lsraw-*`、`gfx100-v12-apex-*` 与 `gfx100-v13-apex-*`（已指向 `v14.4.0`）。
+> **历史兼容档位**：`configs/profiles.json` 同时完整保留 `stock`（纯原厂 SD 快启测试）、`gfx100-ra-fc-eye`、`gfx100-v8-cinema-*` (`v9.3.0`)、`gfx100-v10-apex-*`、`gfx100-v11-lsraw-*`、`gfx100-v12-apex-*` 与 `gfx100-v13-apex-*`（已指向 `v14.4.1`）。
 
 ---
 
@@ -26,7 +26,7 @@
    - GFX100 默认 `--early-led` 关闭（如需 5ms 尾部绿灯可显式传入 `--early-led`），保持实机 5.00 NOR 已验证的精确 `41,096 B` `FFINIT.BIN` 布局，杜绝早期冷启动阶段与机内 NOR 产生任何时序差异。
 2. **Zero-Seg4 零侵入内存地图（0 字节落入 Seg 3/4 活 BSS）**：
    - 严禁触碰原厂低端内存 `0x008B0000..0x00940000`、提示音 PCM 缓冲 `0x0174F980..0x01755000`、R0/R1（`< 0x000A0000`）、早期冷启动 R7/SPI4，以及 Seg 3/4 活 BSS（`0x00EA4D80..0x00EDDA00`、`0x00F80400..0x00FDDA00`）。
-   - `v14.4.0` 模块独占纯净未占用 SDRAM 区间：
+   - `v14.4.1` 模块独占纯净未占用 SDRAM 区间：
      - `0x00F00000..0x00F1FFFF`：`v13-native-ui-pro` 48 KiB 双语菜单池 + 代码 + 显式写零 `.bss`
      - `0x00F30000..0x00F38FFF`：`v13-lsraw-raid0` 硬件 LSRAW/RAID-0 代码 + 显式写零状态池
      - `0x00F40000..0x00F487FF`：`v12-cinema-pro` OSD/波形/3D LUT/反挤压/音频代码 + 显式写零 `.bss`
@@ -59,7 +59,7 @@
 2. 在 `gfx100/` 目录执行：
 
 ```bash
-# 1) 构建推荐满配版（含 RA + FC + 全套 v14.4.0，输出到 gfx100/sd/gfx100-v14-apex-full-ra-v60/）
+# 1) 构建推荐满配版（含 RA + FC + 全套 v14.4.1，输出到 gfx100/sd/gfx100-v14-apex-full-ra-v60/）
 python scripts/build.py --dat inputs/GXUP0003.DAT --profile gfx100-v14-apex-full-ra-v60
 
 # 2) 构建纯净默认版（输出到 gfx100/sd/gfx100-v14-apex-v60/）
@@ -74,10 +74,10 @@ python -m unittest discover -s tests -v
 
 ---
 
-## 五、GFX100 `v14.4.0` 验收摘要
+## 五、GFX100 `v14.4.1` 验收摘要
 
 - **独立单元测试 (`test_gfx100.py`)**：`12/12 PASS`（覆盖跨机型拒绝、原字节核验、Zero-Seg4、R7→XN-R8 MMU、无 `sys-turbo`/`br-720m` 冲突、无 `0x021F4FC8` 快门 1/4 回归、全部 9 张胶片模拟表与双语字符门限）。
-- **ARMv7 Unicorn 全路径验证**：Gates `0..11` 全绿（含待机 `s1_h=1468/1105` 允许 24P RAW、H0 `0x023CC24C` & H5 `0x023CC4FC` 硬拦截 50/60P 与 FHD、Mode 5↔FPS 双向护栏、102MP 拍照/HLG `[r5/r6,#0x142]==1` 零串扰 `11E`）。
+- **ARMv7 Unicorn 全路径验证**：Gates `0..12` 全绿（含 `find_frame_in_queue` 6/6 防雪崩、`v13_hook_clarity_resize` 8/8 连续显示守卫、待机 `s1_h=1468/1105` 允许 24P RAW、H0 `0x023CC24C` & H5 `0x023CC4FC` 硬拦截 50/60P 与 FHD、Mode 5↔FPS 双向护栏、102MP 拍照/HLG `[r5/r6,#0x142]==1` 零串扰 `11E`）。
 - **真机冷启动链（Stages 0..8H）**：`gfx100-v14-apex-v60` 与 `gfx100-v14-apex-full-ra-v60` 均通过 `0xA5A5A5A5` 脏 DRAM 冷启动验签与 `0x025851D8` 原厂 HCG 守卫。
 
 ---
@@ -89,4 +89,4 @@ python -m unittest discover -s tests -v
 - `assets/modules/` — 全部 GFX100 声明式校验补丁与详细说明（见 [`assets/README.md`](assets/README.md)）
 - `src/gfx_sd/` — 提取、原字节核验、DDR 加载器重定位与紧凑打包核心
 - `scripts/build.py` / `scripts/package.py` — 独立构建与打包脚本
-- `tests/` — 防砖门禁、Zero-Seg4/MMU 与 `v14.4.0` 全不变量单元测试
+- `tests/` — 防砖门禁、Zero-Seg4/MMU 与 `v14.4.1` 全不变量单元测试

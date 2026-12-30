@@ -679,82 +679,16 @@
       "note": "v8.9 V61 thumb frame_buf size 20M -> 26M (0x01A00000)"
     },
     {
+      "address": 71031188,
+      "old": "0f0c52e3",
+      "data": "0c0c52e3",
+      "note": "v14.4.1 V61 thumb clock width threshold 3840 (0xF00) -> 3072 (0xC00) for 3.2K 60P max clock"
+    },
+    {
       "address": 71031212,
       "old": "0100a093",
       "data": "0000a093",
       "note": "v8.9 V61 thumb clock @3840<=30p: low (1) -> high (0 = 0x380001)"
-    },
-    {
-      "address": 71185732,
-      "old": "a236a0e3",
-      "data": "3636a0e3",
-      "note": "v14.0 V61 live bs total 162M (0xA200000) -> 54M (0x3600000) #1"
-    },
-    {
-      "address": 71186624,
-      "old": "360653e3",
-      "data": "120653e3",
-      "note": "v14.0 V61 live bs slot size 54M -> 18M (0x1200000) #1"
-    },
-    {
-      "address": 71186636,
-      "old": "213d48e3",
-      "data": "613f48e3",
-      "note": "v14.0 V61 live -bs[1] (-0x709E5000 = 0x8F61B000) #1"
-    },
-    {
-      "address": 71186644,
-      "old": "360653e3",
-      "data": "120653e3",
-      "note": "v14.0 V61 live bs slot size 54M -> 18M (0x1200000) #2"
-    },
-    {
-      "address": 71186768,
-      "old": "360653e3",
-      "data": "120653e3",
-      "note": "v14.0 V61 live bs slot size 54M -> 18M (0x1200000) #3"
-    },
-    {
-      "address": 71186780,
-      "old": "213d48e3",
-      "data": "613f48e3",
-      "note": "v14.0 V61 live -bs[1] (-0x709E5000 = 0x8F61B000) #2"
-    },
-    {
-      "address": 71186788,
-      "old": "360653e3",
-      "data": "120653e3",
-      "note": "v14.0 V61 live bs slot size 54M -> 18M (0x1200000) #4"
-    },
-    {
-      "address": 71186868,
-      "old": "363683e2",
-      "data": "123683e2",
-      "note": "v14.0 V61 live bs slot wrap 54M -> 18M (0x1200000) #5"
-    },
-    {
-      "address": 71187044,
-      "old": "363683e2",
-      "data": "123683e2",
-      "note": "v14.0 V61 live bs slot wrap 54M -> 18M (0x1200000) #6"
-    },
-    {
-      "address": 71188888,
-      "old": "3636a0e3",
-      "data": "1236a0e3",
-      "note": "v14.0 V61 live bs seek free 54M -> 18M (0x1200000) #7"
-    },
-    {
-      "address": 71189164,
-      "old": "1b0553e3",
-      "data": "240653e3",
-      "note": "v14.0 V61 live bs 2-slot threshold 108M -> 36M (0x2400000)"
-    },
-    {
-      "address": 71191172,
-      "old": "3636a0e3",
-      "data": "1236a0e3",
-      "note": "v14.0 V61 live bitstream_bufs_size 54M -> 18M (0x1200000) #8"
     },
     {
       "address": 71191200,
@@ -765,8 +699,8 @@
     {
       "address": 71191212,
       "old": "a724a0e3",
-      "data": "7324a0e3",
-      "note": "v14.0 V61 live frame_buf[2] -> 0x73000000 (26 MiB, zero-overlap w/ 0x76D06000 MasterMem!)"
+      "data": "b024a0e3",
+      "note": "v14.4.1 V61 live frame_buf[2] -> 0xB0000000 (26 MiB, Thumb-only pool: 0 green & full 162M stock bs_buf!)"
     },
     {
       "address": 71191228,
@@ -781,40 +715,22 @@
       "note": "v8.9 V61 live frame_buf size 20M -> 26M (0x01A00000)"
     },
     {
-      "address": 71191296,
-      "old": "0050de72",
-      "data": "00509e70",
-      "note": "v14.0 V61 live pool bs[1] -> 0x709E5000"
+      "address": 71191384,
+      "old": "0f0c53e3",
+      "data": "0c0c53e3",
+      "note": "v14.4.1 V61 live clock width threshold 3840 (0xF00) -> 3072 (0xC00) for 3.2K 60P max clock"
     },
     {
-      "address": 71191304,
-      "old": "00503e76",
-      "data": "0050be71",
-      "note": "v14.0 V61 live pool bs[2] -> 0x71BE5000"
+      "address": 71209412,
+      "old": "0c0000da",
+      "data": "100000da",
+      "note": "v14.4.1 find_frame_in_queue reverse branch -> exact check 0x043E920C"
     },
     {
-      "address": 71192300,
-      "old": "a226a0e3",
-      "data": "3626a0e3",
-      "note": "v14.0 V61 live bs total 162M (0xA200000) -> 54M (0x3600000) #2"
-    },
-    {
-      "address": 71192536,
-      "old": "5f4340e3",
-      "data": "1f4140e3",
-      "note": "v14.0 V61 live bs log bound 0x035FFFFF -> 0x011FFFFF #1"
-    },
-    {
-      "address": 71192576,
-      "old": "5f0340e3",
-      "data": "1f0140e3",
-      "note": "v14.0 V61 live bs log bound 0x035FFFFF -> 0x011FFFFF #2"
-    },
-    {
-      "address": 71192896,
-      "old": "00b0218d",
-      "data": "00b0618f",
-      "note": "v14.0 V61 live pool -bs[1] lo32 -> 0x8F61B000"
+      "address": 71209456,
+      "old": "803094e5050053e1f2ffffba000052e30600000a803a07e3bd3340e3800093e5050050e10000a0130100a003",
+      "data": "803094e5050053e1030000aa883094e5000053e3efffff1a020000ea800094e5050050e10100001a0100a0e3",
+      "note": "v14.4.1 find_frame_in_queue anti-avalanche (keep queue[0] when queue[1]==NULL, prevents 3.2K 60P ! READ ERROR!)"
     },
     {
       "address": 71229024,
@@ -823,22 +739,10 @@
       "note": "v8.9 Playback validator #2 (0x043EDE50): movne r5, #0x870 (2160) -> #0xB40 (2880)!"
     },
     {
-      "address": 71811876,
-      "old": "0050de72",
-      "data": "00509e70",
-      "note": "v14.0 V61 live tbl bs[1] -> 0x709E5000"
-    },
-    {
-      "address": 71811880,
-      "old": "00503e76",
-      "data": "0050be71",
-      "note": "v14.0 V61 live tbl bs[2] -> 0x71BE5000"
-    },
-    {
       "address": 71812172,
       "old": "000080a40000c0a5000000a7000040a8",
-      "data": "000080a4000020a6000000730000c0a7",
-      "note": "v14.0 VDECODE 4-slot 26M frame_buf table -> 0xA480/0xA620/0x7300/0xA7C0 (zero green!)"
+      "data": "000080a4000020a6000000b00000c0a7",
+      "note": "v14.4.1 VDECODE 4-slot 26M frame_buf table -> 0xA480/0xA620/0xB000/0xA7C0 (full 162M stock bs_buf + 0 green!)"
     }
   ]
 }

@@ -615,7 +615,7 @@
       "gfx100-v13-ultra-formats",
       "gfx100-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100-512-v14.4.0"
+    "revision": "gfx100-512-v14.4.1"
   },
   "gfx100-v13-apex-v90-720m": {
     "description": "GFX100 5.12 v14.0.0 兼容别名（同 gfx100-v14-apex-v90：v14 全套 + 电影设置第 1 页 BITRATE PRO 实时支持 V60 PRO 480M / V90 PRO 600M / V90 MAX 720M，零静态覆盖冲突）",
@@ -633,7 +633,7 @@
       "gfx100-v13-ultra-formats",
       "gfx100-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100-512-v14.4.0"
+    "revision": "gfx100-512-v14.4.1"
   },
   "gfx100-v13-apex-full-ra-v60": {
     "description": "GFX100 5.12 v14.0.0 兼容别名（同 gfx100-v14-apex-full-ra-v60：REALA ACE + FORTE CHROME + OPEN REAL/CHROMA PRO/WARM NEG+/USER .CUBE 静态与视频全表进菜单 + v14 全部 11 项实机升级）",
@@ -653,10 +653,10 @@
       "gfx100-v13-ultra-formats",
       "gfx100-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100-512-v14.4.0"
+    "revision": "gfx100-512-v14.4.1"
   },
   "gfx100-v14-apex-v60": {
-    "description": "GFX100 5.12 v14.0.0 旗舰默认版（全部 11 项实机缺陷根治 + BITRATE PRO 实时码率跃升 + Stage 8F/8H 零干扰冷启动，FFINIT 精确 41,096 B）：（1）满幅 4:3 Open Gate 50P/59.94P 实装 RAW_WIN[10] + 动态 3200×2400（460.3 Mpx/s < Mali-V61 硬件上限，零裁切零死机）；（2）4K 16:9 59.94P 修复 T1 0x6F/0x70 与 RECC blk[2] 顶部偏移及 (556,546)，消除顶部 15% 画面错位；（3）VDECODE frame_buf[2] 迁至 0x73000000 彻底避开 MasterMem 0x76D06000 根治回放变绿；（4）全部 5 个 C 模块 .bss 与 V12_STATE 显式写零根治冷启动伪色框；（5）LCDC1 PIC0/PIC1 居中反挤压根治变形宽银幕上下分裂；（6）按 576 B/bpp 校准 LSRAW（budget>=1600 零彩边）+ 精确 5 条带 3840×2880 + 单 V60 零丢帧 RAW 档 + 8M 微代理；（7）CINEMA SCOPES 默认 1（纯录制 12px 红框，待机零浮窗）+ F-Log2C 原生 HUD 标识 + 完整 YutingXu 菜单触控；（8）电影设置第 1 页新增 BITRATE PRO（默认 V60 PRO 480M/300M/200M，可选 V90 600M/720M）",
+    "description": "GFX100 5.12 v14.4.1 旗舰默认版（3.2K 60P 增强档位零读错误 + 静态拍照取消存图黑屏/连续显示安全重构 + 全部 11 项实机缺陷根治 + BITRATE PRO 实时码率跃升 + Stage 8F/8H 零干扰冷启动，FFINIT 精确 41,096 B）：（1）满幅 4:3 Open Gate 50P/59.94P 实装 RAW_WIN[10] + 动态 3200×2400（460.3 Mpx/s < Mali-V61 硬件上限，零裁切零死机）；（2）4K 16:9 59.94P 修复 T1 0x6F/0x70 与 RECC blk[2] 顶部偏移及 (556,546)，消除顶部 15% 画面错位；（3）VDECODE 恢复满血 3×54 MiB 码流环 + frame_buf[2] 迁至 0xB0000000 彻底避开 MasterMem 0x76D06000 + V61 时钟门限降至 3072 + find_frame_in_queue 防雪崩守卫，根治回放变绿与 3.2K 60P 读错误；（4）安全重构静态拍照 recbfIsResizeNeeded（仅限 op_kind==0 L 尺寸 1:1/<=64px 裁切省略，绝不跳过连续显示与缩略图）根治黑屏死机与按键假死；（5）全部 5 个 C 模块 .bss 与 V12_STATE 显式写零 + LCDC1 PIC1 居中反挤压 + 12b 标定 RAW + 电影设置第 1 页 BITRATE PRO",
     "models": [
       "GFX100"
     ],
@@ -671,7 +671,7 @@
       "gfx100-v13-ultra-formats",
       "gfx100-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100-512-v14.4.0"
+    "revision": "gfx100-512-v14.4.1"
   },
   "gfx100-v14-apex-v90": {
     "description": "GFX100 5.12 v14.0.0 V90 高码率版（同 v14 全套 Stage 8F/8H 零干扰冷启动架构；电影设置第 1 页 BITRATE PRO 支持实时切换 STOCK / V60 PRO 480M / V90 PRO 600M / V90 MAX 720M，与 RAW 8M 微代理零冲突）",
@@ -689,10 +689,10 @@
       "gfx100-v13-ultra-formats",
       "gfx100-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100-512-v14.4.0"
+    "revision": "gfx100-512-v14.4.1"
   },
   "gfx100-v14-apex-full-ra-v60": {
-    "description": "GFX100 5.12 v14.4.0 全家桶满配旗舰版（推荐主刷！F-Log2C/OG/50-60P 专用 2D 降噪与抗锐化颗粒 + 3.2K OG 60P 底部 4px 噪斑根治 + 24P RAW 全档升级 12-bit ADC T[6]+240L PDAF + 真机实测单 V60 40M q=1 零丢帧 2.3K OG / 3K 宽银幕 RAW + 50/60P 与 FHD 跳采 RAW 硬拦截 + Mode 5 12b 24P 双向防呆 + UI/OSD/音频/LSRAW 全链路提速，FFINIT 精确 41,096 B）",
+    "description": "GFX100 5.12 v14.4.1 全家桶满配旗舰版（推荐主刷！含 v14.4.1 双热修：3.2K 60P 480M/600M/720M 回放零读错误 [满血 3×54M 码流环 + fb[2]=0xB0000000 + V61 3072 时钟 + find_frame_in_queue 防雪崩] + 静态拍照取消存图黑屏与连续显示安全重构 [彻底根治黑屏死机与按键假死] + F-Log2C 降噪抗颗粒 + 12-bit RAW + 全链路提速，FFINIT 精确 41,096 B）",
     "models": [
       "GFX100"
     ],
@@ -709,6 +709,6 @@
       "gfx100-v13-ultra-formats",
       "gfx100-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100-512-v14.4.0"
+    "revision": "gfx100-512-v14.4.1"
   }
 }

@@ -75,7 +75,7 @@ def build(dat, profile, output, loader='fast', layout='packed', assemble=False, 
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         files = list(pool.map(save, [('FFINIT.BIN', init), ('FFBOOT.BIN', image)]))
-    manifest = dict(project='gfx-cinema-firmware', version='v14.4.0', model=config['model'],
+    manifest = dict(project='gfx-cinema-firmware', version='v14.4.1', model=config['model'],
                     firmware=config['firmware'], profile=profile, description=selected['description'],
                     modules=features['enabled'], reassembled=features['reassembled'], loader=loader,
                     layout=layout, early_green_led=bool(early_led), packing=stage, baseline_revision=selected['revision'],

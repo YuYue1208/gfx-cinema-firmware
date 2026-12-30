@@ -673,82 +673,16 @@
       "note": "GFX100S V61 thumb frame_buf size 20M -> 26M"
     },
     {
+      "address": 70580908,
+      "old": "0f0c52e3",
+      "data": "0c0c52e3",
+      "note": "v14.4.1 GFX100S V61 thumb clock width threshold 3840 (0xF00) -> 3072 (0xC00) for 3.2K 60P max clock"
+    },
+    {
       "address": 70580932,
       "old": "0100a093",
       "data": "0000a093",
       "note": "GFX100S V61 thumb clock @3840<=30p -> high (0)"
-    },
-    {
-      "address": 70735676,
-      "old": "a236a0e3",
-      "data": "3636a0e3",
-      "note": "v14.0 GFX100S V61 live bs total 162M -> 54M #1"
-    },
-    {
-      "address": 70736568,
-      "old": "360653e3",
-      "data": "120653e3",
-      "note": "v14.0 GFX100S V61 live bs slot size 54M -> 18M #1"
-    },
-    {
-      "address": 70736580,
-      "old": "213d48e3",
-      "data": "613f48e3",
-      "note": "v14.0 GFX100S V61 live -bs[1] #1"
-    },
-    {
-      "address": 70736588,
-      "old": "360653e3",
-      "data": "120653e3",
-      "note": "v14.0 GFX100S V61 live bs slot size 54M -> 18M #2"
-    },
-    {
-      "address": 70736712,
-      "old": "360653e3",
-      "data": "120653e3",
-      "note": "v14.0 GFX100S V61 live bs slot size 54M -> 18M #3"
-    },
-    {
-      "address": 70736724,
-      "old": "213d48e3",
-      "data": "613f48e3",
-      "note": "v14.0 GFX100S V61 live -bs[1] #2"
-    },
-    {
-      "address": 70736732,
-      "old": "360653e3",
-      "data": "120653e3",
-      "note": "v14.0 GFX100S V61 live bs slot size 54M -> 18M #4"
-    },
-    {
-      "address": 70736812,
-      "old": "363683e2",
-      "data": "123683e2",
-      "note": "v14.0 GFX100S V61 live bs slot wrap 54M -> 18M #5"
-    },
-    {
-      "address": 70736988,
-      "old": "363683e2",
-      "data": "123683e2",
-      "note": "v14.0 GFX100S V61 live bs slot wrap 54M -> 18M #6"
-    },
-    {
-      "address": 70738832,
-      "old": "3636a0e3",
-      "data": "1236a0e3",
-      "note": "v14.0 GFX100S V61 live bs seek free 54M -> 18M #7"
-    },
-    {
-      "address": 70739108,
-      "old": "1b0553e3",
-      "data": "240653e3",
-      "note": "v14.0 GFX100S V61 live bs 2-slot threshold 108M -> 36M"
-    },
-    {
-      "address": 70741116,
-      "old": "3636a0e3",
-      "data": "1236a0e3",
-      "note": "v14.0 GFX100S V61 live bitstream_bufs_size 54M -> 18M #8"
     },
     {
       "address": 70741144,
@@ -759,8 +693,8 @@
     {
       "address": 70741156,
       "old": "a724a0e3",
-      "data": "7324a0e3",
-      "note": "v14.0 GFX100S V61 live frame_buf[2] -> 0x73000000 (zero-overlap!)"
+      "data": "b024a0e3",
+      "note": "v14.4.1 GFX100S V61 live frame_buf[2] -> 0xB0000000 (Thumb-only pool: 0 green & full 162M stock bs_buf!)"
     },
     {
       "address": 70741172,
@@ -775,40 +709,22 @@
       "note": "GFX100S V61 live frame_buf size 20M -> 26M"
     },
     {
-      "address": 70741240,
-      "old": "0050de72",
-      "data": "00509e70",
-      "note": "v14.0 GFX100S V61 live pool bs[1] -> 0x709E5000"
+      "address": 70741328,
+      "old": "0f0c53e3",
+      "data": "0c0c53e3",
+      "note": "v14.4.1 GFX100S V61 live clock width threshold 3840 (0xF00) -> 3072 (0xC00) for 3.2K 60P max clock"
     },
     {
-      "address": 70741248,
-      "old": "00503e76",
-      "data": "0050be71",
-      "note": "v14.0 GFX100S V61 live pool bs[2] -> 0x71BE5000"
+      "address": 70759356,
+      "old": "0c0000da",
+      "data": "100000da",
+      "note": "v14.4.1 GFX100S find_frame_in_queue reverse branch -> exact check 0x0437B404"
     },
     {
-      "address": 70742244,
-      "old": "a226a0e3",
-      "data": "3626a0e3",
-      "note": "v14.0 GFX100S V61 live bs total 162M -> 54M #2"
-    },
-    {
-      "address": 70742480,
-      "old": "5f4340e3",
-      "data": "1f4140e3",
-      "note": "v14.0 GFX100S V61 live bs log bound -> 0x011FFFFF #1"
-    },
-    {
-      "address": 70742520,
-      "old": "5f0340e3",
-      "data": "1f0140e3",
-      "note": "v14.0 GFX100S V61 live bs log bound -> 0x011FFFFF #2"
-    },
-    {
-      "address": 70742840,
-      "old": "00b0218d",
-      "data": "00b0618f",
-      "note": "v14.0 GFX100S V61 live pool -bs[1] lo32 -> 0x8F61B000"
+      "address": 70759400,
+      "old": "803094e5050053e1f2ffffba000052e30600000a2c330ee3b73340e3800093e5050050e10000a0130100a003",
+      "data": "803094e5050053e1030000aa883094e5000053e3efffff1a020000ea800094e5050050e10100001a0100a0e3",
+      "note": "v14.4.1 GFX100S find_frame_in_queue anti-avalanche (keep queue[0] when queue[1]==NULL, prevents 3.2K 60P ! READ ERROR!)"
     },
     {
       "address": 70778968,
@@ -817,22 +733,10 @@
       "note": "GFX100S Playback validator #2: movne r5, #0x870 (2160) -> #0xB40 (2880)"
     },
     {
-      "address": 72283368,
-      "old": "0050de72",
-      "data": "00509e70",
-      "note": "v14.0 GFX100S V61 live tbl bs[1] -> 0x709E5000"
-    },
-    {
-      "address": 72283372,
-      "old": "00503e76",
-      "data": "0050be71",
-      "note": "v14.0 GFX100S V61 live tbl bs[2] -> 0x71BE5000"
-    },
-    {
       "address": 72283664,
       "old": "000080a40000c0a5000000a7000040a8",
-      "data": "000080a4000020a6000000730000c0a7",
-      "note": "v14.0 GFX100S VDECODE 4-slot 26M frame_buf table -> 0xA480/0xA620/0x7300/0xA7C0 (zero green!)"
+      "data": "000080a4000020a6000000b00000c0a7",
+      "note": "v14.4.1 GFX100S VDECODE 4-slot 26M frame_buf table -> 0xA480/0xA620/0xB000/0xA7C0 (full 162M stock bs_buf + 0 green!)"
     }
   ]
 }

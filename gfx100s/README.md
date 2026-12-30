@@ -1,4 +1,4 @@
-# Fujifilm GFX100S (`2.13`) — Cinema Open Gate & LSRAW Firmware (`v14.4.0`)
+# Fujifilm GFX100S (`2.13`) — Cinema Open Gate & LSRAW Firmware (`v14.4.1`)
 
 > [!CAUTION]
 > 本目录**仅适用于 Fujifilm GFX100S（目标固件版本 `2.13`，源固件 `GXUP0004.DAT`）**。
@@ -6,27 +6,27 @@
 
 ---
 
-## 一、`v14.4.0` 推荐档位与启动布局一览
+## 一、`v14.4.1` 推荐档位与启动布局一览
 
 GFX100S 2.13 同时支持两种非破坏性 SD 启动布局（均 **0 闪存写入**，且默认内置 5ms 尾部绿灯开机反馈，可用 `--no-early-led` 关闭）：
 - **`--layout packed`（通用独立版，默认）**：自包含完整 RAM 映像，不依赖机身内 NOR 版本，兼容 `RA/FC` 全家桶。
-- **`--layout hyb2`（<1.1 MB 混合 NOR 极速版）**：仅限**机身内置原厂固件已为 `2.13`** 的机器，直接从机身只读 NOR 复用未改动段、`FFBOOT.BIN` 仅 **`1,109,432 B`（~1.06 MiB）**，冷启动仅约 **4–5 秒**（零闪存写入）。
+- **`--layout hyb2`（<1.1 MB 混合 NOR 极速版）**：仅限**机身内置原厂固件已为 `2.13`** 的机器，直接从机身只读 NOR 复用未改动段、`FFBOOT.BIN` 仅 **`1,109,788 B`（~1.06 MiB）**，冷启动仅约 **4–5 秒**（零闪存写入）。
 
-| Profile 名称 | Release 预编译包（[Releases `v14.4.0`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.0)） | 布局 (`--layout`) | `FFINIT.BIN` | `FFBOOT.BIN` | 推荐场景与包含能力 |
+| Profile 名称 | Release 预编译包（[Releases `v14.4.1`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.1)） | 布局 (`--layout`) | `FFINIT.BIN` | `FFBOOT.BIN` | 推荐场景与包含能力 |
 | --- | --- | :---: | :---: | :---: | --- |
-| **`gfx100s-v14-apex-full-ra-v60`** *(推荐满配)* | `GFX100S-2.13-v14.4.0-apex-full-ra-v60-RECOMMENDED.zip` | `packed` | `41,568 B` | `37,916,672 B` | **`v14.4.0` 全家桶旗舰版**：`REALA ACE` + `FORTE CHROME`（静态 + 全部 5 张电影表 + Q 菜单）+ 全部 `v14.4.0` Open Gate 24–60P、12-bit LSRAW 双卡 RAID-0、F-Log2C 抗噪、双语菜单、触屏波形、零分裂反挤压、四层对焦与 AI CNN |
-| **`gfx100s-v14-apex-v60`** *(默认纯净主力)* | `GFX100S-2.13-v14.4.0-apex-v60-DEFAULT.zip` | `packed` | `41,568 B` | `37,707,776 B` | 全部 `v14.4.0` 电影机/RAW/UI/AI/音频/动态范围功能（不含 `RA/FC`），内置第 1 页实时 `BITRATE PRO`（480M/600M/720M） |
-| **`gfx100s-v14-apex-v60`** *(极速混合版)* | `GFX100S-2.13-v14.4.0-apex-v60-hyb2-FASTBOOT.zip` | **`hyb2`** | `41,568 B` | **`1,109,432 B`** | 与上面功能完全一致，仅限机身内置 `2.13` NOR，约 **4–5 秒极速冷启动** |
-| `gfx100s-v14-apex-v90` | `GFX100S-2.13-v14.4.0-apex-v90.zip` / `...-v90-hyb2.zip` | `packed` / `hyb2` | `41,568 B` | 同上 | 同构兼容别名（可在机内实时切至 `600M/720M V90`） |
+| **`gfx100s-v14-apex-full-ra-v60`** *(推荐满配)* | `GFX100S-2.13-v14.4.1-apex-full-ra-v60-RECOMMENDED.zip` | `packed` | `41,568 B` | `37,916,672 B` | **`v14.4.1` 全家桶旗舰版**：`REALA ACE` + `FORTE CHROME`（静态 + 全部 5 张电影表 + Q 菜单）+ 全部 `v14.4.1` Open Gate 24–60P、12-bit LSRAW 双卡 RAID-0、F-Log2C 抗噪、双语菜单、触屏波形、零分裂反挤压、四层对焦与 AI CNN |
+| **`gfx100s-v14-apex-v60`** *(默认纯净主力)* | `GFX100S-2.13-v14.4.1-apex-v60-DEFAULT.zip` | `packed` | `41,568 B` | `37,707,776 B` | 全部 `v14.4.1` 电影机/RAW/UI/AI/音频/动态范围功能（不含 `RA/FC`），内置第 1 页实时 `BITRATE PRO`（480M/600M/720M） |
+| **`gfx100s-v14-apex-v60`** *(极速混合版)* | `GFX100S-2.13-v14.4.1-apex-v60-hyb2-FASTBOOT.zip` | **`hyb2`** | `41,568 B` | **`1,109,788 B`** | 与上面功能完全一致，仅限机身内置 `2.13` NOR，约 **4–5 秒极速冷启动** |
+| `gfx100s-v14-apex-v90` | `GFX100S-2.13-v14.4.1-apex-v90.zip` / `...-v90-hyb2.zip` | `packed` / `hyb2` | `41,568 B` | 同上 | 同构兼容别名（可在机内实时切至 `600M/720M V90`） |
 
-> **历史兼容档位**：`configs/profiles.json` 同时保留 `stock`、`ra`、`ra-fc`、`ra-fc-eye`、`gfx100s-v9-cinema-*` (`v9.3.0`)、`gfx100s-v10-apex-*`、`gfx100s-v11-lsraw-*`、`gfx100s-v12-apex-*` 与 `gfx100s-v13-apex-*`（已指向 `v14.4.0`）。
+> **历史兼容档位**：`configs/profiles.json` 同时保留 `stock`、`ra`、`ra-fc`、`ra-fc-eye`、`gfx100s-v9-cinema-*` (`v9.3.0`)、`gfx100s-v10-apex-*`、`gfx100s-v11-lsraw-*`、`gfx100s-v12-apex-*` 与 `gfx100s-v13-apex-*`（已指向 `v14.4.1`）。
 
 ---
 
 ## 二、GFX100S 专属 Zero-Seg4 内存安全布局
 
 - 严禁触碰原厂低端内存 `0x00860000..0x00990000`、R0/R1（`< 0x000A0000`）、早期冷启动 R7/SPI4，以及 Seg 3/4 活 BSS（`0x00E44D80..0x00E7D600`、`0x00F20400..0x00F7D600`）。
-- `v14.4.0` 模块独占纯净 SDRAM 区间（且完整适配 `HYB2` Slot A `< 0x00F00000` 边界）：
+- `v14.4.1` 模块独占纯净 SDRAM 区间（且完整适配 `HYB2` Slot A `< 0x00F00000` 边界）：
   - `0x00EA0000..0x00EBFFFF`：`v13-native-ui-pro` 48 KiB 双语菜单池 + 代码 + 显式写零 `.bss`
   - `0x00ED0000..0x00ED8FFF`：`v13-lsraw-raid0` 硬件 LSRAW/RAID-0 代码 + 显式写零状态池
   - `0x00EE0000..0x00EE87FF`：`v12-cinema-pro` OSD/波形/3D LUT/反挤压/音频代码 + 显式写零 `.bss`
@@ -47,7 +47,7 @@ GFX100S 2.13 同时支持两种非破坏性 SD 启动布局（均 **0 闪存写�
 
 ---
 
-## 四、Topaz XP4 硬件模拟器 `v14.4.0` 双阶段实测验收记录
+## 四、Topaz XP4 硬件模拟器 `v14.4.1` 双阶段实测验收记录
 
 - **Phase 1（真实 UI + 5 支实录 `.MOV` + 12-bit 双卡 RAID-0 & 单 V60 40M RAW）**：
   - 3× 连续冷启动全部稳定（`7.08s / 7.52s / 7.09s`，默认 `SCOPES=1`、`BITRATE_PRO=1`，0 Data/Prefetch Abort）+ 10× 菜单高速压测流畅通过（`31.88s`, `dseq=1773`）。
@@ -72,7 +72,7 @@ GFX100S 2.13 同时支持两种非破坏性 SD 启动布局（均 **0 闪存写�
 2. 在 `gfx100s/` 目录执行：
 
 ```bash
-# 1) 构建推荐满配版（含 RA + FC + 全套 v14.4.0，输出到 gfx100s/sd/gfx100s-v14-apex-full-ra-v60/）
+# 1) 构建推荐满配版（含 RA + FC + 全套 v14.4.1，输出到 gfx100s/sd/gfx100s-v14-apex-full-ra-v60/）
 python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v14-apex-full-ra-v60
 
 # 2) 构建纯净默认版（packed 通用布局）
@@ -81,6 +81,6 @@ python scripts/build.py --dat inputs/GXUP0004.DAT
 # 3) 构建 <1.1 MB 混合 NOR 极速版（仅限机身内置原厂 2.13！）
 python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v14-apex-v60 --layout hyb2
 
-# 4) 运行本目录全部 11 项独立防砖、Zero-Seg4、HYB2 与 v14.4.0 单元测试（无需 .DAT）
+# 4) 运行本目录全部 11 项独立防砖、Zero-Seg4、HYB2 与 v14.4.1 单元测试（无需 .DAT）
 python -m unittest discover -s tests -v
 ```

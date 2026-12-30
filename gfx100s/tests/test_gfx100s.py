@@ -340,7 +340,7 @@ class Gfx100sSafetyAndV9Tests(unittest.TestCase):
             m = json.loads((ROOT / f'assets/modules/{mod_name}.json').read_text('utf-8'))
             self.assertEqual(m['model'], 'GFX100S')
             self.assertEqual(m['firmware'], '2.13')
-            self.assertIn(m['version'], ('v12.0.0', 'v14.0.0', 'v14.1.0', 'v14.2.0', 'v14.3.0', 'v14.4.0', 'v14.4.1', 'v14.5.0'))
+            self.assertIn(m['version'], ('v12.0.0', 'v14.0.0', 'v14.1.0', 'v14.2.0', 'v14.3.0', 'v14.4.0', 'v14.4.1', 'v14.5.0', 'v15.0.0'))
             aud = m['audit']
             self.assertEqual((aud['neon'], aud['vfp_d16_insns'], aud['d16_31'], aud['undefs']), (0, 0, 0, 0))
             s = set()
@@ -422,7 +422,7 @@ class Gfx100sSafetyAndV9Tests(unittest.TestCase):
             m = json.loads((ROOT / f'assets/modules/{mod_name}.json').read_text('utf-8'))
             self.assertEqual(m['model'], 'GFX100S')
             self.assertEqual(m['firmware'], '2.13')
-            self.assertIn(m['version'], ('v14.0.0', 'v14.1.0', 'v14.2.0', 'v14.3.0', 'v14.4.0', 'v14.4.1', 'v14.5.0'))
+            self.assertIn(m['version'], ('v14.0.0', 'v14.1.0', 'v14.2.0', 'v14.3.0', 'v14.4.0', 'v14.4.1', 'v14.5.0', 'v15.0.0'))
             aud = m['audit']
             self.assertEqual((aud['neon'], aud['vfp_d16_insns'], aud['d16_31'], aud['undefs']), (0, 0, 0, 0))
             s = set()
@@ -455,9 +455,9 @@ class Gfx100sSafetyAndV9Tests(unittest.TestCase):
         self.assertIn(0x012DAF3C, by_ul, 'v14-ultra-formats must wire 3200x2400 OG 50/60P getW hook @ 0x012DAF3C')
         self.assertIn(0x012DB0AC, by_ul, 'v14-ultra-formats must wire 3200x2400 OG 50/60P getH hook @ 0x012DB0AC')
         self.assertIn(0x0233D654, by_ul, 'v14-ultra-formats must wire runtime BITRATE PRO hook @ 0x0233D654')
-        self.assertEqual(m_ul['version'], 'v14.5.0')
-        for tva in (0x01289EB4, 0x0238F9E8, 0x0238FAC4, 0x0254650C):
-            self.assertIn(tva, by_ul, f'v14.5.0 ultra-formats missing post-boot turbo/guard hook @0x{tva:08X}')
+        self.assertEqual(m_ul['version'], 'v15.0.0')
+        for tva in (0x01289EB4, 0x0238F9E8, 0x0238FAC4, 0x0254650C, 0x022AA5A4):
+            self.assertIn(tva, by_ul, f'v15.0.0 ultra-formats missing post-boot turbo/guard/CPUKIZ hook @0x{tva:08X}')
         self.assertIn(0x022F3DB8, by_ul, 'v14.4.1 ultra-formats must wire safe clarity_resize hook @ 0x022F3DB8')
         self.assertEqual(len(by_ul[0x022F3DB8]), 8)
         self.assertEqual(struct.unpack_from('<I', by_ul[0x022F3DB8], 0)[0], 0xE51FF004, 'clarity_resize must NOT be raw mov r0,#0; bx lr!')
@@ -469,7 +469,7 @@ class Gfx100sSafetyAndV9Tests(unittest.TestCase):
         # v14.5: LCDC1 PIC1_POS desqueeze hook wired; dead PIC0_POS (0x0126950C) removed!
         m_cp = json.loads((ROOT / 'assets/modules/gfx100s-v12-cinema-pro.json').read_text('utf-8'))
         by_cp = {p['address']: bytes.fromhex(p['data']) for p in m_cp['patches']}
-        self.assertEqual(m_cp['version'], 'v14.5.0')
+        self.assertEqual(m_cp['version'], 'v15.0.0')
         self.assertNotIn(0x0126950C, by_cp, 'v14.5 cinema-pro must remove dead LCDC1 PIC0_POS hook')
         self.assertIn(0x012695DC, by_cp, 'v14.5 cinema-pro must wire LCDC1 PIC1_POS desqueeze hook')
         self.assertNotIn(0x0126951C, by_cp, 'v14.1 cinema-pro must NOT hook PIC0_SIZE (corrupted PIC0_SCALE!)')
@@ -480,13 +480,15 @@ class Gfx100sSafetyAndV9Tests(unittest.TestCase):
         for ui_n, is_ra in (('gfx100s-v13-native-ui-pro', False), ('gfx100s-v13-native-ui-pro-ra', True)):
             m_ui = json.loads((ROOT / f'assets/modules/{ui_n}.json').read_text('utf-8'))
             by_ui = {p['address']: bytes.fromhex(p['data']) for p in m_ui['patches']}
-            self.assertEqual(m_ui['version'], 'v14.5.0')
+            self.assertEqual(m_ui['version'], 'v15.0.0')
             for r9va in (0x03FD2C60, 0x03FD2D1C, 0x03FD30A8, 0x0117B008, 0x0117B1C8):
-                self.assertIn(r9va, by_ui, f'{ui_n} missing v14.5.0 UI turbo/repeat patch @0x{r9va:08X}')
+                self.assertIn(r9va, by_ui, f'{ui_n} missing v15.0.0 UI turbo/repeat patch @0x{r9va:08X}')
             self.assertIn(0x03FCE294, by_ui, f'{ui_n} must expand arena strlen cap 64->255 @ 0x03FCE294')
             self.assertEqual(by_ui[0x03FCE294], struct.pack('<I', 0xE35000FF))
             self.assertIn('录制格式 MOV/RAW'.encode('utf-8') + b'\x1fREC MOV / RAW', by_ui[0x00EA0000])
             self.assertIn('4K全开门 24P 10b MOV'.encode('utf-8') + b'\x1f4K OG 24P OS 10b MOV', by_ui[0x00EA0000])
+            self.assertIn('2K DCI 50P 超采 MOV'.encode('utf-8') + b'\x1f2K DCI 50P OS MOV', by_ui[0x00EA0000])
+            self.assertIn('4K宽幅XPAN 12b 45M RAW'.encode('utf-8') + b'\x1f4K XPAN 44mm 45M RAW', by_ui[0x00EA0000])
             self.assertIn('4K全开门 12b 无损双RAW'.encode('utf-8') + b'\x1f4K OG 12b Lossless 2SD', by_ui[0x00EA0000])
             self.assertIn('监看红框波形'.encode('utf-8') + b'\x1fCINEMA SCOPES', by_ui[0x00EA0000])
             self.assertIn('红框+波形(可触屏拖动)'.encode('utf-8') + b'\x1fFRAME+WF (Touch Drag)', by_ui[0x00EA0000])
@@ -552,7 +554,7 @@ class Gfx100sSafetyAndV9Tests(unittest.TestCase):
         for pn in ('gfx100s-v13-apex-v60', 'gfx100s-v13-apex-v90-720m', 'gfx100s-v13-apex-full-ra-v60',
                    'gfx100s-v14-apex-v60', 'gfx100s-v14-apex-v90', 'gfx100s-v14-apex-full-ra-v60'):
             self.assertIn(pn, profs)
-            self.assertEqual(profs[pn]['revision'], 'gfx100s-213-v14.5.0')
+            self.assertEqual(profs[pn]['revision'], 'gfx100s-213-v15.0.0')
             self.assertNotIn('gfx100s-v10-sys-turbo', profs[pn]['modules'],
                              f'{pn} must NOT include gfx100s-v10-sys-turbo (Stage 8F real-HW cold-boot zero-interference guard)!')
             self.assertNotIn('gfx100s-br-720m-v90', profs[pn]['modules'],

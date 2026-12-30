@@ -1,6 +1,35 @@
 # Changelog — GFX Cinema Firmware (GFX100 5.12 & GFX100S 2.13)
 
-本文件记录从 `v9.0.0` 到 `v14.5.0` 的关键架构跃升、实机故障根治与验收里程碑。
+本文件记录从 `v9.0.0` 到 `v15.0.0 APEX LEAP` 的关键架构跃升、实机故障根治与验收里程碑。
+
+---
+
+## `v15.0.0 APEX LEAP`（2026-12-31）— GFX100 FC 拍照死机根治 + 超级块 RAW 引擎 + `frw2dng v15` 一代机真实色彩矩阵 + `3.4K OG 50P` / `2K/FHD 50P` + 非人类 AI 主体识别 AF 注入 + `CPUKIZ` 提速
+
+### 0. 彻底根治非人类 AI 主体识别无反应（动物/鸟类/车辆/飞机轨/全主体，双机同步）
+- **根因 1（任务唤醒死循环）**：旧版钩子位于仅检测到人脸时才唤醒的 `TSK_EYE` 入口（`0x02625394` 100 / `0x025A8ED4` 100S），拍摄猫狗/鸟类/车辆时 `ai_frames_run == 0` 永不执行。现改在 `lcdc1_commit` 发布经 TTBR0 校验的实时 YYUV 平面，并在低优先级 `TSK_EYE` `rcv_mbx` 调用点（`0x0261E2AC` 100 / `0x025A1DEC` 100S）建立内部 `50ms` 定时推理环（空闲 `250ms` 休眠 ~0% CPU，绝不向原厂泄露 `E_TMOUT`），配 6 帧时域保持与 `5/8` EMA 防抖平滑。
+- **根因 2（缺少原生 AF 坐标注入与状态提示）**：经 `AF/MF -> AI主体识别` 或原厂折叠 `人脸/人眼识别 (0x20..0x23)` 开启非人类 AI 时自动启用合法原厂 `FACE ON (0)`（关闭自动恢复），在 `face_get_result` 统一出口（`0x026302E4` 100 / `0x025B3E24` 100S）将锁定的动物/鸟类/车辆/飞机坐标直接注入 `out_210B` 原生 AF 引擎（非人类专属模式 `2..5` 自动屏蔽路人人脸，全主体模式 `1` 保留人眼兜底）；背屏最右上角纯净黑边 `(w-92, 18)` 实时显示 `AI:ANM/BRD/CAR/AIR/ALL` 状态胶囊与加粗 4px 青色追踪框（进菜单/回放自动 4 缓冲零残影擦除）。
+- **根因 3（全画幅实拍域偏移）**：重训多尺度 49,316 B INT8 `SUBJECT.GSC`（`CRC32 0x8b789122`, `default_obj_q=6`，320k 场景覆盖全画幅特写 + 中景 + 散焦模糊 + 34 类硬负样本），全画幅实拍精度 `96.0%`、召回 `63.2%`（16Hz+6 帧保持下 300ms 锁定率 >99%）、IoU `0.851`、中景精度 `97.6%` / 召回 `74.6%`。
+- **双机全链与硬件模拟器实测**：`repro_v14_bugs.py` 升级至 **18/18 × 2**、Unicorn 升级至 **Gates 0..15**，Topaz XP4 无头模拟器实测无人类场景下 `ai_mode=2`、`ai_model_ok=1`、`lv_yyuv_va=0x89998000 (1024×576/2560)`、`ai_frames_run=21→35(S1 AF)→44(回放恢复)`、`badge_px=0(关)→275(开)→0(回放零残影)`、`clean=True, crashes=[]`。
+
+### 1. P0 GFX100 `FORTE CHROME (FC)` 静态拍照死机与 `RA` 指针全链根治
+- **`BUG-150-GFX100-FC-STILL-CRASH`（P0）**：根治 GFX100 在静态拍照模式使用 `FORTE CHROME` 拍完照立即卡死并报「关闭电源再开启」故障——定位原厂肩屏查表越界 `0x012B0834`（`0x158B → 0x158C`），同步修复 `gfx100-ra.bin` 3 处 `r3` 零值破坏（`0x008B2908`/`0x008B2A48`/`0x008B2AC8`）及 26 处重定位指针，并在 `test_gfx100.py` 与 `repro_v14_bugs.py` 写入永久防回归门禁。
+
+### 2. 超越上游的机内 RAW 超级块直写引擎 + `frw2dng v15.0.0` 全链路重构
+- **4–6 MiB 多帧合并超级块 DMA + 零全缓存清刷**：在 `0x55000000..0x59000000` 64 MiB 环内合并 2–4 帧连续 `FR2F v1.5` 帧为单次 4–6 MiB SDHC RU 突发写入；调用双机 ROM 验证的 `LSRAW_ENC_START(&desc, 0u)`（`dmb sy` 替代 24×/s 全 CPU L1+L2 Cache 清刷）；伴生代理压缩至 **`3 Mbps` 纳米代理**（`-62.5%` SD 寻道开销）；引入 **环占用自适应反压码控 CBR**（硬底限 `>= 1600` 杜绝 `q=255` 竖纹）；逐帧写入实时 **ISO、快门微秒、一代机标定白平衡 Q16** 与 **独立 FAT 8.3 命名 `GX0001.FRW`/`GX0001A+B.FRW`/`OX0001.BIN`**。
+- **2 档全新 Full-44mm 无横向裁切单 V60 宽幅 RAW**：新增 `Mode 15: 4K 宽幅 XPAN 65:24 (3840×1428, ~45 MB/s)` 与 `Mode 16: 4K 2.39:1 宽幕 (3840×1608, ~51 MB/s)`。
+- **`tools/frw2dng v15.0.0` 一代机真实色彩与工作流全面跃升**：
+  - 采纳并特别致谢 [`Riho-He/open-gfx100ii`](https://github.com/Riho-He/open-gfx100ii) / `fraw-tool` 指正，为一代机 GFX100 / GFX100S 全面换回 **LibRaw/Adobe D65 真实 `ColorMatrix1`（`16212, -8423, -1583, -4336, 12583, 1937, -195, 726, 6199 / 10000`）与 Gen-1 D65 `AsShotNeutral`**（二代机双矩阵严格仅用于 `--model gfx100ii` / `model_id == 102`）；
+  - 新增多核并行解码（`--threads N`，8 线程实测 **`5.04×` 提速**、1T==8T 逐字节一致）、`--batch` SD 卡全自动扫描（同时兼容 `GXxxxx` 与旧版 `G5xxxx` 及跨盘 `--sd-b`）、实时 ExifIFD（`ExposureTime`/`ISOSpeedRatings`/`RecommendedExposureIndex`）、SMPTE 12M `TimeCodes`、`--wb` 预设 + `auto-gray`、`--denoise-fpn`、自动标定 16-bit 线性三次 Hermite `--dol-hdr`、中英双语 CLI 进度条与一键 Windows 启动器 **`tools/frw2dng/GFX_RAW工作流工具.bat`**。
+
+### 3. 22 档统一 `录制格式 MOV/RAW`：`3.4K OG 50P`（+16.6% 像素含机内回放）+ `2K DCI / FHD 50P 超采`
+- **`3.4K OG 50P (3456×2592 @ 50.00P)`**：像素数较 3.2K (`3200×2400`) 提升 **`+16.6%`**（`447.9 Mpx/s` 稳在 Mali-V61 460.8 Mpx/s 物理天花板内），并利用 `og-dual-engine` 尾部 72 B 零洞零页代价向双机 **Playback Table A/B** 追加 `(3456, 2592)` 条目，在 Topaz XP4 硬件模拟器上实录 400 帧（499 MB, `v61Err=0`）并实现 **原生机内回放 56 帧零错**！
+- **`2K DCI 50P OS (2048×1080)` & `FHD 50P OS (1920×1080)`**：均在 Topaz XP4 硬件模拟器上实录 150–200 帧并机内回放 63–66 帧零错通过；同时记录第一代 IMX461 物理边界（`2.8K 100p` 因 100fps 行数上限不可行）。
+
+### 4. 系统提速、动态范围曲线升级、2 页无损体积回收与 GFX100 RAW 虚拟机
+- **后冷启 Region-8 512-px ARMv7 `LDMIA+ORR+CLZ` `CPUKIZ` 缺陷像素扫描器**（`0x02339BDC` 100 / `0x022AA5A4` 100S）、零压栈 `v12_tramp_menu_get`、4× 展开 `v12_hook_ascii_to_u16`、电影感高光滚落 F-Log2C/HLG DR+ 曲线（`6511→7121` 暗部提亮 + 18% 中灰 `4811` 锁死 + `-5.5%` 高光软肩）及实时 `v15_live_sv_x10`/`v15_live_hcg_state` 遥测。
+- **2 页（`8,192 B`）无损体积回收**：合并 `v12_cinema_pro.c` 重复遮幅渲染函数（含 AI 状态胶囊后仍严守 `24,249 B <= 6 页`）与去重 `v13_lsraw_rec.c` 双通道逻辑（`12,238 B <= 3 页`），将 GFX100 `v60` `FFBOOT.BIN` 精准压回 Stage 8F D1 红线内（`35,987,456 B <= 35,987,456 B`）。
+- **全新 GFX100 5.12 平台 RAW + Still/FC + CPUKIZ 虚拟机 (`verify_gfx100_raw_vm.py`)**：内置 LibRaw 精确虚拟硬件 LSRAW IP，全 4 套套件 100% PASS（66.3M+ 解码像素 **0 mismatch**）。
 
 ---
 

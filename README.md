@@ -1,8 +1,8 @@
-# GFX Cinema Firmware (`v14.5.0`) — Fujifilm GFX100 (5.12) & GFX100S (2.13)
+# GFX Cinema Firmware (`v15.0.0 APEX LEAP`) — Fujifilm GFX100 (5.12) & GFX100S (2.13)
 
-非破坏性 SD 卡 RAM 启动（**Non-destructive SD RAM Boot**）中画幅电影机固件增强套件：把 **Fujifilm GFX100 (5.12)** 与 **Fujifilm GFX100S (2.13)** 升级为支持 **44×33 全片门 Open Gate 24/25/30/50/60P、机内硬件 12-bit LSRAW 压缩/无损双卡 RAID-0 内录 RAW、真彩 F-Gamut C / 真 -3.00 EV F-Log2C、0% CPU 硬件 16³ 3D LUT 与 ARRI 14 分区伪色、无分裂硬件变形反挤压、触屏可拖动波形图、全菜单双语（简体中文/英文）与全触控、四层超级对焦 + INT8 主体识别 CNN、正交 7 档动态范围/DCG 增强与专业音频 DSP** 的完整电影机系统。
+非破坏性 SD 卡 RAM 启动（**Non-destructive SD RAM Boot**）中画幅电影机固件增强套件：把 **Fujifilm GFX100 (5.12)** 与 **Fujifilm GFX100S (2.13)** 升级为支持 **44×33 全片门 Open Gate 24/25/30P + 3.4K OG 50P (`3456×2592`) + 3.2K OG 60P + 2K DCI/FHD 50P 超采、机内硬件 12-bit LSRAW 超级块直写/双卡 RAID-0 内录 RAW（含 Full-44mm XPAN 65:24 & 2.39:1 单 V60 宽幅 RAW 与真实一代机 LibRaw 色彩管线）、真彩 F-Gamut C / 真 -3.00 EV F-Log2C、0% CPU 硬件 16³ 3D LUT 与 ARRI 14 分区伪色、无分裂硬件变形反挤压、触屏可拖动波形图、全菜单双语（简体中文/英文）与全触控、四层超级对焦 + INT8 主体识别 CNN、正交 7 档动态范围/DCG 增强与专业音频 DSP** 的完整电影机系统。
 
-> **安全边界**：全程 **0 字节刷写机内 NOR/Flash、0 字节非法写入 BKUP NVRAM**，断电正常开机或拔出 SD 卡即 **100% 瞬间恢复原厂固件**；全部 C 编译模块严格遵循 Topaz XP4 Cortex-A7 纯整数规则（**0 NEON、0 VFP、0 D16..D31、0 `*UND*`**）与 **Zero-Seg4 零干扰冷启动架构**。
+> **安全边界**：全程 **0 字节刷写机内 NOR/Flash、0 字节非法写入 BKUP NVRAM**，断电正常开机或拔出 SD 卡即 **100% 瞬间恢复原厂固件**；全部编译模块严格遵循 Topaz XP4 Cortex-A7 硅安全规范（**0 NEON、0 D16..D31、0 `*UND*`**，全部 `v11–v15` 非 VFP 任务 C 模块严格 **0 VFP**，仅 `v10-af-super-fusion` 在原厂 VFPv4-D16 `TSK_CHASE` 任务内合法使用 `D0..D15` 寄存器）与 **Zero-Seg4 零干扰冷启动架构**。
 
 > [!CAUTION]
 > **严禁跨机型混用 SD 卡文件！**
@@ -16,19 +16,19 @@
 
 | 机型 / 模块 | 原厂基线 | 独立目录与详细手册 | 预编译固件包（GitHub Releases） | 开机触发组合键 | 推荐主力 Profile |
 | --- | --- | --- | --- | --- | --- |
-| **Fujifilm GFX100** | `5.12` (`GXUP0003.DAT`) | [`gfx100/README.md`](gfx100/README.md) | [**`GFX100-5.12-v14.5.0-*`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.5.0) | 按住 **后拨轮向内 + `AF-ON`**（或 `Fn1`）开机，亮屏后松手 | `gfx100-v14-apex-full-ra-v60` *(满配含 RA/FC)*<br>`gfx100-v14-apex-v60` *(纯净主力)* |
-| **Fujifilm GFX100S** | `2.13` (`GXUP0004.DAT`) | [`gfx100s/README.md`](gfx100s/README.md) | [**`GFX100S-2.13-v14.5.0-*`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.5.0) | 按住 **后拨轮向内 + `AF-ON`** 开机，尾部绿灯闪亮/亮屏后松手 | `gfx100s-v14-apex-full-ra-v60` *(满配含 RA/FC)*<br>`gfx100s-v14-apex-v60` *(支持 `packed` 与 `<1.1 MB` `hyb2` 极速启动)* |
-| **RAW 转码工具** | 零依赖 C11 / Win64 | [`tools/frw2dng/README.md`](tools/frw2dng/README.md) | [**`frw2dng-v14.5.0-win64-and-ai-tools.zip`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.5.0) | `frw2dng.exe G50000A.FRW ./out_dng` | `LSRAW-V14` → CinemaDNG 1.4+ & Gyroflow `.gcsv` |
-| **版本演进日志** | `v9.0.0 → v14.5.0` | [`CHANGELOG.md`](CHANGELOG.md) | — | — | 完整工程架构与缺陷根治记录 |
-| **开源致谢与许可** | GPL-2.0 | [`UPSTREAM.md`](UPSTREAM.md) / [`LICENSE`](LICENSE) | — | — | 上游项目来源与版权边界 |
+| **Fujifilm GFX100** | `5.12` (`GXUP0003.DAT`) | [`gfx100/README.md`](gfx100/README.md) | [**`GFX100-5.12-v15.0.0-*`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v15.0.0) | 按住 **后拨轮向内 + `AF-ON`**（或 `Fn1`）开机，亮屏后松手 | `gfx100-v14-apex-full-ra-v60` *(满配含 RA/FC，已修拍照死机)*<br>`gfx100-v14-apex-v60` *(纯净主力)* |
+| **Fujifilm GFX100S** | `2.13` (`GXUP0004.DAT`) | [`gfx100s/README.md`](gfx100s/README.md) | [**`GFX100S-2.13-v15.0.0-*`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v15.0.0) | 按住 **后拨轮向内 + `AF-ON`** 开机，尾部绿灯闪亮/亮屏后松手 | `gfx100s-v14-apex-full-ra-v60` *(满配含 RA/FC)*<br>`gfx100s-v14-apex-v60` *(支持 `packed` 与 `1.11 MB` `hyb2` 极速启动)* |
+| **RAW 转码工具** | 零依赖 C11 / Win64 | [`tools/frw2dng/README.md`](tools/frw2dng/README.md) | [**`frw2dng-v15.0.0-win64-and-ai-tools.zip`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v15.0.0) | 双击 `GFX_RAW工作流工具.bat` 或 `frw2dng --batch` | 一代机 LibRaw 矩阵 + 5× 多线程 + 实时 EXIF/时间码 + Gyroflow `.gcsv` |
+| **版本演进日志** | `v9.0.0 → v15.0.0` | [`CHANGELOG.md`](CHANGELOG.md) | — | — | 完整工程架构与缺陷根治记录 |
+| **开源致谢与许可** | GPL-2.0 | [`UPSTREAM.md`](UPSTREAM.md) / [`LICENSE`](LICENSE) | — | — | 特别致谢 `Riho-He/open-gfx100ii`、`YutingXu`、`xlxsui` 与 `LibRaw` |
 
 ---
 
-## 一、`v14.5.0` 旗舰能力全景
+## 一、`v15.0.0 APEX LEAP` 旗舰能力全景
 
-### 1. 单页整合 18 档 `录制格式 MOV/RAW`（电影设置第 1 页置顶）
+### 1. 单页整合 22 档 `录制格式 MOV/RAW`（电影设置第 1 页置顶）
 
-彻底告别分散在多个菜单页的繁琐切换——在 **`电影设置` 第 1 页** 第一行自定义入口 **`录制格式 MOV/RAW`（`REC MOV / RAW`）** 中，一页即可直选所有超采 MOV 与 12-bit 机内 RAW 规格，底层自动联动传感器读出模式、帧率、画幅、码率与 RAW 引擎，并带 **全自动防呆互斥保护**：
+在 **`电影设置` 第 1 页** 第一行自定义入口 **`录制格式 MOV/RAW`（`REC MOV / RAW`）** 中，一页即可直选所有超采 MOV 与 12-bit 机内 RAW 规格（`v15.0.0` 新增 **`3.4K 全开门 50P`（`3456×2592`，像素较 3.2K 提升 `+16.6%` 且支持原生机内回放）**、**`2K DCI 50P 超采`**、**`FHD 50P 超采`** 与 **2 档 Full-44mm 无裁切单 V60 宽幅 RAW**），底层自动联动传感器读出模式、帧率、画幅、码率与 RAW 引擎，并带 **全自动防呆互斥保护**：
 
 | 序号 | 简体中文菜单 | 英文菜单 | 实际分辨率与画幅 | 传感器读出 / ADC / 对焦 | 目标码率 / 存储策略 | 推荐 SD 卡 | RAW 兼容 |
 | :---: | --- | --- | --- | --- | --- | --- | :---: |
@@ -37,32 +37,44 @@
 | `2` | `4K全开门 12b低噪 MOV` | `4K OG 24P OS 12b MOV` | `3840×2880` 4:3 全片门 | **IMX461 12-bit `T[6]` + 240 线 PDAF**（暗部降噪 **-30%**） | 最高 480M (V60) / 720M (V90) | V60+ | MOV |
 | `3` | `4K全开门 25P 10b MOV` | `4K OG 25P OS 10b MOV` | `3840×2880` 4:3 全片门 | IMX461 10-bit `T[8]` 全幅超采 + CDAF | 最高 480M (V60) / 720M (V90) | V60+ | MOV |
 | `4` | `4K全开门 30P 10b MOV` | `4K OG 30P OS 10b MOV` | `3840×2880` 4:3 全片门 | IMX461 10-bit `T[8]` 全幅超采 + CDAF | 最高 480M (V60) / 720M (V90) | V60+ | MOV |
-| `5` | `3.2K全开门 50P 仅MOV` | `3.2K OG 50P MOV Only` | `3200×2400` 4:3 全片门 | IMX461 `T[15]` 1456L (`16.14ms` 果冻，已修底边噪斑) | 最高 480M / 720M (`460.3 Mpx/s`) | V60+ | **硬拦截** |
+| `5` | **`3.4K全开门 50P 仅MOV`** | **`3.4K OG 50P MOV Only`** | **`3456×2592` 4:3 全片门** | IMX461 `T[15]` 1456L（**+16.6% 像素**，`447.9 Mpx/s` + 原生机内回放） | 最高 480M / 720M | V60+ | **硬拦截** |
 | `6` | `3.2K全开门 60P 仅MOV` | `3.2K OG 60P MOV Only` | `3200×2400` 4:3 全片门 | IMX461 `T[15]` 1456L (`16.14ms` 果冻，已修底边噪斑) | 最高 480M / 720M (`460.3 Mpx/s`) | V60+ | **硬拦截** |
 | `7` | `4K 16:9 24P 超采 MOV` | `4K 16:9 24P OS MOV` | `3840×2160` 16:9 | 原厂 4K 24P 超采 + 满血 PDAF | 跟随 `视频码率增强` | V60+ | MOV |
 | `8` | `4K 16:9 30P 超采 MOV` | `4K 16:9 30P OS MOV` | `3840×2160` 16:9 | 原厂 4K 30P 超采 + 满血 PDAF | 跟随 `视频码率增强` | V60+ | MOV |
 | `9` | `4K 16:9 60P 仅MOV` | `4K 16:9 60P MOV Only` | `3840×2160` 16:9 | IMX461 `T[14]` 1108L + `T1 0x6F/0x70` 零错位 | 最高 480M / 720M | V60+ | **硬拦截** |
 | `10` | `DCI 4K 24P 超采 MOV` | `DCI 4K 24P OS MOV` | `4096×2160` 17:9 | 原厂 DCI 4K 24P 超采 + 满血 PDAF | 跟随 `视频码率增强` | V60+ | MOV |
-| `11` | **`2.3K全开门 12b 40M RAW`** | `2.3K OG 12b 40MB/s RAW` | `2304×1728` 4:3（3 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | `~39 MB/s` RAW (`b=1880 q=1`) + `8M` 代理 ≈ **40 MB/s** | **单张 V60 零丢帧** | **12b RAW** |
-| `12` | **`3K宽银幕 12b 40M RAW`** | `3K 2.37 12b 40MB/s RAW` | `3072×1296` 2.37:1（4 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | `~39 MB/s` RAW (`b=1880 q=1`) + `8M` 代理 ≈ **40 MB/s** | **单张 V60 零丢帧** | **12b RAW** |
-| `13` | `3K全开门 12b 62M RAW` | `3K OG 12b 62MB/s RAW` | `3072×2304` 4:3（4 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | `~62 MB/s` RAW (`b=1681`) + `8M` 代理 | 高速单 V60 / V90 | **12b RAW** |
-| `14` | `4K全开门 12b 95M RAW` | `4K OG 12b 95MB/s RAW` | `3840×2880` 4:3（5 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | `~95 MB/s` RAW + `8M` 代理 | 单张 V90 | **12b RAW** |
-| `15` | **`4K全开门 12b 106M双RAW`** | `4K OG 12b 106M 2SD RAW` | `3840×2880` 4:3（5 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | **双卡 RAID-0** `~106 MB/s` (`b=1840`, ~53 MB/s/卡) + `8M` 代理 | **2×V60 零丢帧** | **双卡 RAW** |
-| `16` | `4K全开门 12b 133M双RAW` | `4K OG 12b 133M 2SD RAW` | `3840×2880` 4:3（5 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | **双卡 RAID-0** `~133 MB/s` (`b=2304` 4.00 bpp 原厂压缩质量) | **2×V90** | **双卡 RAW** |
-| `17` | `4K全开门 12b 无损双RAW` | `4K OG 12b Lossless 2SD` | `3840×2880` 4:3（5 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | **双卡 RAID-0 硬件无损** (`lossless=1`，缺 B 卡自动安全降级单卡有损) | **2×V90** | **无损 RAW** |
+| `11` | **`2K DCI 50P 超采 MOV`** | **`2K DCI 50P OS MOV`** | **`2048×1080` 17:9** | 原厂全幅宽 50P 超采 + 满血 PDAF（实测零错机内回放） | 最高 300M / 420M | V60+ | **硬拦截** |
+| `12` | **`FHD 16:9 50P 超采 MOV`** | **`FHD 16:9 50P OS MOV`** | **`1920×1080` 16:9** | 原厂全幅宽 50P 超采 + 满血 PDAF（实测零错机内回放） | 最高 300M / 420M | V60+ | **硬拦截** |
+| `13` | **`2.3K全开门 12b 39M RAW`** | `2.3K OG 12b 39MB/s RAW` | `2304×1728` 4:3（3 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | `~39 MB/s` RAW (`b=1880 q=1`) + **`3M` 纳米代理** | **单张 V60 零丢帧** | **12b RAW** |
+| `14` | **`3K宽银幕 12b 39M RAW`** | `3K 2.37 12b 39MB/s RAW` | `3072×1296` 2.37:1（4 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | `~39 MB/s` RAW (`b=1880 q=1`) + **`3M` 纳米代理** | **单张 V60 零丢帧** | **12b RAW** |
+| `15` | **`4K宽幅XPAN 12b 45M RAW`** | **`4K XPAN 44mm 45M RAW`** | **`3840×1428` 65:24 全44mm** | **12-bit `T[6]` + 240 线 PDAF（无横向裁切满幅 44mm！）** | `~45 MB/s` 超级块 RAW (`b=1650`) + `3M` 纳米代理 | **单张 V60 超级块** | **44mm RAW** |
+| `16` | **`4K 2.39宽幕 12b 51M RAW`** | **`4K 2.39 44mm 51M RAW`** | **`3840×1608` 2.39:1 全44mm** | **12-bit `T[6]` + 240 线 PDAF（无横向裁切满幅 44mm！）** | `~51 MB/s` 超级块 RAW (`b=1650`) + `3M` 纳米代理 | **高速单 V60 / V90** | **44mm RAW** |
+| `17` | `3K全开门 12b 62M RAW` | `3K OG 12b 62MB/s RAW` | `3072×2304` 4:3（4 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | `~62 MB/s` RAW (`b=1681`) + `3M` 纳米代理 | 高速单 V60 / V90 | **12b RAW** |
+| `18` | `4K全开门 12b 95M RAW` | `4K OG 12b 95MB/s RAW` | `3840×2880` 4:3（5 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | `~95 MB/s` RAW + `3M` 纳米代理 | 单张 V90 | **12b RAW** |
+| `19` | **`4K全开门 12b 106M双RAW`** | `4K OG 12b 106M 2SD RAW` | `3840×2880` 4:3（5 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | **双卡 RAID-0** `~106 MB/s` (`b=1840`, ~53 MB/s/卡) + `3M` 纳米代理 | **2×V60 零丢帧** | **双卡 RAW** |
+| `20` | `4K全开门 12b 133M双RAW` | `4K OG 12b 133M 2SD RAW` | `3840×2880` 4:3（5 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | **双卡 RAID-0** `~133 MB/s` (`b=2304` 4.00 bpp 原厂压缩质量) | **2×V90** | **双卡 RAW** |
+| `21` | `4K全开门 12b 无损双RAW` | `4K OG 12b Lossless 2SD` | `3840×2880` 4:3（5 条带） | **12-bit `T[6]` + 240 线 PDAF**（23.98/24P） | **双卡 RAID-0 硬件无损** (`lossless=1`，缺 B 卡自动安全降级单卡有损) | **2×V90** | **无损 RAW** |
 
-> **为什么 50P/60P 与 FHD 硬件级禁止录制 RAW？**
-> - 3.2K OG 50/60P（`T[15]`）与 4K 60P（`T[14]`）使用传感器 **2:1 垂直跳行抽采**，裸 Bayer 画面纵向已被压扁 2 倍且带宽超过 `122 MB/s`（实机测试单 V60 掉帧率高达 81.2%）。
-> - `v14.4.1` 在开录入口 `v11_on_movie_open`（写入诊断码 `diag_err=0xC0`、不建 `.FRW`）与码率钩子 `v11_cap_proxy_kbps`（保持全码率 MOV 不降 8M 代理）两处同时读取原厂目标高度 `rec_params+0xA96`（绝不误读 60fps 待机时的 `s1_h=1468/1105`）与 `fps_idx >= 4`，从底层杜绝非法 RAW 录制；同时在原生菜单实现 **Mode 5（12-bit）↔ 帧率（`>=25P`）双向自动护栏**（选 12b 自动归 24P，切 `>=25P` 自动归 10b）。
+> **关于 `2.8K 100p` 与 `2K/FHD 50p 超采` 的物理边界实话**：
+> - **`2K DCI 50P 超采 (2048×1080)`、`FHD 50P 超采 (1920×1080)` 与 `3.4K OG 50P (3456×2592)`** 均已实装并在 Topaz XP4 硬件模拟器上实录 + 机内回放零错通过；
+> - **`2.8K 100p`** 受第一代 **Sony IMX461** 传感器 MIPI/ADC 物理行数时钟限制无法实现（IMX461 全幅宽 10-bit 在 1456 行下极限约 `60 fps`，达到 `100–118 fps` 必须垂直裁至 `<= 600–700` 行，无法承载 2.8K 4:3/16:9 所需行数）。
 
 ---
 
-### 2. 机内硬件 `LSRAW` 压缩/无损 RAW 与双卡 RAID-0 架构（`v11 → v14.4.1`）
+### 2. 机内硬件 `LSRAW` 超级块直写引擎 + 超越上游的 `frw2dng v15.0.0` 全链路 RAW 工作流
 
-- **零 CPU 占用驱动 Topaz XP4 独立硬件压缩引擎（`0xFFFA2000`）**：直接从 34-bit AXI `RAW_POOL` 截取全高 16-bit Bayer RAW，借用录影期完全闲置的 102MP 静态拍照缓存池 `RECMR ch[6]`（`0x55000000`, `8 × 8 MiB = 64 MiB` 乱序环形缓冲）并通过原生 `RAW_POOL` bit-6 引用计数防撕裂，**2 帧/tick DMAC 泵**消除 SDHC 写入空隙。
-- **双 UHS-II 控制器并行条带 RAID-0**：在模式 `15/16/17` 下同时开启卡槽 A 与卡槽 B 两路独立异步 DMA 通道，偶数帧写入 `A:\G5xxxxA.FRW`、奇数帧写入 `B:\G5xxxxB.FRW`，单剪辑摘要写入 `A:\O5xxxx.BIN`（含 IEEE CRC32 校验与掉帧/写入遥测），若 B 卡未插入则自动无感降级为单卡 `A:\G5xxxx.FRW` 防宕机。
-- **真机 V60 卡速标定与精确 5 条带裁切**：依据真机 UHS-II V60 实测持续写入 `40.9–44.1 MB/s` 校准 `576 B/bpp` 码控模型（硬底限 `budget >= 1600` 根除 `q_base=255` 竖纹，单卡 40M 档锁 `b=1880 q=1` 消除 `q=2` 暗部色阶断层）；全幅 OG RAW 采用精确 5 条带 `3840×2880 (sx=24, sy=12)` 裁除无效第 6 填充条带与 16px 黑边，节省 `8.4 MB/s` 带宽。
-- **同步 8 Mbps 微代理 + 逐帧 `GYR1` 陀螺仪日志**：录 RAW 同时自动生成 `X:\DCIM\...\DSCFxxxx.MOV`（8 Mbps 微代理，含完整音轨、时间码与机内快速回放），且每帧 `128 B` `FR2F` 帧头均嵌入实时三轴陀螺仪数据，配套零依赖工具 [`tools/frw2dng/frw2dng.exe`](tools/frw2dng/README.md) 一键转出 **Sony IMX461 色彩标定 CinemaDNG 1.4+（OB 自动黑电平校准 `BlackLevel=254`）+ Gyroflow `gyro.gcsv`**。
+- **4–6 MiB 多帧合并超级块 DMA + 零全缓存冲洗（`v15.0.0` 卡速突破）**：
+  - 在 64 MiB `0x55000000..0x59000000` 环内将 2–4 帧连续 512B 对齐的 `FR2F` 帧合并为 **4–6 MiB SDHC RU 超级块突发写入**（单次 `FS_WRITE` 对齐闪存擦除单元，等效 16–32 帧抗抖动缓冲）；
+  - `LSRAW_ENC_START(&desc, 0u)`（双机 ROM 验证 `arg1==0` 走轻量 `dmb sy`）彻底消除每秒 24 次全 CPU L1+L2 Cache 暴力清刷；
+  - 伴生代理降至 **`3 Mbps` 纳米代理**（`0.38 MB/s`，SD 随机寻道开销再降 **-62.5%**），叠加 **环占用自适应反压码控 CBR**（硬底限 `>= 1600` 绝不触发 `q=255` 竖纹）与 **双 UHS-II 控制器并行 RAID-0**。
+- **独立 FAT 8.3 文件命名与逐帧实时元数据（`FR2F v1.5`）**：
+  - 录制前缀升级为独立规范 **`GX0001.FRW` / `GX0001A+B.FRW` / `OX0001.BIN`**（告别 `open-gfx100ii` 历史 Stage-5 `G5xxxx` 代号，同时 `frw2dng` 100% 向后兼容 `G5xxxx/O5xxxx`）；
+  - 逐帧写入实时 **ISO、快门微秒（`ExposureTime`）、一代机标定白平衡 Q16** 与 **三轴 `GYR1` 陀螺仪采样**。
+- **全自研零依赖 `tools/frw2dng v15.0.0` + 一键中文工作流工具（[`tools/frw2dng/README.md`](tools/frw2dng/README.md)）**：
+  - **换回一代机 GFX100 / GFX100S 真实 LibRaw/Adobe D65 色彩矩阵**（`16212, -8423, -1583, -4336, 12583, 1937, -195, 726, 6199 / 10000`）与 Gen-1 D65 `AsShotNeutral`（根除直接套用二代机矩阵导致的偏色，二代机矩阵仅在显式 `--model gfx100ii` 或 `model_id==102` 时启用）；
+  - **多核并行解码（`--threads N`，8 线程实测 `5.04×` 加速、与单线程逐字节一致）** + **`--batch` SD 卡全自动扫描与跨盘双卡合流（`--sd-b`）** + 完整 ExifIFD / SMPTE 12M 时间码 / `--wb auto-gray` / `--denoise-fpn` / 升级 16-bit 线性三次 Hermite `--dol-hdr` + 中英双语进度条 + Windows 双击拖拽启动器 **`GFX_RAW工作流工具.bat`**。
+
+> **特别致谢**：衷心感谢 **[Riho-He/open-gfx100ii](https://github.com/Riho-He/open-gfx100ii)** 与 **`fraw-tool`** 在富士硬件 LSRAW 逆向上的开创性工作与重要色彩矩阵指正，以及 **[YutingXu/GFX100SFirmwarePatch](https://github.com/YutingXu/GFX100SFirmwarePatch)**、**[xlxsui/gfx100s-firmware](https://github.com/xlxsui/gfx100s-firmware)** 与 **[LibRaw](https://github.com/LibRaw/LibRaw)** 的杰出贡献（详见 [`UPSTREAM.md`](UPSTREAM.md) 与 [`tools/frw2dng/README.md`](tools/frw2dng/README.md)）。
 
 ---
 
@@ -92,7 +104,7 @@
 - **0% CPU 硬件 `16³` 12-bit 3D LUT 与仅监看 ARRI 14 分区伪色**：
   - 内置 `真实自然 (OPEN REAL)`、`反转片+ (CHROMA PRO)`、`暖调负片 (WARM NEG+)`、`OpenLog-14`、`ACEScct` 及流式读取 SD 卡 **`/LUTS/USER.CUBE`**；
   - `伪色曝光监看 (ARRI14)` 仅作用于硬件监看通道（60fps 零 CPU 占用），**录盘素材 100% 纯净无叠加**。
-- **实时 `视频码率增强` (`BITRATE PRO`)**：电影设置第 1 页免重刷实时切换 `原厂 (400/200/100M)`、`480M/300M/200M (V60 默认)`、`600M/360M/240M (V90)`、`720M/420M/300M (V90)`，与 RAW 8M 微代理零冲突。
+- **实时 `视频码率增强` (`BITRATE PRO`)**：电影设置第 1 页免重刷实时切换 `原厂 (400/200/100M)`、`480M/300M/200M (V60 默认)`、`600M/360M/240M (V90)`、`720M/420M/300M (V90)`，与 RAW `3M` 纳米代理零冲突。
 - **WM8962 专业音频 DSP**：支持 `80Hz 低切`、`-1dB 防爆音限幅`、`低切+防爆+精细增益`、`右声道 -12dB 安全备份轨` 与 `右声道 SMPTE 12M 电影时间码 (LTC)`。
 - **128 MiB 缩略图 DPB 机内回放 + `3.2K 60P` 满血回放零读错误 + 外录 4K 10-bit 4:2:2 `1.333×` 满幅 Open Gate**：保留原厂满血 `3×54 MiB = 162 MiB` 码流环并将 Live `VDECODE frame_buf[2]` 迁至互斥缩略图池 `0xB0000000`（`0` 重叠 `MasterMem 0x76D06000` 根治回放发绿），配合双机 Mali-V61 时钟门限 `3840→3072` 与 `find_frame_in_queue` 防雪崩修复，彻底解决 `3.2K 60P` `480M/600M/720M` 机内回放 `! READ ERROR`，并支持 `4:3 居中` HDMI 外录监看。
 
@@ -104,7 +116,7 @@
 
 | 所在原厂菜单页 | 新增原生菜单项（中 / 英） | 可选档位摘要 |
 | --- | --- | --- |
-| **电影设置（第 1 页置顶 4 项）** | `录制格式 MOV/RAW` (`REC MOV / RAW`) | 18 档统一超采 MOV 与 12-bit RAW（见上表） |
+| **电影设置（第 1 页置顶 4 项）** | `录制格式 MOV/RAW` (`REC MOV / RAW`) | 22 档统一超采 MOV 与 12-bit RAW（见上表） |
 | | `视频码率增强` (`BITRATE PRO`) | 原厂 / `480M (V60)` *(默认)* / `600M (V90)` / `720M (V90)` |
 | | `动态范围增强` (`DR / DCG PRO`) | 自动 / `锁高感 HCG+1.3` / `锁低感 LCG+HL` / `硬件DR+` / `高感+DR+` / `双曝光 DOL-HDR` / `照片双增益 SW-DGO` |
 | | `监看红框波形` (`CINEMA SCOPES`) | 关闭 / `仅红框` *(默认)* / `红框+波形(可触屏拖动)` / `RGB分量波形` / `色彩矢量图` / `全套示波器` |
@@ -137,7 +149,7 @@
 
 ### 6. 四层对焦超级融合 + 真实训练 INT8 主体识别 CNN + 全栈速度优化
 
-- **四层对焦融合**：① 6× 核心 SIMD `TSK_CHASE` 追焦 FFT；② 3× 真机 CDAF 加速与 Mode 4/5 动态 `can_use_pdaf()` 安全网（4K/拍照满血 PDAF，OG 12-bit Mode 5 录时激活 240 线满幅 PDAF，OG 10-bit Mode 4 走稳定高速 CDAF）；③ 36 窗 + 缺眼 40 窗补搜 + 快速重采样 + 12 树整数排序器 + Core 3 PDAF 越界防宕守卫；④ 嵌入式 **49,316 B 真实训练 `GSC1` ARMv7 `SMLAD` INT8 6 类主体识别 CNN**（逐帧 YYUV 推理，菜单打开时自动短路省去 13.5ms 延迟）。
+- **四层对焦融合**：① 6× 核心 SIMD `TSK_CHASE` 追焦 FFT；② 3× 真机 CDAF 加速与 Mode 4/5 动态 `can_use_pdaf()` 安全网（4K/拍照满血 PDAF，OG 12-bit Mode 5 录时激活 240 线满幅 PDAF，OG 10-bit Mode 4 走稳定高速 CDAF）；③ 36 窗 + 缺眼 40 窗补搜 + 快速重采样 + 12 树整数排序器 + Core 3 PDAF 越界防宕守卫；④ **`v15.0.0` 重构非人类 AI 主体识别闭环**：嵌入式重训多尺度 **49,316 B `GSC1` ARMv7 `SMLAD` INT8 6 类 CNN**（`CRC32 0x8b789122`，全画幅实拍精度 `96.0%` / IoU `0.851`），通过 `lcdc1_commit` TTBR0 实时发布 YYUV + 低优先级 `TSK_EYE` `rcv_mbx` 50ms 独立后台推理环（摆脱仅人脸唤醒死循环，空闲 ~0% CPU）+ 自动联动合法 `FACE ON (0)` 与 `face_get_result` 原生 AF 坐标注入（非人类模式自动屏蔽路人人脸）+ 右上角无遮挡 `AI:ANM/BRD/CAR/AIR/ALL` 状态胶囊与 4px 青色追踪框（进菜单/回放 0 残影擦除）。
 - **全栈菜单与回放系统级提速（`v14.3 → v14.5.0`，0 冷启风险）**：
   - **10 项全执行链路深度清零（`v14.5.0`）**：修复 FHD/DCI-2K 50/59.94P 误劫持、回放 OSD 残留与音频空扫、HDMI 4:3 在拍照/菜单误挤压、DR Mode 5/6 跨模式串扰、正放+倒放统一 13 字防雪崩队列、LSRAW 残留标志位与异常关闭 DMA 排空、AI/MF/LiveND 残留状态及 Core 3 PDAF 曲线保护原地恢复；
   - **4 组 Stage-8F/8H 零冷启侵入加速（`v14.5.0`）**：Region 9 零 NEON/VFP 块拷贝/清零/FDL 16 色查表加速 + HYB2 Slot A 4B 钩子 Media-SIMD 色彩转换与零栈对数加速 + Mali-V61 `<3072px` 满频 PLL 解锁 + 方向键连发节拍收紧（`100/320ms` 菜单、`75/300ms` 回放）+ 无锁 TSK_UI 零压栈快拒与 15 周期回放返回；
@@ -159,7 +171,7 @@
 - **“切档/开录闪一下灰片”属原厂现象**：开启机内「F-Log 辅助视图」时，机身重建显示 LUT 会闪现 1–2 帧原厂灰片；关闭辅助视图即可全程稳定灰片监看。
 
 ### 3. 机内 RAW 录制与 `frw2dng` 后期工作流
-- **单张 V60 零丢帧推荐**：选 **`Mode 11 (2.3K全开门 12b 40M RAW)`** 或 **`Mode 12 (3K宽银幕 12b 40M RAW)`**，实测总写入 `~40.3 MB/s`（含 8M 代理），精准匹配 UHS-II V60 卡（`41–44 MB/s` 实测持续写入）并锁定 `q=1` 零暗部断层；两张 V60 插满双槽可直接开启 **`Mode 15 (4K全开门 12b 106M双RAW)`** 享受全幅 `3840×2880` 12-bit 零丢帧 RAID-0！
+- **单张 V60 零丢帧推荐**：选 **`Mode 13 (2.3K全开门 12b 39M RAW)`**、**`Mode 14 (3K宽银幕 12b 39M RAW)`**（实测总写入 `~39.4 MB/s`，含 `3M` 纳米代理，锁定 `q=1` 零暗部断层）或新增 Full-44mm 无横向裁切 **`Mode 15 (4K宽幅XPAN 12b 45M RAW)`** / **`Mode 16 (4K 2.39宽幕 12b 51M RAW)`**（4–6 MiB 超级块 DMA）；两张 V60 插满双槽可直接开启 **`Mode 19 (4K全开门 12b 106M双RAW)`** 享受全幅 `3840×2880` 12-bit 零丢帧 RAID-0！
 - **录 RAW 曝光建议**：RAW 记录传感器原始线性数据，建议切换至普通胶片模拟测光或主动向右曝光（**ETTR +1 ~ +2 EV**，看波形图高光不触顶），避免 F-Log2C 的 `-3 EV` 测光无谓压暗 RAW 信噪比。
 - **转码 CinemaDNG + Gyroflow 增稳**：详见 [`tools/frw2dng/README.md`](tools/frw2dng/README.md)，单命令即可合并双卡 RAID-0、导出 16-bit/12-bit CinemaDNG 1.4+ 与 `gyro.gcsv`。
 
@@ -174,28 +186,28 @@
 
 ### 方式 A：直接下载预编译 SD 固件包（推荐）
 
-前往 [**GitHub Releases `v14.5.0`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.5.0) 按机型直接下载预编译 ZIP（均附 `SHA256SUMS.txt` 校验清单）：
-- **GFX100 (`5.12`) 推荐主刷**：`GFX100-5.12-v14.5.0-apex-full-ra-v60-RECOMMENDED.zip`（含 RA+FC 满配）或 `GFX100-5.12-v14.5.0-apex-v60-DEFAULT.zip`
-- **GFX100S (`2.13`) 推荐主刷**：`GFX100S-2.13-v14.5.0-apex-full-ra-v60-RECOMMENDED.zip`（含 RA+FC 满配）、`GFX100S-2.13-v14.5.0-apex-v60-DEFAULT.zip` 或 `GFX100S-2.13-v14.5.0-apex-v60-hyb2-FASTBOOT.zip`（仅限机身 2.13 NOR，4–5 秒极速启动）
-- **RAW 后处理工具**：`frw2dng-v14.5.0-win64-and-ai-tools.zip`
+前往 [**GitHub Releases `v15.0.0`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v15.0.0) 按机型直接下载预编译 ZIP（均附 `SHA256SUMS.txt` 校验清单）：
+- **GFX100 (`5.12`) 推荐主刷**：`GFX100-5.12-v15.0.0-apex-full-ra-v60-RECOMMENDED.zip`（含 RA+FC 满配，已根治 FC 拍照死机）或 `GFX100-5.12-v15.0.0-apex-v60-DEFAULT.zip`
+- **GFX100S (`2.13`) 推荐主刷**：`GFX100S-2.13-v15.0.0-apex-full-ra-v60-RECOMMENDED.zip`（含 RA+FC 满配）、`GFX100S-2.13-v15.0.0-apex-v60-DEFAULT.zip` 或 `GFX100S-2.13-v15.0.0-apex-v60-hyb2-FASTBOOT.zip`（仅限机身 2.13 NOR，4–5 秒极速启动）
+- **RAW 后处理工具**：`frw2dng-v15.0.0-win64-and-ai-tools.zip`（含 `frw2dng.exe`、源码、中文文档与双击 `GFX_RAW工作流工具.bat`）
 
 解压后将 **`FFINIT.BIN`** 与 **`FFBOOT.BIN`** 放入干净的 exFAT SD 卡根目录，安全弹出后按住对应双键开机即可。
 
 ### 方式 B：从官方原厂 `.DAT` 本地复现构建（零第三方 Python 依赖）
 
-> 本 Git 源码树遵循开源版权边界，**不提交**富士官方 `.DAT` 与二进制 `FFBOOT.BIN/FFINIT.BIN`（预编译包统一发布在 [Releases `v14.5.0`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.5.0)）；你也可自行从富士官网下载对应原厂 `.DAT` 在本地几秒内 100% 字节级复现任意档位。
+> 本 Git 源码树遵循开源版权边界，**不提交**富士官方 `.DAT` 与二进制 `FFBOOT.BIN/FFINIT.BIN`（预编译包统一发布在 [Releases `v15.0.0`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v15.0.0)）；你也可自行从富士官网下载对应原厂 `.DAT` 在本地几秒内 100% 字节级复现任意档位。
 
 ### 1. GFX100 (`5.12` / `GXUP0003.DAT`) 本地构建
 
 ```bash
 cd gfx100
-# 推荐满配版（含 REALA ACE + FORTE CHROME + 全部 v14.5.0 电影机/RAW/AI/UI 与提速优化）
+# 推荐满配版（含 REALA ACE + FORTE CHROME + 全部 v15.0.0 电影机/RAW/AI/UI 与提速优化）
 python scripts/build.py --dat inputs/GXUP0003.DAT --profile gfx100-v14-apex-full-ra-v60
 
 # 或纯净主力版（不含 RA/FC，默认档位）
 python scripts/build.py --dat inputs/GXUP0003.DAT --profile gfx100-v14-apex-v60
 
-# 运行 GFX100 独立防砖、Zero-Seg4 与 v14.5.0 单元测试（无需原厂 .DAT）
+# 运行 GFX100 独立防砖、Zero-Seg4 与 v15.0.0 单元测试（无需原厂 .DAT）
 python -m unittest discover -s tests -v
 ```
 
@@ -203,7 +215,7 @@ python -m unittest discover -s tests -v
 
 ```bash
 cd gfx100s
-# 推荐满配版（通用 packed 布局，含 RA + FC + 全部 v14.5.0 功能与提速优化）
+# 推荐满配版（通用 packed 布局，含 RA + FC + 全部 v15.0.0 功能与提速优化）
 python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v14-apex-full-ra-v60
 
 # 纯净主力版（通用 packed 布局，默认档位）
@@ -212,23 +224,23 @@ python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v14-apex-v60
 # 仅限机身内置 2.13 NOR 的极速混合启动版（FFBOOT.BIN 仅 ~1.1 MB，约 4-5 秒开机，0 闪存写入）
 python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v14-apex-v60 --layout hyb2
 
-# 运行 GFX100S 独立防砖、Zero-Seg4、HYB2 与 v14.5.0 单元测试（无需原厂 .DAT）
+# 运行 GFX100S 独立防砖、Zero-Seg4、HYB2 与 v15.0.0 单元测试（无需原厂 .DAT）
 python -m unittest discover -s tests -v
 ```
 
 ---
 
-## 四、`v14.5.0` 全量验收门禁矩阵（100% PASS）
+## 四、`v15.0.0 APEX LEAP` 全量验收门禁矩阵（100% PASS）
 
 | 验收维度 | 覆盖范围 | 实测结果 |
 | --- | --- | --- |
-| **双机静态回归与防砖单测** | `test_gfx100.py` + `test_gfx100s.py` + `repro_v14_bugs.py` | **GFX100 15/15 + GFX100S 16/16 + 专项 16/16 ×2 PASS** |
+| **双机静态回归与防砖单测** | `test_gfx100.py` + `test_gfx100s.py` + `repro_v14_bugs.py`（含 GFX100 FC `0x012B0834=0x158C`、RA `r3=0`、`CPUKIZ`、Playback 3456、非人类 AI `TSK_EYE`/`face_get_result` 永久护栏） | **GFX100 15/15 + GFX100S 16/16 + 专项 18/18 ×2 PASS** |
 | **Zero-Seg4 & R7→XN-R8 MMU 门禁** | 全部 6 个 `v14` Profile（含封禁 P0 HCG / R0-R1 / Early-R7 / SPI4 / turbo-arena / Seg3-4 BSS 核验） | **6/6 PASS**（0 违规字节、0 非预期重叠） |
-| **ARMv7 Unicorn 双机全路径验证** | Gates `0..13`（含 **Gate 12A** 正倒放 8/8 防雪崩、**Gate 12B** `recbfIsResizeNeeded` 8/8 连续显示守卫、**Gate 13A** FHD60 7/7 零劫持、**Gate 13B** 回放 OSD 零残影、**Gate 13C** HDMI OG+LV 守卫、**Gate 13D** DR Mode 5/6 隔离、**Gate 13E** AI/MF/LiveND 清零、**Gate 13F** 7/7 逐位等价加速 + PDAF 护栏 + `frw2dng` E2E） | **GFX100 & GFX100S 100% PASS** |
-| **GFX100 真机冷启动链（Stages 0..8H）** | 完整模拟 `FFINIT → FFBOOT → DDR → 0xA5A5A5A5` 脏 DRAM 冷启动（`v60` & `full-ra-v60`） | **Stages 0..8H 全绿**（`0` mid-patch branch、`0` 脏残留、`FFINIT = 41,096 B`） |
-| **菜单与回放延迟对比压测 (`v14.5.0`)** | 无头 Topaz XP4 对比 `before_v1441` vs `after_v1450` | **全项提速**：开菜单 `-19.6%`、关菜单 `-13.5%`、滚动 `-10.8%..-11.7%`、Tab `-13.1%`、3.2K60P `-5.4%`、102MP 切图 `-8.4%`、退回放 `-30.4%`（`err=0, clean=True`） |
-| **3.2K 60P 4 档回放 & 拍照连显矩阵** | ① 生产模块独跑 `720M/600M/480M/420M` 4 档 `3.2K 60P`（`+234/+238/+240/+238` 帧、`err=0`）；② 静态拍照三场景矩阵（OFF / CONTINUOUS / CLARITY+2 精确 `2,073,195 B`） | **100% PASS**（`clean=True, crashes=[], JAVA_LEFT=0`） |
-| **零上下文独立盲审检察官** | 独立 Capstone 反汇编全部 10 项修复 + 4 组提速、52/52 产物 SHA-256、8/8 分包逐字节复算与 6 项门禁重跑 | **`v14.5.0 VERDICT: APPROVE`**（0 个 P0 / 0 个 P1） |
+| **ARMv7 Unicorn 双机全路径验证** | Gates `0..15`（含 22 档统一格式、`3.4K OG 50P` / `2K DCI 50P` / `FHD 50P`、Super-Block 双卡并发 + `ENC_START(0)` + `3M` 纳米代理 + `GX0001/OX0001`、44mm 宽幅 XPAN/Scope RAW、新电影感 DR+ 曲线、**Gate 14** 512-px `CPUKIZ`、**Gate 15** 非人类 AI `TSK_EYE` 50ms 环 + `face_get_result` AF 注入 + 路人屏蔽 + 回放零残影，与 `frw2dng v15` E2E） | **GFX100 & GFX100S 100% PASS** |
+| **GFX100 5.12 RAW + FC + CPUKIZ 虚拟机** | `verify_gfx100_raw_vm.py` Suites `1..4`（LibRaw 精确虚拟硬件 LSRAW IP，全 44mm XPAN + 4K OG RAID-0 + 无损降级 + `frw2dng --batch --sd-b`） | **100% PASS**（`66.3M+` 像素 **0 mismatch**、`0` 录中清缓存、`5.04×` 多线程解码） |
+| **GFX100 真机冷启动链（Stages 0..8H）** | 完整模拟 `FFINIT → FFBOOT → DDR → 0xA5A5A5A5` 脏 DRAM 冷启动（`v60` & `full-ra-v60`） | **Stages 0..8H 全绿**（`v60 = 35,987,456 B <= D1`、`full-ra-v60 = 36,220,928 B`、`FFINIT = 41,096 B`、`0` 冷启 BFS 命中） |
+| **Topaz XP4 无头模拟器实录与回归** | ① 3 档新 50P 格式实录+回放：`3.4K OG 50P`（`400f`, 回放 `+56f err=0`）、`2K DCI 50P`（`200f`, `+63f err=0`）、`FHD 50P`（`150f`, `+66f err=0`）；② 非人类 AI 主体识别端到端：`5.96s` 开机、`ai_mode=2 (ANIMAL)`、`ai_model_ok=1` (`0x8b789122`)、无人类场景 `ai_frames_run=21→35(S1 AF)→44(回放恢复)`、`AI:ANM` 胶囊 `badge_px=0→275→0(回放零残影)`；③ 4 档 `3.2K 60P` 独跑回放（`720M..420M +242..246f err=0`）；④ 102MP 拍照连显+清晰度+实机 `CPUKIZ`（`2,073,195 B`）；⑤ 同场单轮性能对照 | **100% PASS**（`clean=True, crashes=[], JAVA_LEFT=0`） |
+| **零上下文独立盲审检察官** | 独立核验全仓 `v15.0.0` 产物 SHA-256、8/8 发行包、6/6 工具、AI 实机链路修复与全套门禁复算 | **`v15.0.0 VERDICT: APPROVE`**（0 个 P0 / 0 个 P1） |
 
 ---
 

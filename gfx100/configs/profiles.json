@@ -600,7 +600,7 @@
     "revision": "gfx100-512-v12.0.0"
   },
   "gfx100-v13-apex-v60": {
-    "description": "GFX100 5.12 v14.0.0 兼容别名（同 gfx100-v14-apex-v60：全量 11 项实机缺陷根治 + 零干扰冷启动 + BITRATE PRO 菜单实时高码率 + 3200×2400 OG 50/60P + 0-Split 变形反挤压 + 标定 3.8K 纯 OG RAW + F-Log2C HUD + 完整菜单触控）",
+    "description": "GFX100 5.12 v15.0.0 APEX LEAP 兼容别名（同 gfx100-v14-apex-v60：Stage 8F/8H 零干扰冷启动 + Super-Block RAW 3M 纳米代理 + 统一 22 档 MOV/RAW + 3.4K OG 50P 原生回放 + 2K/FHD 50P 超采 + Full-44mm 4K XPAN/2.39 RAW + CPUKIZ 提速）",
     "models": [
       "GFX100"
     ],
@@ -615,10 +615,10 @@
       "gfx100-v13-ultra-formats",
       "gfx100-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100-512-v14.5.0"
+    "revision": "gfx100-512-v15.0.0"
   },
   "gfx100-v13-apex-v90-720m": {
-    "description": "GFX100 5.12 v14.0.0 兼容别名（同 gfx100-v14-apex-v90：v14 全套 + 电影设置第 1 页 BITRATE PRO 实时支持 V60 PRO 480M / V90 PRO 600M / V90 MAX 720M，零静态覆盖冲突）",
+    "description": "GFX100 5.12 v15.0.0 APEX LEAP 兼容别名（同 gfx100-v14-apex-v90：v15 全套 + 电影设置第 1 页 BITRATE PRO 实时支持 480M/600M/720M，与 RAW 3M 纳米代理零冲突）",
     "models": [
       "GFX100"
     ],
@@ -633,10 +633,10 @@
       "gfx100-v13-ultra-formats",
       "gfx100-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100-512-v14.5.0"
+    "revision": "gfx100-512-v15.0.0"
   },
   "gfx100-v13-apex-full-ra-v60": {
-    "description": "GFX100 5.12 v14.0.0 兼容别名（同 gfx100-v14-apex-full-ra-v60：REALA ACE + FORTE CHROME + OPEN REAL/CHROMA PRO/WARM NEG+/USER .CUBE 静态与视频全表进菜单 + v14 全部 11 项实机升级）",
+    "description": "GFX100 5.12 v15.0.0 APEX LEAP 兼容别名（同 gfx100-v14-apex-full-ra-v60：已修拍照死机 REALA ACE + FORTE CHROME + 统一 22 档 MOV/RAW + Super-Block RAW 3M 纳米代理 + CPUKIZ 提速）",
     "models": [
       "GFX100"
     ],
@@ -653,10 +653,10 @@
       "gfx100-v13-ultra-formats",
       "gfx100-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100-512-v14.5.0"
+    "revision": "gfx100-512-v15.0.0"
   },
   "gfx100-v14-apex-v60": {
-    "description": "GFX100 5.12 v14.5.0 全链路深排 Bug + 菜单/回放响应史诗提速旗舰默认版（Stage 8F/8H 零干扰冷启动，FFINIT 精确 41,096 B）：（1）修复 10 项执行链路隐患——FHD/DCI-2K 50/60P 原厂模式防劫持、回放模式画幅遮罩/MF/AI/F-Log2C 彻底零串屏、倒放/快退防雪崩统一守卫、HDMI 4:3 居中仅限视频+OG+取景、DR 模式 5/6 跨模隔离、LSRAW 关盘在途 DMA 与陈旧事件标志清理、恢复 Core 3 PDAF 越界守卫、AI/MF/LiveND 关闭清零、音频 PCM 回放跳过与死钩子移除；（2）4 组安全菜单/回放加速——Region 9 零 NEON FDL/dt_memset/dt_memcpy 与 Media-SIMD YUV→ABGR + 0 栈 CLZ EV Log2、Mali-V61 满频加速所有小尺寸视频回放、菜单/回放按键连发响应提速（100/320ms & 75/300ms）与全零栈快拒/无锁 TSK_UI 文本链",
+    "description": "GFX100 5.12 v15.0.0 APEX LEAP 旗舰默认版（Stage 8F/8H 零干扰冷启动，FFINIT 精确 41,096 B）：（1）v15 超越级内录 RAW 引擎——Super-Block 4–6 MiB 多帧聚拢零碰撞 DMA + LSRAW_ENC_START(0) 消除录制期全缓存清洗 + 3 Mbps 纳米代理 + 环形占空自适应背压 CBR + 实时 ISO/快门/一代机标定白平衡写入 + 独立 GXxxxx/OXxxxx 命名 + 新增全幅 44mm 零裁切 4K 宽幅 XPAN 65:24 & 2.39:1 宽幕单卡 V60 RAW；（2）统一 22 档 MOV/RAW 菜单（含 3.4K OG 50P 原生回放 / 2K DCI 50P OS / FHD 50P OS）；（3）升级 F-Log2C/HLG 动态范围调教 + 实时 HCG/Sv 遥测；（4）Stage-8F 安全 Region-8 512px ARMv7 缺陷扫描提速（~12×）+ 零压栈 menu_get 快拒 + 4× 展开文本编码；（5）完整继承 v14.5.0 全链路 10 项清零修复与菜单/回放加速",
     "models": [
       "GFX100"
     ],
@@ -671,10 +671,10 @@
       "gfx100-v13-ultra-formats",
       "gfx100-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100-512-v14.5.0"
+    "revision": "gfx100-512-v15.0.0"
   },
   "gfx100-v14-apex-v90": {
-    "description": "GFX100 5.12 v14.0.0 V90 高码率版（同 v14 全套 Stage 8F/8H 零干扰冷启动架构；电影设置第 1 页 BITRATE PRO 支持实时切换 STOCK / V60 PRO 480M / V90 PRO 600M / V90 MAX 720M，与 RAW 8M 微代理零冲突）",
+    "description": "GFX100 5.12 v15.0.0 APEX LEAP V90 高码率版（同 gfx100-v14-apex-v60 Stage 8F/8H 零干扰冷启动架构 + 22 档 MOV/RAW + Super-Block RAW；电影设置第 1 页 BITRATE PRO 支持实时切换原厂 / 480M / 600M / 720M，与 RAW 3M 纳米代理零冲突）",
     "models": [
       "GFX100"
     ],
@@ -689,10 +689,10 @@
       "gfx100-v13-ultra-formats",
       "gfx100-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100-512-v14.5.0"
+    "revision": "gfx100-512-v15.0.0"
   },
   "gfx100-v14-apex-full-ra-v60": {
-    "description": "GFX100 5.12 v14.5.0 全家桶满配旗舰版（推荐主刷！在 v14.4.1 全部基础上新增 10 项全链路 Bug 根治 + 4 组 Stage-8F 安全菜单/回放响应提速：Region 9 零 NEON FDL/dt_memset/dt_memcpy + Media-SIMD YUV→ABGR + CLZ EV Log2 + Core 3 PDAF 守卫恢复 + Mali-V61 满频全尺寸回放 + 菜单/回放连发提速 + 零栈快拒 + 回放 OSD 零串屏 + FHD/2K 50/60P 零劫持，FFINIT 精确 41,096 B）",
+    "description": "GFX100 5.12 v15.0.0 APEX LEAP 全家桶满配旗舰版（推荐主刷！彻底根治 GFX100 FC 拍照卡死 `0x158D` 寄存器错位与 26 处 RA 非对齐指针 + v15 Super-Block RAW 引擎 + 全幅 44mm XPAN/Scope 单卡 V60 RAW + 统一 22 档 MOV/RAW 菜单 + Region-8 缺陷扫描 12× 提速 + 零压栈菜单快拒 + F-Log2C 动态范围精调 + 全链路 10 项 Bug 清零，FFINIT 精确 41,096 B）",
     "models": [
       "GFX100"
     ],
@@ -709,6 +709,6 @@
       "gfx100-v13-ultra-formats",
       "gfx100-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100-512-v14.5.0"
+    "revision": "gfx100-512-v15.0.0"
   }
 }

@@ -1,6 +1,30 @@
 # Changelog — GFX Cinema Firmware (GFX100 5.12 & GFX100S 2.13)
 
-本文件记录从 `v9.0.0` 到 `v14.4.1` 的关键架构跃升、实机故障根治与验收里程碑。
+本文件记录从 `v9.0.0` 到 `v14.5.0` 的关键架构跃升、实机故障根治与验收里程碑。
+
+---
+
+## `v14.5.0`（2026-12-30）— 全执行链路 10 项 Bug 深度清零 + 菜单与回放系统级提速（GFX100 5.12 & GFX100S 2.13）
+
+### 1. 全执行链路 10 项实证 Bug 修复（双机同步）
+- **`BUG-145-FHD60-HIJACK`（P0）**：`v10-highrate-50-60p` 的 `mode_norm` 补丁（`0x024049DC` 100 / `0x02375AB4` 100S）严格限定 `*(rec_cfg+0x94)!=0 && *(rec_cfg+0x9B)==0x0D`，根治对原厂 FHD 16:9 / DCI-2K 50P (`0x71`) 与 59.94P (`0x6F/0x70`) 的误劫持。
+- **`BUG-145-PB-OSD-BLEED`（P0）**：`v12-cinema-pro` 全叠加层（2.39:1 遮幅/MF 标尺/AI 框/F-Log2C 标牌/红框/波形）严格加装 `ui_m==3` 实时取景门控 + 切入回放 4 缓冲零残留擦除 + 15 周期回放极速返回，并移除死钩子 `lcdc1_pic0` (`0x012CEB78`/`0x0126950C`)。
+- **`BUG-145-HDMI-MENU-STILL-SQUISH`（P1）**：`v12_hdmi_og_should_center` 联合门控 Movie + LV (`ui_m==3`) + MenuClosed + `v12_is_og43_active`（内联汇编准确读取 CPSR Z-flag），彻底杜绝 HDMI 4:3 居中在拍照、回放或菜单界面误挤压画面。
+- **`BUG-145-DR-MODE-CROSS`（P1）**：`v13_hook_imx461_hcg` 强制 DR/DCG Mode 5（12-bit 视频高宽容）仅视频生效、Mode 6（14-bit DGO）仅静态拍照生效，彻底隔离跨模式 IMX461 HCG 串扰。
+- **`BUG-145-RW-AVALANCHE`（P0）**：双机 `find_frame_in_queue` 升级统一 13 字正放+倒放防雪崩补丁（`0x043E91E8..9218`/`0x0437B3E0..B410`）并 NOP 遗留死倒放分支（`0x043E91C4`/`0x0437B3BC` → `0xE320F000`），同步消除 Stage 8 mid-patch branch。
+- **`BUG-145-LSRAW-STALE-FLG` & `BUG-145-LSRAW-CLOSE-DMA-RACE`（P0）**：`v13_lsraw_rec.c` 在每次 `FS_OPEN/CLOSE/WRITE`、`LSRAW_OPEN/ENC_START` 前执行 `FN_CLR_FLG_MASK` 清除残留 RTOS 事件标志；`v11_on_movie_close` 在 `io_fatal` 时仅停止新踢、仍先排空在途 `fs_inflight_a/b` DMA 再关闭 fd 且跳过摘要写入。
+- **`BUG-145-AUDIO-PB-SCAN` & `BUG-145-AI-MF-LND-STALE-STATE`（P1）**：音频 VU 扫描严格限定 `menu_open==0 && ui_mode==3`；菜单关闭 AI/MF/LiveND 时显式清零残留状态，`v12-subject-ai-cnn` 在回放模式（`ui_mode!=3`）提前短路并清零 `mf_phase_valid`/`ai_det_count`。
+- **`BUG-145-PDAF-GUARD-RESTORE`（P0）**：在 `v13-ultra-formats`（HYB2 Slot A `<0x00F00000` 内）通过 4B `b` 跳板原地恢复 Core 3 `v145_tramp_pdaf_curve_guard`（`0x025D4188`/`0x0254650C`），零冷启动副作用。
+
+### 2. 菜单与回放系统级提速（4 组 Stage-8F/8H 零冷启侵入加速）
+- **`SPEED-1A/1B`（零 NEON / 零 VFP 热路径加速）**：Region 9 纯整数 `ldmia/stmia` `dt_memset`/`dt_memcpy` 与 16 色 FDL 查表 `fdl_gray16_to_abgr`；Slot A 内 4B 钩子 `yycbcr422_to_abgr8888`（ARMv7 Media-SIMD `smuad/usat` ~3.6×）、`ev_log2_pow2_div` 与零压栈 `ev_log2_u32`（`clz`）。
+- **`SPEED-2`（Mali-V61 满频 PLL 解锁）**：双机 `<3072px` Live 与 Thumb 解码分支 `0x33A00003 → 0x33A00000`。
+- **`SPEED-3`（方向键连发节拍收紧）**：32 字内联收紧 `UI_REPEAT_NORMAL` (`250/1000ms → 100/320ms`) 与 `UI_REPEAT_PLAY` (`200/600ms → 75/300ms`)。
+- **`SPEED-4A..E`（全栈快路径减负）**：无锁 TSK_UI `ring_prop_mask`、零压栈内联 ASM 快拒、回放触摸/肩屏快路径、Mode 1 静态胶囊缓存、15 周期回放返回与 AI 框稳态零写入。
+- **Topaz XP4 无头模拟器实测提速（`v14.4.1 → v14.5.0`，`err=0, clean=True`）**：打开菜单 **`-19.6%`**（`432.5 → 347.6 ms`）、关闭菜单 **`-13.5%`**（`393.7 → 340.4 ms`）、主菜单滚动 **`-10.8%`**、18 档子菜单滚动 **`-11.7%`**、Tab 切换 **`-13.1%`**、进入回放 **`-4.6%`**、3.2K 60P 720M 60 帧起播 **`-5.4%`**、102MP 照片连切 **`-8.4%`**、退出回放 **`-30.4%`**（`832.5 → 579.1 ms`）。
+
+### 3. 全链路验收与盲审
+- `repro_v14_bugs.py` **16/16 ×2**、`test_gfx100.py` **15/15**、`test_gfx100s.py` **16/16**、`Zero-Seg4` **6/6**、双机 Unicorn **Gates 0..13**、`Bootchain Stages 0..8H`、4 档 3.2K 60P 独跑回放（`+234..+240` 帧 `err=0`）、静态拍照矩阵 3/3 与独立零上下文盲审检察官 **`VERDICT: APPROVE`**（0 个 P0/P1）。
 
 ---
 

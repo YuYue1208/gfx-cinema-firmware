@@ -1,4 +1,4 @@
-# GFX Cinema Firmware (`v14.4.1`) — Fujifilm GFX100 (5.12) & GFX100S (2.13)
+# GFX Cinema Firmware (`v14.5.0`) — Fujifilm GFX100 (5.12) & GFX100S (2.13)
 
 非破坏性 SD 卡 RAM 启动（**Non-destructive SD RAM Boot**）中画幅电影机固件增强套件：把 **Fujifilm GFX100 (5.12)** 与 **Fujifilm GFX100S (2.13)** 升级为支持 **44×33 全片门 Open Gate 24/25/30/50/60P、机内硬件 12-bit LSRAW 压缩/无损双卡 RAID-0 内录 RAW、真彩 F-Gamut C / 真 -3.00 EV F-Log2C、0% CPU 硬件 16³ 3D LUT 与 ARRI 14 分区伪色、无分裂硬件变形反挤压、触屏可拖动波形图、全菜单双语（简体中文/英文）与全触控、四层超级对焦 + INT8 主体识别 CNN、正交 7 档动态范围/DCG 增强与专业音频 DSP** 的完整电影机系统。
 
@@ -16,15 +16,15 @@
 
 | 机型 / 模块 | 原厂基线 | 独立目录与详细手册 | 预编译固件包（GitHub Releases） | 开机触发组合键 | 推荐主力 Profile |
 | --- | --- | --- | --- | --- | --- |
-| **Fujifilm GFX100** | `5.12` (`GXUP0003.DAT`) | [`gfx100/README.md`](gfx100/README.md) | [**`GFX100-5.12-v14.4.1-*`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.1) | 按住 **后拨轮向内 + `AF-ON`**（或 `Fn1`）开机，亮屏后松手 | `gfx100-v14-apex-full-ra-v60` *(满配含 RA/FC)*<br>`gfx100-v14-apex-v60` *(纯净主力)* |
-| **Fujifilm GFX100S** | `2.13` (`GXUP0004.DAT`) | [`gfx100s/README.md`](gfx100s/README.md) | [**`GFX100S-2.13-v14.4.1-*`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.1) | 按住 **后拨轮向内 + `AF-ON`** 开机，尾部绿灯闪亮/亮屏后松手 | `gfx100s-v14-apex-full-ra-v60` *(满配含 RA/FC)*<br>`gfx100s-v14-apex-v60` *(支持 `packed` 与 `<1.1 MB` `hyb2` 极速启动)* |
-| **RAW 转码工具** | 零依赖 C11 / Win64 | [`tools/frw2dng/README.md`](tools/frw2dng/README.md) | [**`frw2dng-v14.4.1-win64-and-ai-tools.zip`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.1) | `frw2dng.exe G50000A.FRW ./out_dng` | `LSRAW-V14` → CinemaDNG 1.4+ & Gyroflow `.gcsv` |
-| **版本演进日志** | `v9.0.0 → v14.4.1` | [`CHANGELOG.md`](CHANGELOG.md) | — | — | 完整工程架构与缺陷根治记录 |
+| **Fujifilm GFX100** | `5.12` (`GXUP0003.DAT`) | [`gfx100/README.md`](gfx100/README.md) | [**`GFX100-5.12-v14.5.0-*`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.5.0) | 按住 **后拨轮向内 + `AF-ON`**（或 `Fn1`）开机，亮屏后松手 | `gfx100-v14-apex-full-ra-v60` *(满配含 RA/FC)*<br>`gfx100-v14-apex-v60` *(纯净主力)* |
+| **Fujifilm GFX100S** | `2.13` (`GXUP0004.DAT`) | [`gfx100s/README.md`](gfx100s/README.md) | [**`GFX100S-2.13-v14.5.0-*`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.5.0) | 按住 **后拨轮向内 + `AF-ON`** 开机，尾部绿灯闪亮/亮屏后松手 | `gfx100s-v14-apex-full-ra-v60` *(满配含 RA/FC)*<br>`gfx100s-v14-apex-v60` *(支持 `packed` 与 `<1.1 MB` `hyb2` 极速启动)* |
+| **RAW 转码工具** | 零依赖 C11 / Win64 | [`tools/frw2dng/README.md`](tools/frw2dng/README.md) | [**`frw2dng-v14.5.0-win64-and-ai-tools.zip`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.5.0) | `frw2dng.exe G50000A.FRW ./out_dng` | `LSRAW-V14` → CinemaDNG 1.4+ & Gyroflow `.gcsv` |
+| **版本演进日志** | `v9.0.0 → v14.5.0` | [`CHANGELOG.md`](CHANGELOG.md) | — | — | 完整工程架构与缺陷根治记录 |
 | **开源致谢与许可** | GPL-2.0 | [`UPSTREAM.md`](UPSTREAM.md) / [`LICENSE`](LICENSE) | — | — | 上游项目来源与版权边界 |
 
 ---
 
-## 一、`v14.4.1` 旗舰能力全景
+## 一、`v14.5.0` 旗舰能力全景
 
 ### 1. 单页整合 18 档 `录制格式 MOV/RAW`（电影设置第 1 页置顶）
 
@@ -138,10 +138,10 @@
 ### 6. 四层对焦超级融合 + 真实训练 INT8 主体识别 CNN + 全栈速度优化
 
 - **四层对焦融合**：① 6× 核心 SIMD `TSK_CHASE` 追焦 FFT；② 3× 真机 CDAF 加速与 Mode 4/5 动态 `can_use_pdaf()` 安全网（4K/拍照满血 PDAF，OG 12-bit Mode 5 录时激活 240 线满幅 PDAF，OG 10-bit Mode 4 走稳定高速 CDAF）；③ 36 窗 + 缺眼 40 窗补搜 + 快速重采样 + 12 树整数排序器 + Core 3 PDAF 越界防宕守卫；④ 嵌入式 **49,316 B 真实训练 `GSC1` ARMv7 `SMLAD` INT8 6 类主体识别 CNN**（逐帧 YYUV 推理，菜单打开时自动短路省去 13.5ms 延迟）。
-- **全栈交互与执行流畅度优化（`v14.3 → v14.4.1`）**：
-  - `录制格式 MOV/RAW` 差量提交 + 纯 RAM 同步，根除三连 `MOVIE_REFRESH(0)` 约 750ms ISP 重启卡顿；
-  - `v12_hook_lcdc1_commit` 顶部 `MENU_OPEN_FLAG` 12 周期瞬时短路、128 帧 `TTBR0` 页表缓存、MF 向导脏跳过、F-Log2C 稳态零写入、空闲音频 VU 跳过；
-  - UI 无符号单减法区间判断、中文 `\x1F` 单遍扫描、原厂英文快速通道、1 项图标光栅缓存与折叠位单字快路径；
+- **全栈菜单与回放系统级提速（`v14.3 → v14.5.0`，0 冷启风险）**：
+  - **10 项全执行链路深度清零（`v14.5.0`）**：修复 FHD/DCI-2K 50/59.94P 误劫持、回放 OSD 残留与音频空扫、HDMI 4:3 在拍照/菜单误挤压、DR Mode 5/6 跨模式串扰、正放+倒放统一 13 字防雪崩队列、LSRAW 残留标志位与异常关闭 DMA 排空、AI/MF/LiveND 残留状态及 Core 3 PDAF 曲线保护原地恢复；
+  - **4 组 Stage-8F/8H 零冷启侵入加速（`v14.5.0`）**：Region 9 零 NEON/VFP 块拷贝/清零/FDL 16 色查表加速 + HYB2 Slot A 4B 钩子 Media-SIMD 色彩转换与零栈对数加速 + Mali-V61 `<3072px` 满频 PLL 解锁 + 方向键连发节拍收紧（`100/320ms` 菜单、`75/300ms` 回放）+ 无锁 TSK_UI 零压栈快拒与 15 周期回放返回；
+  - **Topaz XP4 硬件模拟器实测延迟下降（`v14.4.1 → v14.5.0`）**：打开菜单 **`-19.6%`**（`432.5 → 347.6 ms`）、关闭菜单 **`-13.5%`**、主菜单滚动 **`-10.8%`**、18 档子菜单滚动 **`-11.7%`**、Tab 切换 **`-13.1%`**、3.2K 60P 720M 60 帧起播 **`-5.4%`**、102MP 照片连切 **`-8.4%`**、退出回放 **`-30.4%`**（`832.5 → 579.1 ms`）；
   - `USB3 DWC3 DCFG NUMP=15` 提速与 ZLP 精简。
 
 ---
@@ -174,28 +174,28 @@
 
 ### 方式 A：直接下载预编译 SD 固件包（推荐）
 
-前往 [**GitHub Releases `v14.4.1`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.1) 按机型直接下载预编译 ZIP（均附 `SHA256SUMS.txt` 校验清单）：
-- **GFX100 (`5.12`) 推荐主刷**：`GFX100-5.12-v14.4.1-apex-full-ra-v60-RECOMMENDED.zip`（含 RA+FC 满配）或 `GFX100-5.12-v14.4.1-apex-v60-DEFAULT.zip`
-- **GFX100S (`2.13`) 推荐主刷**：`GFX100S-2.13-v14.4.1-apex-full-ra-v60-RECOMMENDED.zip`（含 RA+FC 满配）、`GFX100S-2.13-v14.4.1-apex-v60-DEFAULT.zip` 或 `GFX100S-2.13-v14.4.1-apex-v60-hyb2-FASTBOOT.zip`（仅限机身 2.13 NOR，4–5 秒极速启动）
-- **RAW 后处理工具**：`frw2dng-v14.4.1-win64-and-ai-tools.zip`
+前往 [**GitHub Releases `v14.5.0`**](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.5.0) 按机型直接下载预编译 ZIP（均附 `SHA256SUMS.txt` 校验清单）：
+- **GFX100 (`5.12`) 推荐主刷**：`GFX100-5.12-v14.5.0-apex-full-ra-v60-RECOMMENDED.zip`（含 RA+FC 满配）或 `GFX100-5.12-v14.5.0-apex-v60-DEFAULT.zip`
+- **GFX100S (`2.13`) 推荐主刷**：`GFX100S-2.13-v14.5.0-apex-full-ra-v60-RECOMMENDED.zip`（含 RA+FC 满配）、`GFX100S-2.13-v14.5.0-apex-v60-DEFAULT.zip` 或 `GFX100S-2.13-v14.5.0-apex-v60-hyb2-FASTBOOT.zip`（仅限机身 2.13 NOR，4–5 秒极速启动）
+- **RAW 后处理工具**：`frw2dng-v14.5.0-win64-and-ai-tools.zip`
 
 解压后将 **`FFINIT.BIN`** 与 **`FFBOOT.BIN`** 放入干净的 exFAT SD 卡根目录，安全弹出后按住对应双键开机即可。
 
 ### 方式 B：从官方原厂 `.DAT` 本地复现构建（零第三方 Python 依赖）
 
-> 本 Git 源码树遵循开源版权边界，**不提交**富士官方 `.DAT` 与二进制 `FFBOOT.BIN/FFINIT.BIN`（预编译包统一发布在 [Releases `v14.4.1`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.4.1)）；你也可自行从富士官网下载对应原厂 `.DAT` 在本地几秒内 100% 字节级复现任意档位。
+> 本 Git 源码树遵循开源版权边界，**不提交**富士官方 `.DAT` 与二进制 `FFBOOT.BIN/FFINIT.BIN`（预编译包统一发布在 [Releases `v14.5.0`](https://github.com/YuYue1208/gfx-cinema-firmware/releases/tag/v14.5.0)）；你也可自行从富士官网下载对应原厂 `.DAT` 在本地几秒内 100% 字节级复现任意档位。
 
 ### 1. GFX100 (`5.12` / `GXUP0003.DAT`) 本地构建
 
 ```bash
 cd gfx100
-# 推荐满配版（含 REALA ACE + FORTE CHROME + 全部 v14.4.1 电影机/RAW/AI/UI 功能）
+# 推荐满配版（含 REALA ACE + FORTE CHROME + 全部 v14.5.0 电影机/RAW/AI/UI 与提速优化）
 python scripts/build.py --dat inputs/GXUP0003.DAT --profile gfx100-v14-apex-full-ra-v60
 
 # 或纯净主力版（不含 RA/FC，默认档位）
 python scripts/build.py --dat inputs/GXUP0003.DAT --profile gfx100-v14-apex-v60
 
-# 运行 GFX100 独立防砖、Zero-Seg4 与 v14.4.1 单元测试（无需原厂 .DAT）
+# 运行 GFX100 独立防砖、Zero-Seg4 与 v14.5.0 单元测试（无需原厂 .DAT）
 python -m unittest discover -s tests -v
 ```
 
@@ -203,7 +203,7 @@ python -m unittest discover -s tests -v
 
 ```bash
 cd gfx100s
-# 推荐满配版（通用 packed 布局，含 RA + FC + 全部 v14.4.1 功能）
+# 推荐满配版（通用 packed 布局，含 RA + FC + 全部 v14.5.0 功能与提速优化）
 python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v14-apex-full-ra-v60
 
 # 纯净主力版（通用 packed 布局，默认档位）
@@ -212,25 +212,23 @@ python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v14-apex-v60
 # 仅限机身内置 2.13 NOR 的极速混合启动版（FFBOOT.BIN 仅 ~1.1 MB，约 4-5 秒开机，0 闪存写入）
 python scripts/build.py --dat inputs/GXUP0004.DAT --profile gfx100s-v14-apex-v60 --layout hyb2
 
-# 运行 GFX100S 独立防砖、Zero-Seg4、HYB2 与 v14.4.1 单元测试（无需原厂 .DAT）
+# 运行 GFX100S 独立防砖、Zero-Seg4、HYB2 与 v14.5.0 单元测试（无需原厂 .DAT）
 python -m unittest discover -s tests -v
 ```
 
 ---
 
-## 四、`v14.4.1` 全量验收门禁矩阵（11/11 PASS）
+## 四、`v14.5.0` 全量验收门禁矩阵（100% PASS）
 
 | 验收维度 | 覆盖范围 | 实测结果 |
 | --- | --- | --- |
-| **双机静态回归与防砖单测** | `test_gfx100.py` + `test_gfx100s.py` + `repro_v14_bugs.py` | **GFX100 12/12 + GFX100S 11/11 + 专项 15/15+15/15 PASS** |
-| **Zero-Seg4 & R7→XN-R8 MMU 门禁** | 全部 6 个 `v14` Profile（含封禁 P0 HCG / R0-R1 / Early-R7 / SPI4 / Seg3-4 BSS 核验） | **6/6 PASS**（0 违规字节、0 非预期重叠） |
-| **ARMv7 Unicorn 双机全路径验证** | Gates `0..12`（含 **Gate 12A** `find_frame_in_queue` 6/6 单帧防雪崩、**Gate 12B** `v13_hook_clarity_resize` 8/8 `op_kind!=0` 连续显示守卫 + `<=64px` 裁切、待机 `s1_h=1468/1105` 允许 24P RAW、50/60P & FHD 硬拦截、Mode 5↔FPS 双向防呆、102MP 拍照/HLG 零串扰 `11E`、`frw2dng` RAID-0 & DOL-HDR） | **GFX100 & GFX100S 100% PASS** |
-| **GFX100 真机冷启动链（Stages 0..8H）** | 完整模拟 `FFINIT → FFBOOT → DDR → 0xA5A5A5A5` 脏 DRAM 冷启动（`v60` & `full-ra-v60`） | **Stages 0..8H 全绿**（0 脏字节残留、`FFINIT = 41,096 B`） |
-| **Bug #1 & Bug #2 专项无头硬件模拟器矩阵** | ① 重建生产模块回放 `720M/600M/480M/420M` 4 档 `3.2K 60P`（`+187..+213` 帧、`err=0`、视觉审计 0 `! READ ERROR` / 0 发绿）；② 静态拍照全矩阵（`IMAGE DISP.=OFF` 连拍 2×102MP JPG + `CONTINUOUS` 正常彩色 `[OK] NEXT` 连续显示 + `CLARITY=+2` & `CONTINUOUS` 与纯原厂 2.13 逐字节一致 + 菜单完全存活） | **100% PASS**（`clean=True, crashes=[], JAVA_LEFT=0`） |
-| **Topaz XP4 硬件模拟器无头压测（Phase 1）** | 3× 冷启动（`7.08–7.52s`）+ 10× 菜单压测 + 5 支实录 `.MOV`（`4K60 / 3.2K OG60 / 4K OG24` + 双 RAW 代理）+ 从真实待机 `s1_h=1468` 开录 12b RAID-0（`38/38 b=1840`）与 12b 单 V60 40M（`38/38 b=1880`）+ `frw2dng` 解码 `crc_fail=0` + `BITRATE PRO` & `DR/DCG PRO` 实时切换 | **100% PASS**（`0` 丢帧、`0` 崩、无残留进程） |
-| **Topaz XP4 硬件模拟器无头压测（Phase 2）** | 默认 `SCOPES=1` 待机/录红框/停录清理 + 原厂单色 `F-Log2C` 标牌 `(860,520)` + 波形图拖动 `(120,140)` 零残影 + `PIC1` HW Q12 1.33X (`13/13 <=5px`) & 1.50X (`10/11 <=1px`) 零分裂反挤压 + 实时切换简体中文 `FONT_GB.FDL 5→2` + 切回原厂 2.13 NVRAM 冷恢复 (`5.94s`) | **100% PASS** |
-| **视觉排版与成片帧抽检** | 8 张新鲜中英文菜单、波形拖动、F-Log2C 标牌、1.33X 反挤压及 3.2K OG 60P 第 0 帧底边检查 | **`VISUAL_AUDIT_VERDICT: PASS`**（底边 20 行零噪斑、零截断） |
-| **零上下文独立盲审检察官** | 独立复核 52/52 产物 SHA-256、双机原厂偏移与 ARMv7 反汇编、全 RAM `0xB0000000` 冲突扫描、8 个打包文件字节校验与全套测试重跑 | **`v14.4.1 VERDICT: APPROVE`**（0 阻塞、0 回归） |
+| **双机静态回归与防砖单测** | `test_gfx100.py` + `test_gfx100s.py` + `repro_v14_bugs.py` | **GFX100 15/15 + GFX100S 16/16 + 专项 16/16 ×2 PASS** |
+| **Zero-Seg4 & R7→XN-R8 MMU 门禁** | 全部 6 个 `v14` Profile（含封禁 P0 HCG / R0-R1 / Early-R7 / SPI4 / turbo-arena / Seg3-4 BSS 核验） | **6/6 PASS**（0 违规字节、0 非预期重叠） |
+| **ARMv7 Unicorn 双机全路径验证** | Gates `0..13`（含 **Gate 12A** 正倒放 8/8 防雪崩、**Gate 12B** `recbfIsResizeNeeded` 8/8 连续显示守卫、**Gate 13A** FHD60 7/7 零劫持、**Gate 13B** 回放 OSD 零残影、**Gate 13C** HDMI OG+LV 守卫、**Gate 13D** DR Mode 5/6 隔离、**Gate 13E** AI/MF/LiveND 清零、**Gate 13F** 7/7 逐位等价加速 + PDAF 护栏 + `frw2dng` E2E） | **GFX100 & GFX100S 100% PASS** |
+| **GFX100 真机冷启动链（Stages 0..8H）** | 完整模拟 `FFINIT → FFBOOT → DDR → 0xA5A5A5A5` 脏 DRAM 冷启动（`v60` & `full-ra-v60`） | **Stages 0..8H 全绿**（`0` mid-patch branch、`0` 脏残留、`FFINIT = 41,096 B`） |
+| **菜单与回放延迟对比压测 (`v14.5.0`)** | 无头 Topaz XP4 对比 `before_v1441` vs `after_v1450` | **全项提速**：开菜单 `-19.6%`、关菜单 `-13.5%`、滚动 `-10.8%..-11.7%`、Tab `-13.1%`、3.2K60P `-5.4%`、102MP 切图 `-8.4%`、退回放 `-30.4%`（`err=0, clean=True`） |
+| **3.2K 60P 4 档回放 & 拍照连显矩阵** | ① 生产模块独跑 `720M/600M/480M/420M` 4 档 `3.2K 60P`（`+234/+238/+240/+238` 帧、`err=0`）；② 静态拍照三场景矩阵（OFF / CONTINUOUS / CLARITY+2 精确 `2,073,195 B`） | **100% PASS**（`clean=True, crashes=[], JAVA_LEFT=0`） |
+| **零上下文独立盲审检察官** | 独立 Capstone 反汇编全部 10 项修复 + 4 组提速、52/52 产物 SHA-256、8/8 分包逐字节复算与 6 项门禁重跑 | **`v14.5.0 VERDICT: APPROVE`**（0 个 P0 / 0 个 P1） |
 
 ---
 

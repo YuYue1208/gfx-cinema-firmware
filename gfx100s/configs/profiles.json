@@ -282,7 +282,7 @@
       "gfx100s-v13-ultra-formats",
       "gfx100s-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100s-213-v14.4.1"
+    "revision": "gfx100s-213-v14.5.0"
   },
   "gfx100s-v13-apex-v90-720m": {
     "description": "GFX100S 2.13 v14.0.0 兼容别名（同 gfx100s-v14-apex-v90：v14 全套 + 电影设置第 1 页 BITRATE PRO 实时支持 V60 PRO 480M / V90 PRO 600M / V90 MAX 720M，支持 packed 与 --layout hyb2，零静态覆盖冲突）",
@@ -300,7 +300,7 @@
       "gfx100s-v13-ultra-formats",
       "gfx100s-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100s-213-v14.4.1"
+    "revision": "gfx100s-213-v14.5.0"
   },
   "gfx100s-v13-apex-full-ra-v60": {
     "description": "GFX100S 2.13 v14.0.0 兼容别名（同 gfx100s-v14-apex-full-ra-v60：REALA ACE + FORTE CHROME + OPEN REAL/CHROMA PRO/WARM NEG+/USER .CUBE 全表进菜单 + v14 全部 11 项实机升级，需 --layout packed）",
@@ -320,10 +320,10 @@
       "gfx100s-v13-ultra-formats",
       "gfx100s-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100s-213-v14.4.1"
+    "revision": "gfx100s-213-v14.5.0"
   },
   "gfx100s-v14-apex-v60": {
-    "description": "GFX100S 2.13 v14.4.1 旗舰默认版（3.2K 60P 增强档位零读错误 + 静态拍照取消存图黑屏/连续显示安全重构 + 全部 11 项实机缺陷根治 + BITRATE PRO 实时码率跃升 + Stage 8F/8H 零干扰冷启动，默认 packed 并可选 --layout hyb2）：（1）满幅 4:3 Open Gate 50P/59.94P 实装 RAW_WIN[10] + 动态 3200×2400；（2）4K 16:9 59.94P 修复 T1 0x6F/0x70 与 RECC blk[2] 顶部偏移及 (556,546)；（3）VDECODE 恢复满血 3×54 MiB 码流环 + frame_buf[2] 迁至 0xB0000000 + V61 时钟门限降至 3072 + find_frame_in_queue 防雪崩守卫，根治回放变绿与 3.2K 60P 读错误；（4）安全重构静态拍照 recbfIsResizeNeeded 根治连续显示黑屏死机与按键假死；（5）全部 5 个 C 模块 .bss 写零 + LCDC1 PIC1 居中反挤压 + 12b 标定 RAW + 电影设置第 1 页 BITRATE PRO",
+    "description": "GFX100S 2.13 v14.5.0 全链路深排 Bug + 菜单/回放响应史诗提速旗舰默认版（支持 packed 与 --layout hyb2）：（1）修复 10 项执行链路隐患——FHD/DCI-2K 50/60P 原厂模式防劫持、回放模式画幅遮罩/MF/AI/F-Log2C 彻底零串屏、倒放/快退防雪崩统一守卫、HDMI 4:3 居中仅限视频+OG+取景、DR 模式 5/6 跨模隔离、LSRAW 关盘在途 DMA 与陈旧事件标志清理、恢复 Core 3 PDAF 越界守卫、AI/MF/LiveND 关闭清零、音频 PCM 回放跳过与死钩子移除；（2）4 组安全菜单/回放加速——Region 9 零 NEON FDL/dt_memset/dt_memcpy 与 Media-SIMD YUV→ABGR + 0 栈 CLZ EV Log2、Mali-V61 满频加速所有小尺寸视频回放、菜单/回放按键连发响应提速（100/320ms & 75/300ms）与全零栈快拒/无锁 TSK_UI 文本链",
     "models": [
       "GFX100S"
     ],
@@ -338,7 +338,7 @@
       "gfx100s-v13-ultra-formats",
       "gfx100s-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100s-213-v14.4.1"
+    "revision": "gfx100s-213-v14.5.0"
   },
   "gfx100s-v14-apex-v90": {
     "description": "GFX100S 2.13 v14.0.0 V90 高码率版（同 v14 全套 Stage 8F/8H 零干扰冷启动架构，支持 packed 与 --layout hyb2；电影设置第 1 页 BITRATE PRO 支持实时切换 STOCK / V60 PRO 480M / V90 PRO 600M / V90 MAX 720M，与 RAW 8M 微代理零冲突）",
@@ -356,10 +356,10 @@
       "gfx100s-v13-ultra-formats",
       "gfx100s-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100s-213-v14.4.1"
+    "revision": "gfx100s-213-v14.5.0"
   },
   "gfx100s-v14-apex-full-ra-v60": {
-    "description": "GFX100S 2.13 v14.4.1 全家桶满配旗舰版（需 --layout packed！含 v14.4.1 双热修：3.2K 60P 480M/600M/720M 回放零读错误 [满血 3×54M 码流环 + fb[2]=0xB0000000 + V61 3072 时钟 + find_frame_in_queue 防雪崩] + 静态拍照取消存图黑屏与连续显示安全重构 [彻底根治黑屏死机与按键假死] + F-Log2C 降噪抗颗粒 + 12-bit RAW + 全链路提速）",
+    "description": "GFX100S 2.13 v14.5.0 全家桶满配旗舰版（需 --layout packed！在 v14.4.1 全部基础上新增 10 项全链路 Bug 根治 + 4 组 Stage-8F 安全菜单/回放响应提速：Region 9 零 NEON FDL/dt_memset/dt_memcpy + Media-SIMD YUV→ABGR + CLZ EV Log2 + Core 3 PDAF 守卫恢复 + Mali-V61 满频全尺寸回放 + 菜单/回放连发提速 + 零栈快拒 + 回放 OSD 零串屏 + FHD/2K 50/60P 零劫持）",
     "models": [
       "GFX100S"
     ],
@@ -376,6 +376,6 @@
       "gfx100s-v13-ultra-formats",
       "gfx100s-v12-subject-ai-cnn"
     ],
-    "revision": "gfx100s-213-v14.4.1"
+    "revision": "gfx100s-213-v14.5.0"
   }
 }

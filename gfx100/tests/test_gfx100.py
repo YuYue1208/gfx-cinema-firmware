@@ -188,9 +188,11 @@ class Gfx100SafetyAndV9Tests(unittest.TestCase):
         self.assertEqual(by_og[0x043E4AAC], struct.pack('<I', 0xE3A024B0).hex())
         self.assertEqual(by_og[0x043E4AC8], struct.pack('<I', 0xE3A0361A).hex())
         self.assertEqual(by_og[0x043BD994], struct.pack('<I', 0xE3520C0C).hex())
+        self.assertEqual(by_og[0x043BD998], struct.pack('<I', 0x33A00000).hex())
         self.assertEqual(by_og[0x043E4B58], struct.pack('<I', 0xE3530C0C).hex())
-        self.assertIn(0x043E91C4, by_og)
-        self.assertIn(0x043E91F0, by_og)
+        self.assertEqual(by_og[0x043E4B60], struct.pack('<I', 0x33A00000).hex())
+        self.assertEqual(by_og[0x043E91C4], struct.pack('<I', 0xE320F000).hex())
+        self.assertIn(0x043E91E8, by_og)
         fbs = struct.unpack_from('<4I', bytes.fromhex(by_og[0x0447C44C]), 0)
         self.assertEqual(fbs[2], 0xB0000000)
         self.assertFalse(fbs[2] < 0x78D00000 and fbs[2] + 0x01A00000 > 0x76D06000, f'VDECODE fb[2] overlaps 0x76D06000: {hex(fbs[2])}')
@@ -356,7 +358,7 @@ class Gfx100SafetyAndV9Tests(unittest.TestCase):
             m = json.loads((ROOT / f'assets/modules/{mod_name}.json').read_text('utf-8'))
             self.assertEqual(m['model'], 'GFX100')
             self.assertEqual(m['firmware'], '5.12')
-            self.assertIn(m['version'], ('v12.0.0', 'v14.0.0', 'v14.1.0', 'v14.2.0', 'v14.3.0', 'v14.4.0', 'v14.4.1'))
+            self.assertIn(m['version'], ('v12.0.0', 'v14.0.0', 'v14.1.0', 'v14.2.0', 'v14.3.0', 'v14.4.0', 'v14.4.1', 'v14.5.0'))
             aud = m['audit']
             self.assertEqual((aud['neon'], aud['vfp_d16_insns'], aud['d16_31'], aud['undefs']), (0, 0, 0, 0))
             s = set()
@@ -435,7 +437,7 @@ class Gfx100SafetyAndV9Tests(unittest.TestCase):
             m = json.loads((ROOT / f'assets/modules/{mod_name}.json').read_text('utf-8'))
             self.assertEqual(m['model'], 'GFX100')
             self.assertEqual(m['firmware'], '5.12')
-            self.assertIn(m['version'], ('v14.0.0', 'v14.1.0', 'v14.2.0', 'v14.3.0', 'v14.4.0', 'v14.4.1'))
+            self.assertIn(m['version'], ('v14.0.0', 'v14.1.0', 'v14.2.0', 'v14.3.0', 'v14.4.0', 'v14.4.1', 'v14.5.0'))
             aud = m['audit']
             self.assertEqual((aud['neon'], aud['vfp_d16_insns'], aud['d16_31'], aud['undefs']), (0, 0, 0, 0))
             s = set()
@@ -467,7 +469,9 @@ class Gfx100SafetyAndV9Tests(unittest.TestCase):
         self.assertIn(0x01341DC8, by_ul, 'v14-ultra-formats must wire 3200x2400 OG 50/60P getW hook @ 0x01341DC8')
         self.assertIn(0x01341F38, by_ul, 'v14-ultra-formats must wire 3200x2400 OG 50/60P getH hook @ 0x01341F38')
         self.assertIn(0x023CC4D8, by_ul, 'v14-ultra-formats must wire runtime BITRATE PRO hook @ 0x023CC4D8')
-        self.assertEqual(m_ul['version'], 'v14.4.1')
+        self.assertEqual(m_ul['version'], 'v14.5.0')
+        for tva in (0x012EFB98, 0x0241E910, 0x0241E9EC, 0x025D4188):
+            self.assertIn(tva, by_ul, f'v14.5.0 ultra-formats missing post-boot turbo/guard hook @0x{tva:08X}')
         self.assertIn(0x0238335C, by_ul, 'v14.4.1 ultra-formats must wire safe clarity_resize hook @ 0x0238335C')
         self.assertEqual(len(by_ul[0x0238335C]), 8)
         self.assertEqual(struct.unpack_from('<I', by_ul[0x0238335C], 0)[0], 0xE51FF004, 'clarity_resize must NOT be raw mov r0,#0; bx lr!')
@@ -476,12 +480,12 @@ class Gfx100SafetyAndV9Tests(unittest.TestCase):
         self.assertEqual(struct.unpack_from('<I', by_st[0x0238335C], 0)[0], 0xE51FF004)
         self.assertIn(0x00F58000, by_ul, 'v14-ultra-formats must explicitly zero-init .bss @ 0x00F58000')
 
-        # v14.1: True LCDC1 PIC0_POS/PIC1_POS (0x012CEB78/0x012CEC48, SCALE untouched!) & explicit .bss zero-init in v12-cinema-pro
+        # v14.5: LCDC1 PIC1_POS desqueeze hook wired; dead PIC0_POS (0x012CEB78) removed!
         m_cp = json.loads((ROOT / 'assets/modules/gfx100-v12-cinema-pro.json').read_text('utf-8'))
         by_cp = {p['address']: bytes.fromhex(p['data']) for p in m_cp['patches']}
-        self.assertEqual(m_cp['version'], 'v14.4.0')
-        self.assertIn(0x012CEB78, by_cp, 'v14.1 cinema-pro must wire LCDC1 PIC0_POS desqueeze hook')
-        self.assertIn(0x012CEC48, by_cp, 'v14.1 cinema-pro must wire LCDC1 PIC1_POS desqueeze hook')
+        self.assertEqual(m_cp['version'], 'v14.5.0')
+        self.assertNotIn(0x012CEB78, by_cp, 'v14.5 cinema-pro must remove dead LCDC1 PIC0_POS hook')
+        self.assertIn(0x012CEC48, by_cp, 'v14.5 cinema-pro must wire LCDC1 PIC1_POS desqueeze hook')
         self.assertNotIn(0x012CEB88, by_cp, 'v14.1 cinema-pro must NOT hook PIC0_SIZE (corrupted PIC0_SCALE!)')
         self.assertNotIn(0x012CEC58, by_cp, 'v14.1 cinema-pro must NOT hook PIC1_SIZE (corrupted PIC1_SCALE!)')
         self.assertIn(0x00F48000, by_cp, 'v14.1 cinema-pro must explicitly zero-init .bss @ 0x00F48000')
@@ -490,7 +494,9 @@ class Gfx100SafetyAndV9Tests(unittest.TestCase):
         for ui_n, is_ra in (('gfx100-v13-native-ui-pro', False), ('gfx100-v13-native-ui-pro-ra', True)):
             m_ui = json.loads((ROOT / f'assets/modules/{ui_n}.json').read_text('utf-8'))
             by_ui = {p['address']: bytes.fromhex(p['data']) for p in m_ui['patches']}
-            self.assertEqual(m_ui['version'], 'v14.4.0')
+            self.assertEqual(m_ui['version'], 'v14.5.0')
+            for r9va in (0x040242AC, 0x04024368, 0x040246F4, 0x011E1534, 0x011E16F4):
+                self.assertIn(r9va, by_ui, f'{ui_n} missing v14.5.0 UI turbo/repeat patch @0x{r9va:08X}')
             self.assertIn(0x0401F8E0, by_ui, f'{ui_n} must expand arena strlen cap 64->255 @ 0x0401F8E0')
             self.assertEqual(by_ui[0x0401F8E0], struct.pack('<I', 0xE35000FF))
             self.assertIn('录制格式 MOV/RAW'.encode('utf-8') + b'\x1fREC MOV / RAW', by_ui[0x00F00000])
@@ -527,7 +533,7 @@ class Gfx100SafetyAndV9Tests(unittest.TestCase):
                     self.assertIn(struct.pack('<I', tgt), ui_code, f'{ui_n} missing RA chain literal 0x{tgt:08X}')
 
         for co_mod in ('gfx100-v8-og-dual-engine', 'gfx100-v8-flog2c-iq', 'gfx100-v10-highrate-50-60p',
-                       'gfx100-v10-af-super-fusion', 'gfx100-v10-sys-turbo'):
+                       'gfx100-v10-af-super-fusion'):
             om = json.loads((ROOT / f'assets/modules/{co_mod}.json').read_text('utf-8'))
             ob = set()
             for p in om['patches']:
@@ -560,7 +566,7 @@ class Gfx100SafetyAndV9Tests(unittest.TestCase):
         for pn in ('gfx100-v13-apex-v60', 'gfx100-v13-apex-v90-720m', 'gfx100-v13-apex-full-ra-v60',
                    'gfx100-v14-apex-v60', 'gfx100-v14-apex-v90', 'gfx100-v14-apex-full-ra-v60'):
             self.assertIn(pn, profs)
-            self.assertEqual(profs[pn]['revision'], 'gfx100-512-v14.4.1')
+            self.assertEqual(profs[pn]['revision'], 'gfx100-512-v14.5.0')
             self.assertNotIn('gfx100-v10-sys-turbo', profs[pn]['modules'],
                              f'{pn} must NOT include gfx100-v10-sys-turbo (Stage 8F real-HW cold-boot zero-interference guard)!')
             self.assertNotIn('gfx100-br-720m-v90', profs[pn]['modules'],

@@ -679,6 +679,12 @@
       "note": "v14.4.1 GFX100S V61 thumb clock width threshold 3840 (0xF00) -> 3072 (0xC00) for 3.2K 60P max clock"
     },
     {
+      "address": 70580912,
+      "old": "0300a033",
+      "data": "0000a033",
+      "note": "v14.5.0 GFX100S V61 thumb clock <3072px (FHD/2K/2.8K): throttled (3) -> max PLL (0 = 0x380001)"
+    },
+    {
       "address": 70580932,
       "old": "0100a093",
       "data": "0000a093",
@@ -715,16 +721,22 @@
       "note": "v14.4.1 GFX100S V61 live clock width threshold 3840 (0xF00) -> 3072 (0xC00) for 3.2K 60P max clock"
     },
     {
-      "address": 70759356,
-      "old": "0c0000da",
-      "data": "100000da",
-      "note": "v14.4.1 GFX100S find_frame_in_queue reverse branch -> exact check 0x0437B404"
+      "address": 70741336,
+      "old": "0300a033",
+      "data": "0000a033",
+      "note": "v14.5.0 GFX100S V61 live clock <3072px (FHD/2K/2.8K): throttled (3) -> max PLL (0 = 0x380001)"
     },
     {
-      "address": 70759400,
-      "old": "803094e5050053e1f2ffffba000052e30600000a2c330ee3b73340e3800093e5050050e10000a0130100a003",
-      "data": "803094e5050053e1030000aa883094e5000053e3efffff1a020000ea800094e5050050e10100001a0100a0e3",
-      "note": "v14.4.1 GFX100S find_frame_in_queue anti-avalanche (keep queue[0] when queue[1]==NULL, prevents 3.2K 60P ! READ ERROR!)"
+      "address": 70759356,
+      "old": "0c0000da",
+      "data": "00f020e3",
+      "note": "v14.5.0 GFX100S NOP dead unreachable legacy reverse branch (replaced by unified 0x0437B3E0 FWD+RW guard)"
+    },
+    {
+      "address": 70759392,
+      "old": "000056e3f2ffffba803094e5050053e1f2ffffba000052e30600000a2c330ee3b73340e3800093e5050050e10000a0130100a003",
+      "data": "803094e5053043e0000056e3003063b2000053e3030000aa883094e5000053e3eeffff1a010000ea0000a0130100001a0100a0e3",
+      "note": "v14.5.0 GFX100S find_frame_in_queue unified FWD+RW anti-avalanche (keep queue[0] when queue[1]==NULL in both FWD & RW!)"
     },
     {
       "address": 70778968,
